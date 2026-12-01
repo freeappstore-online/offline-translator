@@ -186,6 +186,7 @@ web/
 | Human approve/reject (CLI + /review UI) | Done |
 | Passphrase-gated local workstation | Done |
 | Seed import (`review:import`) + Wikivoyage batch 1 | Done |
+| Structural 1,000-card expansion v2 (`review:expand`) | Done |
 | Argilla/Label Studio export bridge | Pending |
 | Multi-critic disagreement automation | Pending |
 
@@ -212,3 +213,24 @@ The maintainer authorized publishing the app to continue development and testing
 ## 2026-11-25 — Scenario gap batch
 
 Added 24 AI-authored pending cards with explicit scenario/task metadata in `dataset/review/seeds/scenario-gaps-v1.json`. They cover restaurant, hotel, shopping, belongings and transport tasks. Queue rows retain needs_human state; no human approval is inferred. The local bundled deck includes these for development testing, bringing its count to 1,024.
+
+## 2026-12-01 — Structural diversity expansion (v2)
+
+Replaced the v1 pattern flood (same frames × many near-identical noun swaps) with **travel-en-vi-1000-v2**.
+
+Rules (Codex loop + diversity refinement):
+
+- Keep the Phrase card shape (`id`, `category`, `en` / `vi` / `zh`, optional `review`).
+- Materialize **complete** sentences per language — no runtime slot concatenation for the shared deck.
+- Prefer **many distinct sentence structures**; vocab fills a structure’s slot only, capped per structure (max 8).
+- New drafts stay `pending`, `source: pattern`; no new medical / allergy / emergency high-stakes wording.
+- Do not overwrite an edited queue batch; retire v1 batch rows when regenerating.
+
+Results:
+
+- `dataset/phrases.json` → **1,000** cards (36 kept originals + scenario gaps, **964** new v2 drafts).
+- **201** structures defined, **197** used in the published set.
+- Cross-structure one-token English diffs: **12** (validation check).
+- Generator: `node dataset/agents/expand-travel-1000-v2.mjs`
+- Seeds / candidates / validation: `dataset/review/seeds/travel-en-vi-1000-v2.json`, `dataset/review/travel-en-vi-1000-v2.json`, `dataset/review/travel-en-vi-1000-v2-validation.json`
+- Queue: v1 batch removed; v2 drafts staged as `needs_human`. Critic + native review still required.

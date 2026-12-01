@@ -1,0 +1,28 @@
+{
+  "batch": "travel-en-vi-1000-v2",
+  "target": 1000,
+  "existingKept": 36,
+  "newDrafts": 964,
+  "structuresDefined": 201,
+  "structuresUsed": 197,
+  "maxFillsPerStructure": 8,
+  "queueTotal": 1002,
+  "counts": {
+    "directions": 414,
+    "food": 157,
+    "essentials": 390,
+    "help": 3
+  },
+  "checks": {
+    "uniqueIds": true,
+    "uniqueNormalizedEnglish": true,
+    "nonemptyEnViZh": true,
+    "allNewRowsPending": true,
+    "crossStructureOneTokenDiffs": 12
+  },
+  "limitations": [
+    "Assistant-authored drafts; critic and native review still required.",
+    "Vocab fills within one structure intentionally vary only the slot.",
+    "High-stakes medical, allergy and emergency wording excluded from new drafts (except kept originals)."
+  ]
+}
