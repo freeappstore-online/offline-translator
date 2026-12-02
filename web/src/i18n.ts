@@ -18,6 +18,23 @@ export function useLocale() {
   return useSyncExternalStore(callback => { listeners.add(callback); return () => { listeners.delete(callback) } }, () => locale)
 }
 const messages: Record<string, Partial<Record<Locale, string>>> = {
+  "Photo translation tools": {"vi": "Công cụ dịch ảnh", "zh": "图片翻译工具"},
+  "Show original": {"vi": "Hiện ảnh gốc", "zh": "显示原图"},
+  "Copy text": {"vi": "Sao chép văn bản", "zh": "复制文字"},
+  "Download translation": {"vi": "Tải ảnh đã dịch", "zh": "下载译图"},
+  "Close photo": {"vi": "Đóng ảnh", "zh": "关闭图片"},
+  "Preparing download…": {"vi": "Đang chuẩn bị tải…", "zh": "正在准备下载…"},
+  "Highlight recognized text": {"vi": "Đánh dấu văn bản nhận dạng", "zh": "高亮识别文字"},
+  "Text highlighted. Translating on the photo…": {"vi": "Đã đánh dấu văn bản. Đang dịch ngay trên ảnh…", "zh": "文字已高亮。正在照片上翻译…"},
+  "Could not locate text on the photo. Try a clearer image.": {"vi": "Không xác định được vị trí văn bản. Hãy thử ảnh rõ hơn.", "zh": "无法定位照片中的文字。请尝试更清晰的图片。"},
+  "Copied completed translations. Some areas are not translated yet.": {"vi": "Đã sao chép các phần đã dịch. Một số vùng chưa được dịch.", "zh": "已复制完成的译文。部分区域尚未翻译。"},
+  "Text copied.": {"vi": "Đã sao chép văn bản.", "zh": "文字已复制。"},
+  "Could not copy text. Check clipboard permission and try again.": {"vi": "Không thể sao chép. Kiểm tra quyền bộ nhớ tạm rồi thử lại.", "zh": "无法复制文字。请检查剪贴板权限后重试。"},
+  "Downloaded a partial translation. Highlighted areas are not translated yet.": {"vi": "Đã tải ảnh dịch một phần. Các vùng được đánh dấu chưa được dịch.", "zh": "已下载部分译图。高亮区域尚未翻译。"},
+  "Translated photo downloaded.": {"vi": "Đã tải ảnh đã dịch.", "zh": "译图已下载。"},
+  "Could not download the translated photo. Please try again.": {"vi": "Không tải được ảnh đã dịch. Vui lòng thử lại.", "zh": "无法下载译图。请重试。"},
+  "Translations stay on the photo. Tap an area to inspect it.": {"vi": "Bản dịch luôn hiển thị trên ảnh. Chạm một vùng để kiểm tra.", "zh": "译文保留在照片上。点击区域进行检查。"},
+
   "Text changed. Translate this area again.": {vi:"Văn bản đã thay đổi. Hãy dịch lại vùng này.",zh:"文字已更改。请重新翻译此区域。"},
   "Language or model changed. Translate the image again.": {vi:"Ngôn ngữ hoặc mô hình đã thay đổi. Hãy dịch lại ảnh.",zh:"语言或模型已更改。请重新翻译图片。"},
   "Preparing image…": {"vi": "Đang chuẩn bị ảnh…", "zh": "正在准备图片…"},
