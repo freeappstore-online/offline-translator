@@ -1,3 +1,4 @@
+import { extractOcrRegions } from './camera-overlay'
 import { createWorker, OEM, type Worker } from 'tesseract.js'
 import type { Language } from './model-options'
 import { ocrCache, ocrRuntimeCache, ocrRuntimeFiles, ocrLanguages, ocrUrl as urlFor } from './ocr-resources'
@@ -55,9 +56,9 @@ export async function recognizeImage(image: string, language: Language, signal: 
   const abort = () => { void releaseOcr(); rejectAbort(new DOMException('Camera recognition canceled.', 'AbortError')) }; signal.addEventListener('abort', abort, { once: true })
   try {
     report('Recognizing image…')
-    const result = await Promise.race([connection.recognize(image), canceled]); signal.throwIfAborted()
+    const result = await Promise.race([connection.recognize(image, {}, { text: true, blocks: true }), canceled]); signal.throwIfAborted()
     const text = result.data.text.trim()
     if (!text) throw new Error('No text found. Try a clearer image.')
-    return { text, confidence: result.data.confidence, preparationMs: prepared - started, inferenceMs: performance.now() - prepared }
+    return { text, regions: extractOcrRegions(result.data.blocks), confidence: result.data.confidence, preparationMs: prepared - started, inferenceMs: performance.now() - prepared }
   } finally { signal.removeEventListener('abort', abort) }
 }

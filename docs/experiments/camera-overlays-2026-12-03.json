@@ -1,0 +1,134 @@
+{
+  "test": "Browser OCR highlights, on-image translation, multiple areas and inline correction",
+  "fixtures": [
+    "web/tests/fixtures/ocr-en.svg",
+    "web/tests/fixtures/ocr-overlay-en.svg"
+  ],
+  "checks": [
+    "Actual Tesseract OCR geometry",
+    "Card lookup overlay",
+    "Two sequential OPUS translations",
+    "Inline edit invalidates one area",
+    "Card retry preserves the other overlay",
+    "Mobile zoom with no page overflow"
+  ],
+  "limitations": [
+    "Synthetic images, not physical camera capture",
+    "OPUS blue-door meaning error; automatic direct checks did not catch it",
+    "No full offline network-disconnect test in this run"
+  ],
+  "entries": [
+    {
+      "id": "d214eb5c-8c0d-44a7-9688-011dadc88c39",
+      "at": "2026-12-02T21:22:15.608Z",
+      "original": "Where is the train station?",
+      "translation": "Ga tàu ở đâu?",
+      "model": "Phrase card",
+      "elapsedMs": 0,
+      "runtime": null,
+      "experiment": {
+        "build": "c7ac624ccf7aa250",
+        "mode": "development",
+        "selectedEngine": "opus",
+        "execution": "Phrase card",
+        "changes": "Camera now retains Tesseract paragraph/line geometry, highlights text on the original image and overlays paragraph translations. It reuses card-first lookup, selected pinned models and camera-marked timing/meaning logs. Views, zoom and inline correction/retry are available. Language/model edits invalidate affected results; cancellation keeps completed areas. Images are not stored in logs."
+      },
+      "check": {
+        "status": "stored match",
+        "errors": []
+      },
+      "agentReview": {
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "scope": "Synthetic camera fixture output; not independent native-speaker review",
+        "assessment": "Meaning retained in this short fixture"
+      }
+    },
+    {
+      "id": "29d333eb-75a0-42b2-965a-b8c82e55e3ec",
+      "at": "2026-12-02T21:22:00.168Z",
+      "original": "Please wait by the blue door.",
+      "translation": "Xin vui lòng chờ đợi bên cửa sổ.",
+      "model": "Xenova/opus-mt-en-vi",
+      "elapsedMs": 143,
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 142.5
+      },
+      "experiment": {
+        "build": "c7ac624ccf7aa250",
+        "mode": "development",
+        "selectedEngine": "opus",
+        "modelRevision": "30bcd461c0d7338ad106b36314d3eedc2d4e998c",
+        "execution": "WASM worker",
+        "changes": "Camera now retains Tesseract paragraph/line geometry, highlights text on the original image and overlays paragraph translations. It reuses card-first lookup, selected pinned models and camera-marked timing/meaning logs. Views, zoom and inline correction/retry are available. Language/model edits invalidate affected results; cancellation keeps completed areas. Images are not stored in logs."
+      },
+      "check": {
+        "status": "direct checks only",
+        "errors": []
+      },
+      "agentReview": {
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "scope": "Synthetic camera fixture output; not independent native-speaker review",
+        "assessment": "Incorrect: door translated as window; blue omitted"
+      }
+    },
+    {
+      "id": "92378a56-75c1-4377-a2eb-c80404f9c3fa",
+      "at": "2026-12-02T21:21:39.373Z",
+      "original": "The next bus leaves at seven.",
+      "translation": "Tiếp theo là chuyến xe buýt lúc 7 giờ.",
+      "model": "Xenova/opus-mt-en-vi",
+      "elapsedMs": 20775,
+      "runtime": {
+        "preparationMs": 20290.700000047684,
+        "inferenceMs": 240
+      },
+      "experiment": {
+        "build": "c7ac624ccf7aa250",
+        "mode": "development",
+        "selectedEngine": "opus",
+        "modelRevision": "30bcd461c0d7338ad106b36314d3eedc2d4e998c",
+        "execution": "WASM worker",
+        "changes": "Camera now retains Tesseract paragraph/line geometry, highlights text on the original image and overlays paragraph translations. It reuses card-first lookup, selected pinned models and camera-marked timing/meaning logs. Views, zoom and inline correction/retry are available. Language/model edits invalidate affected results; cancellation keeps completed areas. Images are not stored in logs."
+      },
+      "check": {
+        "status": "direct checks only",
+        "errors": []
+      },
+      "agentReview": {
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "scope": "Synthetic camera fixture output; not independent native-speaker review",
+        "assessment": "Bus departure intent approximately retained; seven rendered as 7:00, no AM/PM specified in source"
+      }
+    },
+    {
+      "id": "071502b3-df93-458c-9679-45a8e086b566",
+      "at": "2026-12-02T21:20:01.221Z",
+      "original": "Where is the train station?",
+      "translation": "Ga tàu ở đâu?",
+      "model": "Phrase card",
+      "elapsedMs": 0,
+      "runtime": null,
+      "experiment": {
+        "build": "c7ac624ccf7aa250",
+        "mode": "development",
+        "selectedEngine": "opus",
+        "execution": "Phrase card",
+        "changes": "Camera now retains Tesseract paragraph/line geometry, highlights text on the original image and overlays paragraph translations. It reuses card-first lookup, selected pinned models and camera-marked timing/meaning logs. Views, zoom and inline correction/retry are available. Language/model edits invalidate affected results; cancellation keeps completed areas. Images are not stored in logs."
+      },
+      "check": {
+        "status": "stored match",
+        "errors": []
+      },
+      "agentReview": {
+        "reviewer": "Codex",
+        "date": "2026-12-03",
+        "scope": "Synthetic camera fixture output; not independent native-speaker review",
+        "assessment": "Meaning retained in this short fixture"
+      }
+    }
+  ]
+}

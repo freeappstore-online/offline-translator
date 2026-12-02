@@ -238,7 +238,7 @@ export default function App() {
 
           </>
         )}
-        {path === '/camera' && <Suspense fallback={<p className="rounded-2xl bg-panel p-4">{t('Loading camera…')}</p>}><CameraTranslation onUse={useRecognizedText} /></Suspense>}
+        {path === '/camera' && <Suspense fallback={<p className="rounded-2xl bg-panel p-4">{t('Loading camera…')}</p>}><CameraTranslation engine={engine} onUse={useRecognizedText} onTranslate={(input, from, to, selectedEngine, signal, onStatus) => runPhraseTranslation({ input, from, to, engine: selectedEngine, lookup: buildTranslationLookup(cards, personalCards), log: logTranslation, cards, signal, onStatus, inputMethod: 'camera' })} /></Suspense>}
         {path === '/' && <>
           {collection === 'results' ? <><button className={control} onClick={() => setCollection('shared')}>← {t('Cards')}</button><SavedTranslations onUse={(text, from, to) => useRecognizedText(text, from, to, 'text')} /></> : <CardLibrary onLanguageChange={setLanguage} cards={cards} personalCards={personalCards} language={language} engine={engine} saved={saved} onFavorite={toggleFavorite} onResults={() => setCollection('results')} onLog={logTranslation} onUse={(text,from,to) => useRecognizedText(text,from,to,'text')} />}
         </>}
