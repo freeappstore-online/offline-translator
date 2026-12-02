@@ -147,15 +147,6 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
 
-  function openSettings() {
-    const preferences = document.getElementById('app-preferences') as HTMLDetailsElement | null
-    const menu = document.getElementById('translator-menu') as HTMLDetailsElement | null
-    if (!preferences) return
-    const open = !preferences.open
-    preferences.open = open
-    if (menu) menu.open = open
-    preferences.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }
 
   const title = path === '/camera' ? t('Camera translation') : path === '/conversation' ? t('Conversation') : path === '/translate' ? t("Translate") : path === '/packs' ? t("Language Packs") : path === '/review' ? 'Review workstation' : t("Quick Cards")
   useEffect(() => { document.title = title + ' · Offline Translator' }, [title])
@@ -177,13 +168,11 @@ export default function App() {
   return (
     <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => null} onNavigate={navigate}>
       <div className="bg-canvas bg-canvas-art mx-auto min-h-svh w-full max-w-2xl px-4 pb-32 pt-4 sm:px-6">
-        <header className="mb-5 flex items-center justify-between gap-3 text-canvas-ink">
-          <button type="button" className="flex size-11 items-center justify-center text-2xl text-canvas-ink" aria-label={t('Settings')} onClick={openSettings}>☰</button>
+        <header className="mb-5 flex items-center justify-center gap-3 text-canvas-ink">
           <h1 className="text-center font-sans text-base font-bold sm:text-xl">🌐 Offline <span className="text-secondary">Translator</span></h1>
-          <span aria-hidden="true" className="size-11" />
         </header>
         <UpdateNotice />
-        <details id="app-preferences" className="not-open:hidden mb-4 rounded-2xl bg-panel p-4">
+        {path === '/packs' && <details id="app-preferences" className="mb-4 rounded-2xl bg-panel p-4">
           <summary className="cursor-pointer text-sm font-semibold">{t('Settings')}</summary>
         <label className="mb-4 flex flex-wrap items-center justify-end gap-2 text-sm">
           {t('App language')}
@@ -192,7 +181,7 @@ export default function App() {
             {(['en', 'vi', 'zh'] as const).map(code => <option key={code} value={code}>{languageName(code)}</option>)}
           </select>
         </label>
-        </details>
+        </details>}
         <nav aria-label={t('Main')} className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 grid w-[min(calc(100%-1.5rem),40rem)] -translate-x-1/2 grid-cols-5 gap-0.5 rounded-3xl border border-line bg-panel px-1 py-2 text-ink shadow-navigation">
           {[
             { href: '/translate', label: 'Translate', icon: 'translate' },
