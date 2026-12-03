@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-03",
+  "environment": "Local Vite app in the Codex in-app browser; Vietnamese interface",
+  "fixture": "web/tests/fixtures/ocr-overlay-en.svg",
+  "checks": [
+    "Disabled automatic translation; OCR returned two correct text regions without activating translation inference.",
+    "Applied 10-percent crop: photo coordinates changed from 1200x600 to 960x480 and OCR re-ran. This crop deliberately clipped the beginning of the fixture lines; recognition reflected the missing letters.",
+    "Restore recovered the original 1200x600 photo and both complete source lines.",
+    "Clockwise rotation changed image coordinates to 600x1200 and re-ran OCR.",
+    "Restored again, selected a region and removed it; on-photo region count changed from two to one."
+  ],
+  "limitations": [
+    "Rotation is user-controlled, not automatic orientation detection. Rotating upright text sideways produced incorrect OCR; restore recovered it.",
+    "No claim of improved translation-model quality. Existing pinned offline models are unchanged.",
+    "Real iOS camera capture and touch-drag crop remain device-test follow-ups."
+  ]
+}
