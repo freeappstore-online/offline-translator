@@ -1,3 +1,4 @@
+import WorkstationWorkflow from './WorkstationWorkflow'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { categories, type Phrase } from './phrases'
 
@@ -49,6 +50,7 @@ export default function ReviewWorkstation() {
   const [category, setCategory] = useState<keyof typeof categories | ''>('')
   const [notes, setNotes] = useState('')
   const [busy, setBusy] = useState(false)
+  const [view, setView] = useState<'workflow' | 'cards'>('workflow')
   const [apiReady, setApiReady] = useState(false)
 
   const selected = useMemo(() => queue.find(item => item.id === selectedId), [queue, selectedId])
@@ -71,7 +73,7 @@ export default function ReviewWorkstation() {
       setApiReady(Boolean(info.hasApiKey))
       await reviewFetch('/__review/sync', { method: 'POST', body: '{}' })
       await refresh()
-      setStatus(info.hasApiKey ? 'Workstation unlocked.' : 'Unlocked. Add REVIEW_API_KEY to run draft/critic LLM calls.')
+      setStatus('Workstation unlocked. Jobs wait for a connected worker.')
     } catch (err) {
       setAuthed(false)
       setError(String(err))
@@ -92,7 +94,7 @@ export default function ReviewWorkstation() {
     try {
       await work()
       await refresh()
-      setStatus('Done.')
+      setStatus('Saved. Worker jobs can be tracked in Workflow → Jobs.')
     } catch (err) {
       setError(String(err))
     } finally {
@@ -115,11 +117,13 @@ export default function ReviewWorkstation() {
     )
   }
 
-  return (
+  const navigation = <div className="mb-4 flex flex-wrap items-center gap-3"><h1 className="mr-auto text-2xl font-bold">Developer workstation</h1><button className="min-h-11 rounded-full border border-line px-4" onClick={() => setView('workflow')}>Workflow</button><button className="min-h-11 rounded-full border border-line px-4" onClick={() => { setView('cards'); void refresh().catch(err => setError(String(err))) }}>Card library review</button><button className="min-h-11 rounded-full border border-line px-4" onClick={() => { sessionStorage.removeItem(passKey); setAuthed(false); setPassphrase('') }}>Lock</button></div>
+  if (view === 'workflow') return <div className="mx-auto max-w-6xl">{navigation}<WorkstationWorkflow request={reviewFetch}/></div>
+  return (<div className="mx-auto max-w-6xl">{navigation}
     <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
       <aside className="rounded-[1.25rem] border border-line bg-panel p-4">
         <h1 className="font-display text-2xl">Review workstation</h1>
-        <p className="mt-1 text-xs text-muted">{apiReady ? 'LLM key detected' : 'No LLM key — human review only'} · {openItems.length} open</p>
+        <p className="mt-1 text-xs text-muted">{apiReady ? 'Legacy API key detected · queued workers are separate' : 'Agent connection pending'} · {openItems.length} open</p>
         <div className="mt-4 grid gap-2">
           <textarea className="min-h-24 rounded-xl border border-line bg-paper p-3 text-sm" placeholder="Seed English (or any pivot) for draft worker"
             value={seed} onChange={event => setSeed(event.target.value)} />
@@ -130,13 +134,12 @@ export default function ReviewWorkstation() {
           </select>
           <button disabled={busy || !seed.trim()} className="min-h-11 rounded-full bg-accent font-bold text-on-accent disabled:opacity-60"
             onClick={() => run('Drafting…', async () => {
-              const result = await reviewFetch('/__review/draft', {
+              await reviewFetch('/__review/workflow/jobs', {
                 method: 'POST',
-                body: JSON.stringify({ seed, category: category || undefined }),
+                body: JSON.stringify({ kind: 'draft', payload: { seed, category: category || undefined } }),
               })
-              setSelectedId(result.item.id)
               setSeed('')
-            })}>Run draft worker</button>
+            })}>Queue draft worker</button>
           <button disabled={busy} className="min-h-11 rounded-full border border-line font-semibold disabled:opacity-60"
             onClick={() => run('Syncing pending phrases…', async () => {
               await reviewFetch('/__review/sync', { method: 'POST', body: '{}' })
@@ -165,8 +168,8 @@ export default function ReviewWorkstation() {
               </div>
               <button disabled={busy} className="min-h-11 rounded-full border border-line px-4 text-sm font-semibold disabled:opacity-60"
                 onClick={() => run('Running critic…', async () => {
-                  await reviewFetch('/__review/critic', { method: 'POST', body: JSON.stringify({ id: selected.id }) })
-                })}>Run critic worker</button>
+                  await reviewFetch('/__review/workflow/jobs', { method: 'POST', body: JSON.stringify({ kind: 'critic', payload: { queueId: selected.id } }) })
+                })}>Queue critic worker</button>
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -261,6 +264,6 @@ export default function ReviewWorkstation() {
         {status && <p className="mt-4 text-sm text-muted" role="status">{status}</p>}
         {error && <p className="mt-2 text-sm text-danger">{error}</p>}
       </section>
-    </div>
+    </div></div>
   )
 }

@@ -6,3 +6,6 @@ web/dist/
 dataset/agents/.env
 dataset/review/log.jsonl
 .DS_Store
+
+# Private workstation jobs, imported translations and review evidence
+dataset/review/workstation.sqlite*

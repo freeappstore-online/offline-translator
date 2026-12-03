@@ -234,3 +234,7 @@ Results:
 - Generator: `node dataset/agents/expand-travel-1000-v2.mjs`
 - Seeds / candidates / validation: `dataset/review/seeds/travel-en-vi-1000-v2.json`, `dataset/review/travel-en-vi-1000-v2.json`, `dataset/review/travel-en-vi-1000-v2-validation.json`
 - Queue: v1 batch removed; v2 drafts staged as `needs_human`. Critic + native review still required.
+
+## 2026-12-03 — Durable workstation foundation
+
+See [WORKSTATION.md](WORKSTATION.md) for the complete workflow and worker contract. `/review` now opens a workflow dashboard alongside the existing card editor. SQLite stores provider-independent queued jobs, imported translation batches, immutable evidence, named human decisions and release evidence checkpoints. Draft/critic buttons enqueue work instead of invoking a provider. Workers connect later through lease/heartbeat/result endpoints. No agent is auto-started, no key is required for setup, and no new provider calls or publication are performed. Recommendations remain provisional until further pair/direction/device capability testing. Public app navigation and offline runtime are unchanged.

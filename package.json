@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@10.30.3",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "pnpm --filter @offline-translator/web dev",
@@ -16,6 +16,7 @@
     "review:draft": "node dataset/agents/draft.mjs",
     "review:critic": "node dataset/agents/critic.mjs",
     "review:human": "node dataset/agents/human.mjs",
-    "test": "pnpm --filter @offline-translator/web test"
+    "test": "pnpm --filter @offline-translator/web test",
+    "review:workstation": "node dataset/agents/workstation-client.mjs"
   }
 }
