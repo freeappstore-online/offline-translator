@@ -153,7 +153,7 @@ export default function App() {
   if (path === '/review') {
     return (
       <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => null} onNavigate={navigate}>
-        <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-4 sm:px-6">
+        <div className="mx-auto my-4 w-full max-w-6xl rounded-3xl border border-line bg-paper px-4 pb-12 pt-4 text-ink sm:px-6">
           <a href="/" className="mb-4 inline-block text-sm text-muted underline" onClick={event => {
             event.preventDefault()
             navigate('/')
