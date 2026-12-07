@@ -1,8 +1,9 @@
+import { isLanguage } from './languages'
 import type { Language } from './model-options'
 const key = 'offline-translator-saved-results-v1'
 export const savedEvent = 'offline-translator-saved-results-changed'
 export type SavedTranslation = { id: string; original: string; translation: string; from: Language; to: Language; timestamp: string }
-const validLanguage = (code: unknown): code is Language => code === 'en' || code === 'vi' || code === 'zh'
+const validLanguage = isLanguage
 export function readSavedTranslations(): SavedTranslation[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')

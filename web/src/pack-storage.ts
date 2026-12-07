@@ -6,7 +6,7 @@ export const phraseUrl = new URL('/offline-phrase-package.json', location.origin
 export const packs = [
   { key: 'en-vi', name: 'English → Vietnamese', size: 'About 107 MB', from: 'en', to: 'vi', model: modelFor('opus', 'en', 'vi')! },
   { key: 'vi-en', name: 'Vietnamese → English', size: 'About 107 MB', from: 'vi', to: 'en', model: modelFor('opus', 'vi', 'en')! },
-  { key: 'multilingual', name: 'English, Vietnamese & Chinese', size: 'About 640 MB', from: 'en', to: 'vi', model: modelFor('multilingual', 'en', 'vi')! },
+  { key: 'multilingual', name: '12 translation languages', size: 'About 640 MB', from: 'en', to: 'vi', model: modelFor('multilingual', 'en', 'vi')! },
 ] satisfies { key: string; name: string; size: string; from: Language; to: Language; model: { id: string; revision: string } }[]
 
 const files = ['config.json', 'tokenizer_config.json', 'tokenizer.json', 'generation_config.json',

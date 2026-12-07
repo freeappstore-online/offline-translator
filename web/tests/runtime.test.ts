@@ -47,3 +47,16 @@ test('speech preview messages keep request alive until final text and ignore sta
   await assert.rejects(canceled, { name: 'AbortError' }); worker.respond({ id: worker.messages[1].id, partial: 'stale' })
   assert.equal(previews.includes('stale'), false)
 })
+test('large-model preparation has its own deadline and inference starts a fresh bounded timer', async()=>{
+ releaseTranslation();FakeWorker.instances.length=0
+ const previous=window.setTimeout,delays:number[]=[]
+ window.setTimeout=((...args:Parameters<typeof window.setTimeout>)=>{delays.push(Number(args[1]));return previous(...args)}) as typeof window.setTimeout
+ try{
+  const pending=translateWithModel({id:'test/model',revision:'pinned'},'hello','en','fr',new AbortController().signal,()=>{})
+  const worker=FakeWorker.instances[0],id=worker.messages[0].id
+  assert.deepEqual(delays,[600000])
+  worker.respond({id,status:'Downloading model…'});assert.equal(delays.length,1)
+  worker.respond({id,status:'Translating…'});assert.deepEqual(delays,[600000,180000])
+  worker.respond({id,text:'Bonjour'});assert.equal(await pending,'Bonjour')
+ }finally{window.setTimeout=previous;releaseTranslation()}
+})

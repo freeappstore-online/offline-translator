@@ -122,7 +122,7 @@ export function reviewDevPlugin() {
             else if (route === 'heartbeat') result = store.heartbeat(body.id, body.lease)
             else if (route === 'complete') result = store.complete(body.id, body.lease, body.result, body.error)
             else if (route === 'import') result = store.importBatch(body.name, body.entries)
-            else if (route === 'assess') result = store.assess(body.evidenceIds)
+            else if (route === 'assess') result = store.assess(body.evidenceIds,body.stage)
             else if (route === 'decision') result = store.decide(body.evidenceId, body.action, body.reviewer, body.notes)
             else if (route === 'release') result = store.release(body.name, body.evidenceIds)
             else return send(res, 404, { error: 'Unknown workflow route' })

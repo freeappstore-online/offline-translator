@@ -30,6 +30,7 @@ for (const file of trackedFiles) {
 const build = fingerprint.digest('hex').slice(0, 16)
 
 export default defineConfig({
+  optimizeDeps: { include: ['@huggingface/transformers'] },
   define: { __TRANSLATOR_BUILD__: JSON.stringify(build) },
   resolve: { alias: { 'onnxruntime-web/webgpu': 'onnxruntime-web/wasm', '@app-inference-wasm?url': inferenceWasm + '?url' } },
   worker: { format: 'es' },

@@ -1,6 +1,6 @@
 import { extractOcrRegions } from './camera-overlay'
 import { createWorker, OEM, type Worker } from 'tesseract.js'
-import type { Language } from './model-options'
+import type { CardLanguage as Language } from './languages'
 import { ocrCache, ocrRuntimeCache, ocrRuntimeFiles, ocrLanguages, ocrUrl as urlFor } from './ocr-resources'
 let worker: Worker | undefined
 let activeLanguage: Language | undefined

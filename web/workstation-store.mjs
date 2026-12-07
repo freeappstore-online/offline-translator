@@ -1,3 +1,4 @@
+import { screenTranslation, qualityPolicyVersion } from '../dataset/evaluation/checks.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { randomUUID, createHash } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
@@ -34,7 +35,7 @@ export function openWorkstation(path) {
       if (!Array.isArray(payload.cases) || !payload.cases.length || payload.cases.length>500) throw new Error('Supply 1–500 frozen test cases.')
       payload.cases.forEach(c=>requireText(c.original,'Test sentence'))
     }
-    payload = { ...payload, queuedBy: 'developer', queuedAt: now() }
+    payload = { ...payload, qualityPolicyVersion, queuedBy: 'developer', queuedAt: now() }
     const id=randomUUID(),at=now()
     db.prepare("INSERT INTO jobs(id,kind,state,payload,created,updated) VALUES(?,?,'queued',?,?,?)").run(id,kind,json(payload),at,at)
     audit('job.created',{id,kind}); return {id,kind,state:'queued'}
@@ -83,6 +84,7 @@ export function openWorkstation(path) {
       if (!result||typeof result!=='object'||Array.isArray(result)) throw new Error('Result object required.')
       requireText(result.worker,'Result worker',200); requireText(result.model,'Result model',300)
       requireText(result.revision,'Model or evaluator revision',300)
+      if (job.kind==='meaning') { const payload=JSON.parse(job.payload); if(payload.stage==='secondary' && result.model===payload.primaryModel) throw new Error('A second opinion requires a different model.') }
       if (['critic','meaning'].includes(job.kind)) {
         if (!['no-issue-detected','revise','reject','uncertain'].includes(result.verdict)) throw new Error('A supported verdict is required.')
         requireText(result.notes,'Assessment rationale')
@@ -114,18 +116,25 @@ export function openWorkstation(path) {
     if (existing) return {id:existing.id,duplicate:true}
     const id=randomUUID()
     db.prepare('INSERT INTO batches VALUES(?,?,?,?,?)').run(id,name,fingerprint,json(entries),now())
-    for (const entry of entries) db.prepare('INSERT INTO evidence VALUES(?,?,?,?)').run(randomUUID(),null,json({kind:'imported-translation',batchId:id,entry}),now())
+    for (const entry of entries) db.prepare('INSERT INTO evidence VALUES(?,?,?,?)').run(randomUUID(),null,json({kind:'imported-translation',batchId:id,entry,screen:screenTranslation(entry)}),now())
     audit('batch.imported',{id,count:entries.length}); return {id,count:entries.length}
   }) }
-  function assess(evidenceIds) { return transaction(()=>{
+  function assess(evidenceIds, stage = 'primary') { return transaction(()=>{
+    if (!['primary','secondary'].includes(stage)) throw new Error('Invalid assessment stage.')
     if (!Array.isArray(evidenceIds)||!evidenceIds.length||evidenceIds.length>500) throw new Error('Choose 1–500 results.')
     let count=0
     for(const id of new Set(evidenceIds)) {
       const row=db.prepare('SELECT data FROM evidence WHERE id=?').get(id); if(!row) throw new Error('Evidence not found.')
       const data=JSON.parse(row.data)
       if(data.kind!=='imported-translation'||!data.entry.translation||data.entry.error) continue
-      if(db.prepare("SELECT id FROM jobs WHERE kind='meaning' AND json_extract(payload,'$.evidenceId')=? AND state IN ('queued','paused','running','completed')").get(id)) continue
-      enqueue('meaning',{evidenceId:id,entry:data.entry});count++
+      if(db.prepare("SELECT id FROM jobs WHERE kind='meaning' AND json_extract(payload,'$.evidenceId')=? AND COALESCE(json_extract(payload,'$.stage'),'primary')=? AND state IN ('queued','paused','running','completed')").get(id,stage)) continue
+      let primary
+      if(stage==='secondary'){
+        const row=db.prepare("SELECT e.data FROM evidence e JOIN jobs j ON e.job_id=j.id WHERE j.kind='meaning' AND json_extract(j.payload,'$.evidenceId')=? AND COALESCE(json_extract(j.payload,'$.stage'),'primary')='primary' ORDER BY e.rowid DESC LIMIT 1").get(id)
+        if(!row)continue
+        primary=JSON.parse(row.data).result
+      }
+      enqueue('meaning',{evidenceId:id,stage,primaryModel:primary?.model,entry:data.entry,screen:screenTranslation(data.entry),rubric:'meaning, omissions, additions, negation, entities, numbers, register; critical/major/minor severity; no numerical accuracy probability'});count++
     }
     return {count}
   }) }

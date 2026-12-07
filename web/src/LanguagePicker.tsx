@@ -1,18 +1,15 @@
+import { languageCatalog, languageCodes } from './languages'
 import { t, languageName } from './i18n'
 import { useId, useState } from 'react'
 import type { Language } from './model-options'
 
-export const languageLabels = {
-  en: { name: 'English', translatedName: 'English', flag: '🇬🇧', lang: 'en' },
-  vi: { name: 'Tiếng Việt', translatedName: 'Vietnamese', flag: '🇻🇳', lang: 'vi' },
-  zh: { name: '简体中文', translatedName: 'Chinese, Simplified', flag: '🇨🇳', lang: 'zh-Hans' },
-}
+export const languageLabels = Object.fromEntries(Object.entries(languageCatalog).map(([code,item])=>[code,{...item,translatedName:item.english}])) as unknown as Record<Language, {name:string;translatedName:string;flag:string;lang:string}>
 
-const codes = Object.keys(languageLabels) as Language[]
 const searchable = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase()
 
-export function LanguagePicker({ label, value, disabled, onChange }: {
+export function LanguagePicker({ label, value, disabled, onChange, codes = languageCodes }: {
   label: string
+  codes?: readonly Language[]
   value: Language
   disabled: boolean
   onChange: (value: Language) => void

@@ -1,3 +1,4 @@
+import { isCardLanguage, type CardLanguage } from './languages'
 import { useId, useState } from 'react'
 import { LanguagePicker } from './LanguagePicker'
 import { recommendTemplates, templateFields, renderTemplate, type CardTemplate, type TemplateReference } from './card-templates'
@@ -6,7 +7,7 @@ import { t } from './i18n'
 export function TemplateBuilder({ onApply, onCancel, initialText = '', initialTarget = 'vi' }: { initialTarget?: Language; initialText?: string; onApply: (text: string, source: Language, reference?: TemplateReference, target?: Language) => void; onCancel: () => void }) {
   const [target, setTarget] = useState<Language>(initialTarget === 'en' ? 'vi' : initialTarget)
   const [query, setQuery] = useState(initialText)
-  const [source, setSource] = useState<Language>('en'), [selected, setSelected] = useState<CardTemplate>(), [values, setValues] = useState<Record<string, string>>({})
+  const [source, setSource] = useState<CardLanguage>('en'), [selected, setSelected] = useState<CardTemplate>(), [values, setValues] = useState<Record<string, string>>({})
   const panelId = useId()
   const recommended = recommendTemplates(query, source)
   const visible = selected ? [selected] : recommended
@@ -15,7 +16,7 @@ export function TemplateBuilder({ onApply, onCancel, initialText = '', initialTa
   const button = 'min-h-11 rounded-full px-4 py-2 text-sm font-semibold'
   return <section className="space-y-4 rounded-2xl border border-line p-3 sm:p-4" aria-label={t('Create card')}>
     <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">{t('Create card')}</h3><button type="button" className={button + ' text-muted'} onClick={onCancel}>{t('Cancel')}</button></div>
-    <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Original language" disabled={false} value={source} onChange={code => { if (code === target) setTarget(source); setSource(code); setValues({}) }} /><LanguagePicker label="Translate to" disabled={false} value={target} onChange={code => { if (code === source) { setSource(target); setValues({}) } setTarget(code) }} /></div>
+    <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Original language" codes={['en','vi','zh']} disabled={false} value={source} onChange={code => { if (code === target) setTarget(source); if (isCardLanguage(code)) setSource(code); setValues({}) }} /><LanguagePicker label="Translate to" disabled={false} value={target} onChange={code => { if (code === source) { setSource(isCardLanguage(target) ? target : source==='en'?'vi':'en'); setValues({}) } setTarget(code) }} /></div>
     <label className="block text-sm font-semibold">{t('What would you like to say?')}<textarea autoFocus maxLength={500} lang={source} className="mt-2 min-h-24 w-full rounded-xl border border-line bg-paper p-3 text-base text-ink" placeholder={t('Type a phrase or full sentence')} value={query} onChange={event => { setQuery(event.target.value); setSelected(undefined) }} /></label>
     <p className="text-xs text-muted">{t('Choose a suggested structure, or continue with your own sentence.')}</p>
     <h4 className="text-sm font-semibold">{t('Recommended structures')}</h4>

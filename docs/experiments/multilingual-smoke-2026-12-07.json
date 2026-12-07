@@ -1,0 +1,615 @@
+{
+  "date": "2026-12-07",
+  "suite": "multilingual-smoke-v1@2026-12-07.1",
+  "purpose": "Runtime smoke test; one assistant-authored station question per direction, not a calibrated quality benchmark.",
+  "model": "Xenova/m2m100_418M",
+  "revision": "9c374f0b7aca709787cea97b047bfbbd1559d177",
+  "dtype": "q8",
+  "runtime": "Transformers.js 4.3.2 / single-thread WASM",
+  "environment": "Desktop Chromium in Codex in-app browser; no Safari/device generalization.",
+  "route": "model-only (card lookup bypassed)",
+  "successfulDirections": 22,
+  "languageCount": 12,
+  "technicalFailures": 0,
+  "interruptedDevelopmentAttempts": 2,
+  "independentNativeReview": "pending",
+  "results": [
+    {
+      "from": "en",
+      "to": "zh",
+      "original": "Where is the train station?",
+      "translation": "火车站在哪里?",
+      "runtime": {
+        "preparationMs": 119611.60000002384,
+        "inferenceMs": 1172.8999999761581
+      },
+      "totalMs": 120961.19999992847,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:14:51.314Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "zh",
+      "to": "en",
+      "original": "火车站在哪里？",
+      "translation": "Where is the train station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 1141.7000000476837
+      },
+      "totalMs": 1143.9000000953674,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:31.570Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "es",
+      "original": "Where is the train station?",
+      "translation": "¿Dónde está la estación de tren?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 1067.6000000238419
+      },
+      "totalMs": 1067.9000000953674,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:32.650Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "es",
+      "to": "en",
+      "original": "¿Dónde está la estación de tren?",
+      "translation": "Where is the train station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 767.1000000238419
+      },
+      "totalMs": 767.1999999284744,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:33.430Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "fr",
+      "original": "Where is the train station?",
+      "translation": "Où est la gare?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 637.5999999046326
+      },
+      "totalMs": 637.7999999523163,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:34.076Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "fr",
+      "to": "en",
+      "original": "Où est la gare ?",
+      "translation": "Where is the station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 563.7999999523163
+      },
+      "totalMs": 564.1999999284744,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:34.651Z",
+      "assistantAssessment": {
+        "verdict": "uncertain",
+        "severity": "minor",
+        "notes": "Station is understandable, but the source railway-specific noun is less explicit in English. Context determines whether train/railway station should be retained.",
+        "errors": [
+          {
+            "category": "specificity",
+            "sourceSpan": "Où est la gare ?",
+            "targetSpan": "station",
+            "explanation": "Check preservation of railway specificity in context."
+          }
+        ],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "de",
+      "original": "Where is the train station?",
+      "translation": "Wo ist die Bahnhof?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 748
+      },
+      "totalMs": 748.1999999284744,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:35.408Z",
+      "assistantAssessment": {
+        "verdict": "revise",
+        "severity": "minor",
+        "notes": "The meaning is understandable, but Bahnhof is masculine: use der Bahnhof, not die Bahnhof.",
+        "errors": [
+          {
+            "category": "grammar",
+            "sourceSpan": "train station",
+            "targetSpan": "die Bahnhof",
+            "explanation": "Incorrect grammatical gender/article."
+          }
+        ],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "de",
+      "to": "en",
+      "original": "Wo ist der Bahnhof?",
+      "translation": "Where is the station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 591.2999999523163
+      },
+      "totalMs": 591.6000000238419,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:36.011Z",
+      "assistantAssessment": {
+        "verdict": "uncertain",
+        "severity": "minor",
+        "notes": "Station is understandable, but the source railway-specific noun is less explicit in English. Context determines whether train/railway station should be retained.",
+        "errors": [
+          {
+            "category": "specificity",
+            "sourceSpan": "Wo ist der Bahnhof?",
+            "targetSpan": "station",
+            "explanation": "Check preservation of railway specificity in context."
+          }
+        ],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "it",
+      "original": "Where is the train station?",
+      "translation": "Dove è la stazione ferroviaria?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 1075.5
+      },
+      "totalMs": 1075.7999999523163,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:37.097Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "it",
+      "to": "en",
+      "original": "Dov'è la stazione ferroviaria?",
+      "translation": "Where is the railway station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 869.5
+      },
+      "totalMs": 869.8999999761581,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:37.978Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "pt",
+      "original": "Where is the train station?",
+      "translation": "Onde está a estação de trem?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 862.6999999284744
+      },
+      "totalMs": 863,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:38.853Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "pt",
+      "to": "en",
+      "original": "Onde fica a estação de trem?",
+      "translation": "Where is the train station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 660
+      },
+      "totalMs": 660.3999999761581,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:39.525Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "ja",
+      "original": "Where is the train station?",
+      "translation": "駅はどこ?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 556.6999999284744
+      },
+      "totalMs": 557,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:40.092Z",
+      "assistantAssessment": {
+        "verdict": "uncertain",
+        "severity": "minor",
+        "notes": "Meaning is preserved, but the Japanese phrasing is casual. Confirm register for the situation; 駅はどこですか is a neutral/polite alternative.",
+        "errors": [
+          {
+            "category": "register",
+            "sourceSpan": "Where is the train station?",
+            "targetSpan": "駅はどこ?",
+            "explanation": "Casual register needs contextual review."
+          }
+        ],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "ja",
+      "to": "en",
+      "original": "駅はどこですか？",
+      "translation": "Where is the station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 566.8000000715256
+      },
+      "totalMs": 567,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:40.669Z",
+      "assistantAssessment": {
+        "verdict": "uncertain",
+        "severity": "minor",
+        "notes": "Station is understandable, but the source railway-specific noun is less explicit in English. Context determines whether train/railway station should be retained.",
+        "errors": [
+          {
+            "category": "specificity",
+            "sourceSpan": "駅はどこですか？",
+            "targetSpan": "station",
+            "explanation": "Check preservation of railway specificity in context."
+          }
+        ],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "ko",
+      "original": "Where is the train station?",
+      "translation": "기차역은 어디에 있나요?",
+      "runtime": {
+        "preparationMs": 0.10000002384185791,
+        "inferenceMs": 849.5
+      },
+      "totalMs": 849.7999999523163,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:41.529Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "ko",
+      "to": "en",
+      "original": "기차역은 어디에 있나요?",
+      "translation": "Where is the train station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 670.3999999761581
+      },
+      "totalMs": 670.6000000238419,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:42.210Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "ar",
+      "original": "Where is the train station?",
+      "translation": "أين هي محطة القطار؟",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 832.1000000238419
+      },
+      "totalMs": 832.5,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:43.054Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "ar",
+      "to": "en",
+      "original": "أين محطة القطار؟",
+      "translation": "Where is the train station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 699.8999999761581
+      },
+      "totalMs": 700.0999999046326,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:43.765Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "hi",
+      "original": "Where is the train station?",
+      "translation": "ट्रेन स्टेशन कहां है?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 848.8999999761581
+      },
+      "totalMs": 849.1000000238419,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:44.625Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "hi",
+      "to": "en",
+      "original": "रेलवे स्टेशन कहाँ है?",
+      "translation": "Where is the Railway Station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 929.7999999523163
+      },
+      "totalMs": 929.8999999761581,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:15:45.565Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "en",
+      "to": "vi",
+      "original": "Where is the train station?",
+      "translation": "Trạm tàu ở đâu?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 1193.5999999046326
+      },
+      "totalMs": 1194.6999999284744,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:16:19.453Z",
+      "assistantAssessment": {
+        "verdict": "revise",
+        "severity": "minor",
+        "notes": "The meaning is understandable, but trạm tàu is awkward Vietnamese for a railway station. Prefer Ga tàu ở đâu? Native calibration remains pending.",
+        "errors": [
+          {
+            "category": "terminology",
+            "sourceSpan": "train station",
+            "targetSpan": "Trạm tàu",
+            "explanation": "Unidiomatic station terminology."
+          }
+        ],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    },
+    {
+      "from": "vi",
+      "to": "en",
+      "original": "Ga tàu ở đâu?",
+      "translation": "Where is the train station?",
+      "runtime": {
+        "preparationMs": 0,
+        "inferenceMs": 810.3999999761581
+      },
+      "totalMs": 810.6000000238419,
+      "appBuild": "14778e937da97ebb",
+      "at": "2026-12-07T15:16:20.276Z",
+      "assistantAssessment": {
+        "verdict": "no-issue-detected",
+        "severity": "none",
+        "notes": "The station-location question is preserved in this sample. This is assistant assessment, not native-speaker calibration.",
+        "errors": [],
+        "languageCompetence": "adequate-for-this-simple-sample",
+        "reviewer": "Codex assistant (underlying session model not exposed)",
+        "revision": "2026-12-07/session-assessment-v1",
+        "promptVersion": "2026-12-07.v1",
+        "humanReview": "pending",
+        "independentSecondOpinion": "pending"
+      }
+    }
+  ],
+  "assessmentSummary": {
+    "no-issue-detected": 16,
+    "revise": 2,
+    "uncertain": 4
+  }
+}

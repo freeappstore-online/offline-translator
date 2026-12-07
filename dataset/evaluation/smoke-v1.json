@@ -1,0 +1,20 @@
+{
+  "id": "multilingual-smoke-v1",
+  "revision": "2026-12-07.1",
+  "purpose": "Routing and runtime smoke test; not a quality benchmark or human gold standard.",
+  "referenceStatus": "assistant-authored-unreviewed",
+  "phrases": {
+    "en": "Where is the train station?",
+    "vi": "Ga tàu ở đâu?",
+    "zh": "火车站在哪里？",
+    "es": "¿Dónde está la estación de tren?",
+    "fr": "Où est la gare ?",
+    "de": "Wo ist der Bahnhof?",
+    "it": "Dov'è la stazione ferroviaria?",
+    "pt": "Onde fica a estação de trem?",
+    "ja": "駅はどこですか？",
+    "ko": "기차역은 어디에 있나요?",
+    "ar": "أين محطة القطار؟",
+    "hi": "रेलवे स्टेशन कहाँ है?"
+  }
+}

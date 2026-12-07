@@ -1,3 +1,4 @@
+import { isLanguage } from './languages'
 import type { Language } from './model-options'
 import type { TemplateReference } from './card-templates'
 import { matchKey } from './approved-phrases'
@@ -5,7 +6,7 @@ export const personalCardsKey = 'offline-translator-personal-cards-v1'
 export const personalCardsEvent = 'offline-translator-personal-cards-changed'
 export type PersonalVersion = { text: string; origin: 'ai' | 'user'; model?: { id: string; revision: string }; generatedAt?: string; editedAt?: string }
 export type PersonalCard = { collectionIds?: string[]; template?: TemplateReference; id: string; source: Language; original: string; translations: Partial<Record<Language, PersonalVersion>>; useInTranslate: boolean; createdAt: string; updatedAt: string }
-const language = (value: unknown): value is Language => value === 'en' || value === 'vi' || value === 'zh'
+const language = isLanguage
 export function parsePersonalCards(raw: string): PersonalCard[] {
   const parsed: unknown = JSON.parse(raw), ids = new Set<string>()
   if (!Array.isArray(parsed)) throw new Error('Personal card data is invalid.')

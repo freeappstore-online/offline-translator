@@ -1,3 +1,4 @@
+import { languageCatalog, type Language } from './languages'
 import { useSyncExternalStore } from 'react'
 export type Locale = 'en' | 'vi' | 'zh'
 const key = 'offline-translator-ui-language'
@@ -881,16 +882,15 @@ Object.assign(messages, {
     "zh": "请选择支持此语言对的模型。"
   }
 })
+Object.assign(messages, {'Camera reads English, Vietnamese and Chinese. Translation is available in 12 languages.': {vi:'Máy ảnh nhận dạng tiếng Anh, tiếng Việt và tiếng Trung. Có thể dịch sang 12 ngôn ngữ.',zh:'相机可识别英语、越南语和中文，并可翻译成12种语言。'}})
 export function t(text: string, values: Record<string, string | number> = {}) {
   const message = messages[text]?.[locale] ?? text
   return message.replace(/\{(\w+)\}/g, (match, name: string) => String(values[name] ?? match))
 }
-export function languageName(code: Locale) {
-  const native = { en: 'English', vi: 'Tiếng Việt', zh: '简体中文' }[code]
-  const localNames = {
-    en: { en: 'English', vi: 'Vietnamese', zh: 'Chinese, Simplified' },
-    vi: { en: 'Tiếng Anh', vi: 'Tiếng Việt', zh: 'Tiếng Trung giản thể' },
-    zh: { en: '英语', vi: '越南语', zh: '简体中文' },
-  }[locale]
-  return native === localNames[code] ? native : `${native} (${localNames[code]})`
+export function languageName(code: Language) {
+  if(code==='en')return 'English'
+  const item=languageCatalog[code]
+  let localized: string = item.english
+  try { localized = new Intl.DisplayNames([locale],{type:'language'}).of(item.lang) || item.english } catch { /* Native name remains readable. */ }
+  return item.name.toLocaleLowerCase()===localized.toLocaleLowerCase() ? item.name : `${item.name} (${localized})`
 }

@@ -1,5 +1,5 @@
 import { belongings, leftBelonging } from './shared-vocabulary'
-import type { Language } from './model-options'
+import type { CardLanguage as Language } from './languages'
 import type { Phrase } from './phrases'
 
 type Localized<T> = Record<Language, T>
@@ -92,5 +92,5 @@ export function buildApprovedIndex(cards: readonly Phrase[]) {
     }
   }
 
-  return (input: string, from: Language, to: Language) => index.get(from + ':' + to + ':' + matchKey(input)) ?? undefined
+  return (input: string, from: import('./languages').Language, to: import('./languages').Language) => index.get(from + ':' + to + ':' + matchKey(input)) ?? undefined
 }

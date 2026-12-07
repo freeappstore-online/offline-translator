@@ -1,3 +1,5 @@
+import { languageCatalog, isLanguage, isCardLanguage, isOpusPair, type Language, type CardLanguage } from './languages'
+import { LanguagePicker } from './LanguagePicker'
 import { CardLibrary } from './CardLibrary'
 import { readPersonalCards, personalCardsEvent, personalCardsKey, type PersonalCard } from './personal-cards'
 import { buildTranslationLookup } from './translation-lookup'
@@ -71,7 +73,15 @@ export default function App() {
   const [path, setPath] = useState(currentPath)
   const [language, setLanguage] = usePreference<TargetLanguage>('translator-target', 'vi', (value): value is TargetLanguage => value === 'vi' || value === 'zh')
   const [engine, setEngine] = usePreference<Engine>('translator-engine', 'opus', (value): value is Engine => value === 'opus' || value === 'multilingual')
-  const [pair, setPair] = usePreference<'en' | 'vi'>('translator-pair', 'en', (value): value is 'en' | 'vi' => value === 'en' || value === 'vi')
+  const [pair] = usePreference<'en' | 'vi'>('translator-pair', 'en', (value): value is 'en' | 'vi' => value === 'en' || value === 'vi')
+  const [translationFrom,setTranslationFrom] = usePreference<Language>('translator-from',engine==='opus'?'en':pair,isLanguage)
+  const [translationTo,setTranslationTo] = usePreference<Language>('translator-to',engine==='opus'?'vi':language,isLanguage)
+  useEffect(()=>{if(translationFrom===translationTo)setTranslationTo(translationFrom==='en'?'vi':'en')},[translationFrom,translationTo,setTranslationTo])
+  function changeTranslationPair(from: Language,to: Language) {
+    if(from===to)return
+    setTranslationFrom(from);setTranslationTo(to);setIncoming(undefined)
+    if(!modelFor(engine,from,to))setEngine('multilingual')
+  }
   const [cards, setCards] = useState<Phrase[]>([])
   const [personalCards, setPersonalCards] = useState(readPersonalCards)
   const [collection, setCollection] = useState<'shared' | 'personal' | 'results'>('shared')
@@ -82,12 +92,12 @@ export default function App() {
   const [history, setHistory] = useState(readLog)
   const logRef = useRef(history)
   const [storageError, setStorageError] = useState(false)
-  const [incoming, setIncoming] = useState<{ id: number; text: string; from: Locale; to: Locale; method: 'text' | 'camera' }>()
-  function useRecognizedText(text: string, from: Locale, to: Locale, method: 'text' | 'camera' = 'camera') {
+  const [incoming, setIncoming] = useState<{ id: number; text: string; from: Language; to: Language; method: 'text' | 'camera' }>()
+  function useRecognizedText(text: string, from: Language, to: Language, method: 'text' | 'camera' = 'camera') {
     if (from === to) return
     setIncoming({ id: Date.now(), text: text.slice(0, 500), from, to, method })
-    if (from === 'zh' || to === 'zh') { setEngine('multilingual'); setPair(from === 'zh' ? to as 'en' | 'vi' : from); setLanguage('zh') }
-    else { setPair('en'); setLanguage('vi') }
+    setTranslationFrom(from);setTranslationTo(to)
+    if (!modelFor(engine,from,to)) setEngine('multilingual')
     navigate('/translate')
   }
 
@@ -204,10 +214,10 @@ export default function App() {
         {(path === '/translate' || path === '/conversation') && (
           <>
             {path === '/translate'
-              ? <Translate personalCards={personalCards} key={engine + pair + language + (incoming?.id ?? 0)} cards={cards} engine={engine} incoming={incoming}
-                  from={engine === 'multilingual' ? pair : 'en'} to={engine === 'opus' ? 'vi' : language} log={logTranslation} />
-              : <VoiceConversation personalCards={personalCards} key={engine + pair + language} cards={cards} engine={engine}
-                  near={engine === 'multilingual' ? pair : 'en'} far={engine === 'opus' ? 'vi' : language}
+              ? <Translate personalCards={personalCards} key={engine + translationFrom + translationTo + (incoming?.id ?? 0)} cards={cards} engine={engine} incoming={incoming}
+                  from={translationFrom} to={translationTo} onPairChange={changeTranslationPair} log={logTranslation} />
+              : <VoiceConversation personalCards={personalCards} key={engine + translationFrom + translationTo} cards={cards} engine={engine}
+                  near={translationFrom} far={translationTo} onPairChange={changeTranslationPair}
                   log={logTranslation} />}
             <details className="mt-5 rounded-2xl bg-panel px-4 py-1">
               <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold">
@@ -215,17 +225,11 @@ export default function App() {
                 <span className="text-right text-muted">{engines[engine].split(' · ')[0]} <span aria-hidden="true">⌄</span></span>
               </summary>
               <div className="space-y-3 pb-3">
-              <label className="grid gap-1 text-sm font-semibold">{t('Languages')}<select className={control} value={engine === 'opus' ? 'en-vi' : pair + '-' + language} onChange={event => {
-                const [first, second] = event.target.value.split('-'); setIncoming(undefined); setPair(first as 'en' | 'vi'); setLanguage(second as TargetLanguage)
-              }}>
-                <option value="en-vi">{languageName('en')} ↔ {languageName('vi')}</option>
-                {engine === 'multilingual' && <><option value="en-zh">{languageName('en')} ↔ {languageName('zh')}</option><option value="vi-zh">{languageName('vi')} ↔ {languageName('zh')}</option></>}
-              </select></label>
               <label className="grid min-w-0 gap-1 text-sm font-semibold">{t("Translation model")}<select className={control + ' w-full'} value={engine} onChange={event => {
                   const next = event.target.value as Engine
                   setIncoming(undefined)
                   setEngine(next)
-                  if (next !== 'multilingual') setPair('en')
+                  if (next==='opus'&&!isOpusPair(translationFrom,translationTo)) {setTranslationFrom('en');setTranslationTo('vi')}
                 }}>
                   {Object.entries(engines).map(([id, name]) => <option key={id} value={id}>{name.split(' · ')[0]}</option>)}
                 </select>
@@ -245,8 +249,7 @@ export default function App() {
         {path === '/packs' && <>
           <Packs cards={cards} onReady={(nextEngine, from, to) => {
             setEngine(nextEngine)
-            if (from === 'zh' || to === 'zh') { setPair((from === 'zh' ? to : from) as 'en' | 'vi'); setLanguage('zh') }
-            else { setPair('en'); setLanguage('vi') }
+            setTranslationFrom(from);setTranslationTo(to)
             setIncoming({ id: Date.now(), text: '', from, to, method: 'text' })
           }} />
           <details className="mx-auto mt-3 max-w-2xl rounded-2xl bg-panel px-4 text-sm"><summary className="min-h-11 cursor-pointer py-3 text-muted">{t('Export test records')}</summary><div className="flex flex-wrap gap-2 pb-4">
@@ -263,33 +266,33 @@ export default function App() {
   )
 }
 
-function Translate({ cards, personalCards, engine, from, to, log, incoming }: {
+function Translate({ cards, personalCards, engine, from, to, log, incoming, onPairChange }: {
+  onPairChange: (from:Language,to:Language)=>void
   personalCards: PersonalCard[]
   cards: Phrase[]
   engine: Engine
   from: PhraseLanguage
   to: PhraseLanguage
   log: (entry: LogEntry) => void
-  incoming?: { text: string; from: Locale; to: Locale; method: 'text' | 'camera' }
+  incoming?: { text: string; from: Language; to: Language; method: 'text' | 'camera' }
 }) {
   const lookup = useMemo(() => buildTranslationLookup(cards, personalCards), [cards, personalCards])
   const [outgoing, setOutgoing] = useState<TranslationResult>()
-  const [swapped, setSwapped] = useState(incoming?.from === to)
-  const source = swapped ? to : from
-  const target = swapped ? from : to
+  const source = from
+  const target = to
 
   return (
     <div className="mx-auto grid max-w-xl gap-3">
       <TranslationPanel cards={cards} engine={engine} log={log} lookup={lookup}
-        initialText={incoming?.text} initialMethod={incoming?.method} from={source} to={target} onSwap={() => { setSwapped(value => !value); setOutgoing(undefined) }} showTitle={false} result={outgoing} onResult={setOutgoing} />
+        initialText={incoming?.text} initialMethod={incoming?.method} from={source} to={target} onSwap={() => { onPairChange(to,from); setOutgoing(undefined) }} onFromChange={code=>onPairChange(code,code===to?from:to)} onToChange={code=>onPairChange(code===from?to:from,code)} showTitle={false} result={outgoing} onResult={setOutgoing} />
     </div>
   )
 }
 
-type PhraseLanguage = Locale
+type PhraseLanguage = Language
 
 function typePrompt(language: PhraseLanguage) {
-  return t({ en: 'Type in English', vi: 'Type in Vietnamese', zh: 'Type in Simplified Chinese' }[language])
+  return isCardLanguage(language) ? t({ en: 'Type in English', vi: 'Type in Vietnamese', zh: 'Type in Simplified Chinese' }[language]) : t('Write in {language}', {language:languageName(language)})
 }
 
 type TranslationResult = { text: string; source: string; personal?: boolean; reviewWarning?: boolean }
@@ -371,8 +374,8 @@ async function runPhraseTranslation(options: {
   }
 }
 
-function VoiceConversation({ near, far, cards, personalCards, engine, log }: {
-  near: PhraseLanguage; far: PhraseLanguage; cards: Phrase[]; personalCards: PersonalCard[]; engine: Engine; log: (entry: LogEntry) => void
+function VoiceConversation({ near, far, cards, personalCards, engine, log, onPairChange }: {
+  onPairChange: (from:Language,to:Language)=>void; near: PhraseLanguage; far: PhraseLanguage; cards: Phrase[]; personalCards: PersonalCard[]; engine: Engine; log: (entry: LogEntry) => void
 }) {
   const lookup = useMemo(() => buildTranslationLookup(cards, personalCards), [cards, personalCards])
   const [style, setStyle] = usePreference<'chat' | 'face'>('conversation-style', 'chat', (value): value is 'chat' | 'face' => value === 'chat' || value === 'face')
@@ -404,6 +407,7 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log }: {
   }
   function copy(text: string) { void navigator.clipboard.writeText(text).then(() => setStatus('Copied'), () => setStatus('Could not copy. Select the translation to copy it.')) }
   return <div className="mx-auto max-w-xl space-y-3">
+    <div className="grid grid-cols-2 gap-3 rounded-2xl bg-panel p-3"><LanguagePicker label="Translate from" value={near} disabled={voiceBusy||translating} onChange={code=>onPairChange(code,code===far?near:far)}/><LanguagePicker label="Translate to" value={far} disabled={voiceBusy||translating} onChange={code=>onPairChange(code===near?far:near,code)}/></div>
     <div className="grid grid-cols-2 gap-1 rounded-2xl bg-panel p-1" role="tablist" aria-label={t('Conversation style')}>
       {([['chat', 'Chat'], ['face', 'Face to face']] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={style === id} disabled={voiceBusy || translating}
         className={`min-h-11 rounded-xl px-3 text-sm font-semibold disabled:opacity-50 ${style === id ? 'bg-accent text-on-accent' : 'text-muted'}`} onClick={() => setStyle(id)}>{t(label)}</button>)}
@@ -434,7 +438,7 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log }: {
         const output = turns.findLast(turn => turn.to === code)
         return <section key={code} className={`flex min-h-0 flex-1 flex-col justify-between gap-2 p-4 ${index === 0 ? 'rotate-180 bg-panel text-ink' : 'bg-accent-soft text-ink'}`} aria-label={languageName(code)}>
           <div className="flex items-center justify-between gap-2"><p className="min-w-0 text-sm font-semibold">{languageName(code)}</p><div className="flex shrink-0 items-center">{output && <><ReadAloud text={output.translation} language={code} /><button type="button" className="min-h-11 px-2 text-xs text-accent" onClick={() => copy(output.translation)}>{t('Copy')}</button></>}</div></div>
-          <p className="min-h-0 flex-1 overflow-y-auto wrap-anywhere text-2xl font-semibold leading-snug sm:text-3xl" lang={code}>{output?.translation || t('Translation will appear here')}</p>
+          <p className="min-h-0 flex-1 overflow-y-auto wrap-anywhere text-2xl font-semibold leading-snug sm:text-3xl" lang={code} dir={languageCatalog[code].direction}>{output?.translation || t('Translation will appear here')}</p>
           {output?.personal && <p className="text-xs text-muted">{t('Personal card · unreviewed')}</p>}
           {output?.reviewWarning && <p className="text-xs text-warning">{t('High risk · pending human review')}</p>}
           <div className="flex items-end justify-between gap-3"><p className={`max-h-16 min-w-0 flex-1 overflow-y-auto wrap-anywhere text-sm ${previews[code] != null ? 'text-interim' : 'text-ink'}`} lang={code} aria-live="polite">{previews[code] ?? heard[code] ?? t('Tap to speak')}</p><div className="max-w-36">{microphone(code)}</div></div>
@@ -446,7 +450,7 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log }: {
   </div>
 }
 
-function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = true, result, onResult, onSwap, initialText, initialMethod }: {
+function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = true, result, onResult, onSwap, onFromChange, onToChange, initialText, initialMethod }: {
   cards: Phrase[]
   engine: Engine
   from: PhraseLanguage
@@ -455,6 +459,8 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
   initialText?: string
   initialMethod?: 'text' | 'camera'
   onSwap?: () => void
+  onFromChange?: (language:Language)=>void
+  onToChange?: (language:Language)=>void
   showTitle?: boolean
   result?: TranslationResult
   onResult: (result: TranslationResult | undefined) => void
@@ -474,9 +480,10 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
   const inputId = `draft-${from}`
   const suggestionsId = `suggestions-${from}`
   const suggestions = useMemo(() => {
+    if(!isCardLanguage(from)||!isCardLanguage(to))return []
     const ranked = rankSuggestions(draft, cards, from)
     const current = draft.trim()
-    return ranked.filter(({ card }) => card[from] !== current)
+    return ranked.filter(({ card }) => card[from as CardLanguage] !== current)
   }, [draft, cards, from])
   const showSuggestions = suggestOpen && suggestions.length > 0
 
@@ -509,7 +516,7 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
   }
 
   function acceptSuggestion(card: Phrase) {
-    const text = card[from]
+    const text = card[from as CardLanguage]
     request.current?.abort()
     request.current = null
     setSuggestOpen(false)
@@ -548,23 +555,15 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
     }}>
       <div className="rounded-[1.5rem] bg-panel p-4 sm:p-5">
       <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
-        <label className="min-w-0 text-xs font-semibold text-accent">{t('Translate from')}
-          <select aria-label={t('From')} value={from} disabled={busy || speechBusy} onChange={event => { if (event.target.value !== from) onSwap?.() }} className={control + ' mt-2 w-full min-w-0 bg-panel px-2 text-sm'}>
-            {[from, ...(onSwap ? [to] : [])].map(code => <option key={code} value={code}>{code === 'en' ? '🇬🇧' : code === 'vi' ? '🇻🇳' : '🇨🇳'} {languageName(code)}</option>)}
-          </select>
-        </label>
+        <LanguagePicker label="Translate from" value={from} disabled={busy||speechBusy} onChange={code=>onFromChange?.(code)}/>
         <button type="button" disabled={!onSwap || busy || speechBusy} onClick={onSwap} aria-label={t('Swap languages')} className="flex size-12 items-center justify-center rounded-full bg-accent text-2xl text-on-accent disabled:opacity-50">⇄</button>
-        <label className="min-w-0 text-xs font-semibold text-accent">{t('Translate to')}
-          <select aria-label={t('To')} value={to} disabled={busy || speechBusy} onChange={event => { if (event.target.value !== to) onSwap?.() }} className={control + ' mt-2 w-full min-w-0 bg-panel px-2 text-sm'}>
-            {[to, ...(onSwap ? [from] : [])].map(code => <option key={code} value={code}>{code === 'en' ? '🇬🇧' : code === 'vi' ? '🇻🇳' : '🇨🇳'} {languageName(code)}</option>)}
-          </select>
-        </label>
+        <LanguagePicker label="Translate to" value={to} disabled={busy||speechBusy} onChange={code=>onToChange?.(code)}/>
       </div>
       <h2 id={headingId} className="sr-only">{languageName(from)} → {languageName(to)}</h2>
       {showTitle && <p className="sr-only">{languageName(from)} → {languageName(to)}</p>}
       <label htmlFor={inputId} className="sr-only">{t('Write in {language}', { language: languageName(from) })}</label>
       <div className="rounded-2xl border border-line bg-panel p-3 shadow-sm">
-        <textarea id={inputId} lang={from} className={`block min-h-24 w-full resize-none border-0 bg-transparent py-2 text-lg outline-none placeholder:text-muted ${speechPreview !== null ? 'text-interim' : 'text-ink'}`} rows={3}
+        <textarea id={inputId} lang={from} dir={languageCatalog[from].direction} className={`block min-h-24 w-full resize-none border-0 bg-transparent py-2 text-lg outline-none placeholder:text-muted ${speechPreview !== null ? 'text-interim' : 'text-ink'}`} rows={3}
           disabled={speechBusy} required maxLength={500} placeholder={typePrompt(from)} value={speechPreview ?? draft}
           role="combobox" aria-autocomplete="list" aria-expanded={showSuggestions} aria-controls={suggestionsId}
           aria-activedescendant={activeOptionId}
@@ -604,8 +603,8 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
                       onMouseEnter={() => setActiveSuggest(index)}
                       onClick={() => acceptSuggestion(card)}>
                       <span className="min-w-0 flex-1">
-                        <span className="block wrap-anywhere text-sm font-medium" lang={from}>{card[from]}</span>
-                        <span className="mt-0.5 block wrap-anywhere text-xs text-muted" lang={to}>{card[to]}</span>
+                        <span className="block wrap-anywhere text-sm font-medium" lang={from}>{card[from as CardLanguage]}</span>
+                        <span className="mt-0.5 block wrap-anywhere text-xs text-muted" lang={to} dir={languageCatalog[to].direction}>{card[to as CardLanguage]}</span>
                         {needsHumanReviewWarning(card) && (
                           <span className="mt-1 block text-xs font-semibold text-warning">{t("High risk · pending human review")}</span>
                         )}
@@ -623,7 +622,7 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
       <div className="relative flex min-h-40 flex-1 flex-col rounded-[1.5rem] bg-panel p-5 text-ink" role="status">
         <div className="flex items-start justify-between gap-2"><p className="text-sm font-semibold text-accent">{t('{language} translation', { language: languageName(to) })}</p>{result && <ReadAloud text={result.text} language={to} />}</div>
         {result ? <>
-          <p className="mt-1 wrap-anywhere text-xl font-semibold leading-snug sm:text-2xl" lang={to}>{result.text}</p>
+          <p className="mt-1 wrap-anywhere text-xl font-semibold leading-snug sm:text-2xl" lang={to} dir={languageCatalog[to].direction}>{result.text}</p>
           <p className="mt-2 text-sm text-muted" lang={from}>{draft}</p><p className="mt-1 text-xs text-muted">{result.source}</p>
           {result.reviewWarning && (
             <p className="mt-2 text-xs font-semibold text-warning">{t("High risk · pending human review")}</p>

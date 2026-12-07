@@ -77,3 +77,7 @@ A browser worker MUST use the shipped q8 checkpoint/runtime, bypass lookup for `
 ## Next connection work
 
 Implement bounded provider adapters; calibrate independent judges with EN↔VI holdout/regression cases and human audits including AI passes; add second-judge routing and measured budget enforcement. Connect actual-browser execution. Add pair/domain/device score summaries only from real results. Add hosted auth, queues and remote publication only if collaboration/scale needs them. None of these are silently simulated in this setup.
+
+## 2026-12-07 · Multilingual quality workflow
+
+See [TRANSLATION_QUALITY.md](TRANSLATION_QUALITY.md). The workstation now exposes 12-language evaluation choices, a 22-direction frozen runtime smoke suite, actual browser-runner execution, per-language sample coverage, deterministic screening and separately queued secondary assessments. Use a different REVIEW_SECONDARY_MODEL for second opinions. The new meaning worker is manual and bounded; without `--execute` it never calls a provider. Recommendations still require pair/direction/device evidence. Browser execution is implemented; native-device coverage, agent calibration, broader regression suites and quality-qualified releases require further evidence. The older "browser worker not implemented" notes above describe the original foundation, superseded by this section.

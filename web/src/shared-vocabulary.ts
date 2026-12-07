@@ -1,4 +1,4 @@
-import type { Language } from './model-options'
+import type { CardLanguage as Language } from './languages'
 
 type Words = Record<Language, string>
 export const belongings: Record<string, Words> = {

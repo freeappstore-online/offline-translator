@@ -1,0 +1,51 @@
+# Translation quality framework · policy 2026-12-07.v1
+
+## Scope and language states
+
+The app exposes English, Vietnamese, Chinese (Simplified), Spanish, French, German, Italian, Portuguese, Japanese, Korean, Arabic and Hindi through the existing pinned M2M100 q8 WASM model. OPUS is only English→Vietnamese or Vietnamese→English. Model-language coverage does not establish acceptable quality for every direction. The interface remains localized in English/Vietnamese/Chinese. Shared phrase cards/templates retain their actual three-language translations. Camera recognition sources remain English/Vietnamese/Chinese; camera output and ordinary text/voice translation can target the 12-language catalog. No missing card or OCR resource is invented.
+
+A language direction has separate states: model-covered, runtime-tested, AI-assessed, human-calibrated, release-qualified. Do not compress these into an "accuracy" badge. No language is release-qualified merely because its model runs or an agent returns no issue. The workstation's Language quality page reports samples and pending calibration, not certification.
+
+Source coverage: https://huggingface.co/facebook/m2m100_418M . The app uses Xenova/m2m100_418M at revision 9c374f0b7aca709787cea97b047bfbbd1559d177, q8, Transformers.js 4.3.2, single-thread WASM. The upstream model card documents the language codes; the browser smoke suite validates the app runtime separately.
+
+## Reproducible evaluation workflow
+
+1. Freeze a versioned test set, with case IDs, direction, domain, context, reference provenance and expected protected entities. Keep calibration, holdout and regression sets separate. AI-authored references are unreviewed drafts, never human gold.
+2. Queue a browser-evaluation job. Pin model/revision, dtype, runtime, test-set revision, source→target and device/browser profile. Model-only jobs MUST bypass cards. Hybrid jobs are separate product-route tests; a stored card cannot count as a model success.
+3. Run the job using Evaluation → Run queued browser evaluations. The actual browser executes the same model worker as the app, stores outputs, preparation/inference/total timings, technical failures, browser details and app fingerprint. The page must stay open. Do not substitute a Python full-precision model or treat desktop WebKit as proof of iPhone Safari behavior.
+4. Screen outputs using `dataset/evaluation/checks.mjs`. It flags empty/failed output, identical long output, missing literal numbers/identifiers, likely target-script mismatches, changed clock values and extreme output length. Flags are triage signals. Clock format normalization, script checks and literal matching do not understand all linguistic equivalents. Existing EN/VI/ZH negation/time checks remain limited to those languages.
+5. Import explicit test logs or select browser outputs, then Queue meaning checks. A primary agent compares source and target directly using meaning, omissions, additions, negation, names/entities, numbers and register. It supplies error spans, rationale, severity, competence and provenance. Low competence → uncertain, not pass. Backtranslation alone is insufficient. The candidate model's brand is excluded from the assessor input.
+6. Queue a second opinion for serious/uncertain outputs, disagreements, high-risk domains AND a stratified sample of apparent passes. The secondary adapter requires a different model ID. Different model IDs are not proof of independence; prefer a different model family/provider when possible. Review both judgments. Do not majority-vote medical or legal ambiguity into approval.
+7. A human reviews calibrated samples, every unresolved critical error, high-risk ambiguity and sampled passes. Record reviewer, expertise/limitations, notes and decision. Agent agreement is evidence, not native-speaker approval. Preserve rejected outputs as regressions.
+8. Compare the candidate to the previous pinned baseline on the SAME frozen cases and devices. Block a quality-qualified release on unresolved critical failures, unknown target-language competence or unreviewed severe regressions. Report raw counts/coverage and confidence limitations. Numeric acceptance thresholds require calibration and a recorded policy revision; no invented percentage-accurate targets.
+9. Record a release evidence checkpoint after current explicit human acceptance of included evidence. Workstation checkpoints do NOT publish artifacts, certify overall accuracy or bypass a remote-pack release process. Versioned downloadable manifests and rollbacks remain separate future work.
+
+## Initial suites
+
+`dataset/evaluation/smoke-v1.json` defines 22 directions: English↔each other language, one station question each. The workstation can queue the suite. Purpose: test model routing and capture runtime outputs. It cannot establish robust quality. References are assistant-authored and unreviewed. Add non-English direct-pair tests and per-direction cases for negation, names, numbers/currency, time/date, idioms, long text and colloquial text before calibration. Maintain previous bakery/kitchen, blue-door/window and missing-clock/evening findings as regression seeds with provenance.
+
+## Connecting AI agents
+
+The provider-independent job API and manual CLI remain available. The bounded meaning worker is `dataset/agents/workstation-worker.mjs`:
+
+```
+node dataset/agents/workstation-worker.mjs
+```
+
+Without `--execute` it prints configuration readiness and makes ZERO provider calls. To run later, configure REVIEW_API_KEY (or OPENAI_API_KEY), REVIEW_MODEL, optional REVIEW_API_BASE, and a pinned REVIEW_MODEL_REVISION. REVIEW_SECONDARY_MODEL must differ from the primary for second opinions. Use explicit bounded execution:
+
+```
+node dataset/agents/workstation-worker.mjs --execute --max-jobs 1 --max-input-chars 20000 --max-output-tokens 1600
+```
+
+Calls are sequential, bounded by input size, output tokens, job count and timeout. This limits usage, not a monetary spend guarantee; set provider-side spending limits before unattended use. Heartbeats retain leases. Invalid results fail rather than becoming approvals. No scheduler or paid agent starts merely by opening the app. API keys stay on the server/worker. Imported private text is not transmitted until a developer explicitly executes a provider worker.
+
+## Evidence and privacy
+
+All evidence is local SQLite and gitignored by default. Explicit developer-exported snapshots can be retained privately. Preserve original/translation, language direction, input stage, actual model/revision, build, test-set version, timestamps, runtime/device and evaluator/prompt/settings. Append new judgments and human decisions; never silently overwrite previous evaluations. ASR and OCR errors must remain distinguishable from translation errors. Do not upload production text/photos/audio automatically. Remote metric workers such as MetricX/xCOMET remain optional and require language/license/calibration checks before use.
+
+## Initial evidence · 2026-12-07
+
+`docs/experiments/multilingual-smoke-2026-12-07.json` retains 22 successful model-only browser outputs across all 12 languages, actual timing/build metadata and assistant assessments. Two earlier development-startup reloads were cancelled and not counted as successful results. The station-question sample yielded 16 no-issue-detected, two revise and four uncertain assistant assessments. Findings include German article agreement, unidiomatic Vietnamese station terminology and register/specificity questions. These are sample-level judgments, not overall pass rates. Human acceptance and independent second opinions are pending; no release certification was granted. French→Spanish was additionally checked in the ordinary Translate UI, outside the frozen 22-direction suite.
+
+First-use model preparation/download now has a separate ten-minute upper bound; inference still has a fresh three-minute bound. This prevents large model downloads from consuming the inference deadline. It does not make initial downloads faster. Browser benchmark workers release model memory after a batch; normal translation can still keep its worker warm.

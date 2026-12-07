@@ -1,4 +1,4 @@
-import type { Language } from './model-options'
+import type { CardLanguage as Language } from './languages'
 export const ocrCache = 'offline-translator-ocr-data-v1'
 export const ocrRuntimeCache = 'offline-translator-ocr-runtime-v1'
 export const ocrRuntimeFiles = ['/ocr-runtime/worker.min.js', '/ocr-runtime/tesseract-core-lstm.wasm.js', '/ocr-runtime/tesseract-core-lstm.wasm']

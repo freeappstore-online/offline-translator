@@ -238,3 +238,7 @@ Results:
 ## 2026-12-03 — Durable workstation foundation
 
 See [WORKSTATION.md](WORKSTATION.md) for the complete workflow and worker contract. `/review` now opens a workflow dashboard alongside the existing card editor. SQLite stores provider-independent queued jobs, imported translation batches, immutable evidence, named human decisions and release evidence checkpoints. Draft/critic buttons enqueue work instead of invoking a provider. Workers connect later through lease/heartbeat/result endpoints. No agent is auto-started, no key is required for setup, and no new provider calls or publication are performed. Recommendations remain provisional until further pair/direction/device capability testing. Public app navigation and offline runtime are unchanged.
+
+## 2026-12-07 — 12-language translation quality pilot
+
+The runtime language catalog is now separate from the EN/VI/ZH shared-card schema. See TRANSLATION_QUALITY.md for the versioned screening, primary/secondary AI assessment and human gate workflow. The first actual-browser suite completed 22 model-only directions across 12 languages; Codex assistant assessments were recorded as AI evidence, never human approval. Six flagged/uncertain cases and two sampled apparent passes have second-opinion jobs queued locally. External provider calls: zero. Native calibration and independent second opinions remain pending. Generated test data and a sanitized runtime report are versioned; the SQLite review store and user histories remain private.

@@ -1,5 +1,5 @@
 import { scorePhrase } from './suggest-phrases'
-import type { Language } from './model-options'
+import type { CardLanguage as Language } from './languages'
 export type TemplateField = { id: string; label: string; kind: 'name' | 'identifier' | 'date' | 'text' }
 export type CardTemplate = { id: string; revision: number; title: string; fields: readonly string[]; wording: Record<Language, string> }
 export type TemplateReference = { id: string; revision: number; source: Language; values: Record<string, string> }

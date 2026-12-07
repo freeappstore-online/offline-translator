@@ -1,3 +1,4 @@
+import { screenTranslation } from '../../dataset/evaluation/checks.mjs'
 import type { Language } from './model-options'
 
 declare const __TRANSLATOR_BUILD__: string
@@ -84,21 +85,22 @@ function checkDetails(original: string, translated: string, from: Language, to: 
     const period = evening.test(text) ? 'pm' : morning.test(text) ? 'am' : undefined
     return { hour, minute, period, canonical: period === 'pm' ? hour % 12 + 12 : period === 'am' ? hour % 12 : hour }
   }
-  const sourceTime = clock(original), targetTime = clock(translated)
+  const covered = ['en','vi','zh'].includes(from) && ['en','vi','zh'].includes(to)
+  const sourceTime = covered ? clock(original) : undefined, targetTime = covered ? clock(translated) : undefined
   if (sourceTime) {
     if (!targetTime || targetTime.minute !== sourceTime.minute ||
       (sourceTime.period && (targetTime.period || targetTime.hour > 12) ? targetTime.canonical !== sourceTime.canonical : targetTime.hour !== sourceTime.hour)) errors.push('Time may be missing or changed.')
     else if (sourceTime.period && !targetTime.period && targetTime.hour <= 12) errors.push('Time of day may be missing.')
   }
-  if ((evening.test(original) && morning.test(translated)) || (morning.test(original) && evening.test(translated))) errors.push('Time of day may have changed between morning and evening.')
-  if (negation[from].test(original) !== negation[to].test(translated)) errors.push('Negation or question wording may have changed.')
+  if (covered && ((evening.test(original) && morning.test(translated)) || (morning.test(original) && evening.test(translated)))) errors.push('Time of day may have changed between morning and evening.')
+  if (Object.hasOwn(negation,from) && Object.hasOwn(negation,to) && negation[from as keyof typeof negation].test(original) !== negation[to as keyof typeof negation].test(translated)) errors.push('Negation or question wording may have changed.')
   return errors
 }
 
 export function checkMeaning(entry: LogEntry): MeaningCheck {
   if (!entry.translation) return { status: 'unavailable', errors: [] }
-  const errors = checkDetails(entry.original, entry.translation, entry.from, entry.to)
-  return { status: errors.length ? 'review' : 'direct checks only', errors }
+  const errors = [...checkDetails(entry.original, entry.translation, entry.from, entry.to),...screenTranslation(entry).flags]
+  return { status: errors.length ? 'review' : 'direct checks only', errors, note: 'Deterministic screening only; semantic accuracy requires independent assessment.' }
 }
 
 export function exportLog(entries: LogEntry[]) {

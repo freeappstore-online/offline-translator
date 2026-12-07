@@ -84,7 +84,7 @@ export function loadEnvFiles() {
   }
 }
 
-export async function chatJson({ system, user, model }) {
+export async function chatJson({ system, user, model, maxTokens = 1600, signal = AbortSignal.timeout(120000) }) {
   loadEnvFiles()
   const key = process.env.REVIEW_API_KEY || process.env.OPENAI_API_KEY
   const base = (process.env.REVIEW_API_BASE || 'https://api.openai.com/v1').replace(/\/$/, '')
@@ -94,6 +94,7 @@ export async function chatJson({ system, user, model }) {
   }
   const response = await fetch(`${base}/chat/completions`, {
     method: 'POST',
+    signal,
     headers: {
       authorization: `Bearer ${key}`,
       'content-type': 'application/json',
@@ -101,6 +102,7 @@ export async function chatJson({ system, user, model }) {
     body: JSON.stringify({
       model: chosen,
       temperature: 0.2,
+      max_tokens: maxTokens,
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: system },

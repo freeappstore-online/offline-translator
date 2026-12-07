@@ -1,3 +1,4 @@
+import { isCardLanguage, type CardLanguage } from './languages'
 import type { Language } from './model-options'
 import type { Phrase } from './phrases'
 import { normalize } from './text-normalize'
@@ -71,7 +72,7 @@ const features = (value: string, lang: Language): Features => {
   return { text, words: new Set(tokens(text, lang)), grams: bigrams([...text.replace(/\s+/g, '')]), cjk: isCjk(lang, text) }
 }
 const featureCache = new WeakMap<Phrase, Partial<Record<Language, { source: string; value: Features }>>>()
-function candidateFeatures(card: Phrase, lang: Language) {
+function candidateFeatures(card: Phrase, lang: CardLanguage) {
   const entries = featureCache.get(card) ?? {}
   if (entries[lang]?.source !== card[lang]) entries[lang] = { source: card[lang], value: features(card[lang], lang) }
   featureCache.set(card, entries)
@@ -101,6 +102,7 @@ export function rankSuggestions(
   from: Language,
   options: { limit?: number; minScore?: number } = {},
 ): PhraseSuggestion[] {
+  if (!isCardLanguage(from)) return []
   const trimmed = query.trim()
   const minLength = from === 'zh' || /[\u3400-\u9fff]/u.test(trimmed) ? 1 : 2
   if (trimmed.length < minLength) return []

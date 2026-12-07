@@ -1,3 +1,4 @@
+import { languageCatalog } from './languages'
 import { prepareInferenceRuntime } from './inference-runtime'
 import { env, pipeline, WhisperTextStreamer, type WhisperTokenizer, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers'
 import { speechCache, speechModel } from './speech-model'
@@ -32,7 +33,7 @@ self.onmessage = ({ data }: MessageEvent<{ id: number; samples?: Float32Array; l
     let partial = ''
     const streamer = data.stream ? new WhisperTextStreamer(recognizer.tokenizer as WhisperTokenizer, { skip_prompt: true, callback_function: text => { partial += text; self.postMessage({ id: data.id, partial: partial.trim() }) } }) : undefined
     const result = await recognizer(data.samples, {
-      language: { en: 'english', vi: 'vietnamese', zh: 'chinese' }[data.language], task: 'transcribe',
+      language: languageCatalog[data.language].speech, task: 'transcribe',
       return_timestamps: false, max_new_tokens: 128, streamer,
     })
     const output = Array.isArray(result) ? result[0] : result

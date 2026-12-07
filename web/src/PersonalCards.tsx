@@ -1,3 +1,4 @@
+import { languageCodes, isOpusPair } from './languages'
 import { useEffect, useRef, useState } from 'react'
 import { CollectionPicker } from './CollectionPicker'
 import { TemplateBuilder } from './TemplateBuilder'
@@ -12,7 +13,7 @@ import { buildChanges } from './build-changes'
 import { readPersonalCards, savePersonalCard, writePersonalCards, exportPersonalCards, type PersonalCard, type PersonalVersion } from './personal-cards'
 const field = 'min-h-11 w-full rounded-xl border border-line bg-paper p-3 text-base text-ink'
 const button = 'min-h-11 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent disabled:opacity-50'
-const codes: Language[] = ['en', 'vi', 'zh']
+const codes = languageCodes
 export function PersonalCards({ cards, engine, target, onUse, onLog, initialText = '', initialCollection, editorOnly = false, onDone, editCard }: { editCard?: PersonalCard; initialText?: string; initialCollection?: string; editorOnly?: boolean; onDone?: () => void; cards: PersonalCard[]; engine: Engine; target: Language; onUse: (text: string, from: Language, to: Language) => void; onLog: (entry: LogEntry) => void }) {
   const [createMode, setCreateMode] = useState<'template' | null>(editorOnly ? 'template' : null), [template, setTemplate] = useState<TemplateReference>()
   const [editing, setEditing] = useState(false), [id, setId] = useState<string>(), [source, setSource] = useState<Language>('en'), [original, setOriginal] = useState('')
@@ -21,7 +22,7 @@ export function PersonalCards({ cards, engine, target, onUse, onLog, initialText
   const [collectionIds, setCollectionIds] = useState<string[]>(initialCollection ? [initialCollection] : [])
   const [removed, setRemoved] = useState<PersonalCard>()
   const request = useRef<AbortController | null>(null), alive = useRef(true), editor = useRef<HTMLDivElement>(null)
-  const resolvedEngine = source === 'zh' || targets.includes('zh') ? 'multilingual' : modelChoice
+  const resolvedEngine = targets.some(target=>!isOpusPair(source,target)) ? 'multilingual' : modelChoice
   useEffect(() => { alive.current = true; return () => { alive.current = false; request.current?.abort() } }, [])
   const valid = Boolean(original.trim() && original.length <= 500 && targets.length && targets.every(code => versions[code]?.text.trim() && versions[code]!.text.length <= 500))
   function open(card?: PersonalCard) {
@@ -72,7 +73,7 @@ export function PersonalCards({ cards, engine, target, onUse, onLog, initialText
         <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Original language" value={source} disabled={busy} onChange={code => changeSource(original, code)} /><LanguagePicker label="Translate to" value={targets[0] ?? (source === 'en' ? 'vi' : 'en')} disabled={busy} onChange={code => { if (code === source) changeSource(original, targets[0] ?? (source === 'en' ? 'vi' : 'en')); setTargets(previous => [code, ...previous.slice(1).filter(item => item !== code && item !== source)]) }} /></div>
         <label className="block text-sm font-semibold">{t('Original phrase')}<textarea className={field + ' mt-1 min-h-24'} lang={source} value={original} maxLength={500} disabled={busy} required onChange={event => changeSource(event.target.value)} /></label>
         <details><summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">{t('Additional translations')}</summary><fieldset disabled={busy}><legend className="sr-only">{t('Translate into')}</legend><div className="mt-1 flex flex-wrap gap-x-4">{codes.filter(code => code !== source && code !== targets[0]).map(code => <label key={code} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 accent-accent" type="checkbox" checked={targets.includes(code)} onChange={event => setTargets(previous => event.target.checked ? [...previous, code] : previous.filter(item => item !== code))} />{languageName(code)}</label>)}</div></fieldset></details>
-        <label className="block text-sm font-semibold">{t('Translation model')}<select className={field + ' mt-1'} disabled={busy} value={resolvedEngine} onChange={event => setModelChoice(event.target.value as Engine)}>{Object.keys(engines).filter(key => key === 'multilingual' || (source !== 'zh' && !targets.includes('zh'))).map(key => <option key={key} value={key}>{key === 'opus' ? 'OPUS-MT' : 'M2M100'}</option>)}</select></label>
+        <label className="block text-sm font-semibold">{t('Translation model')}<select className={field + ' mt-1'} disabled={busy} value={resolvedEngine} onChange={event => setModelChoice(event.target.value as Engine)}>{Object.keys(engines).filter(key => key === 'multilingual' || targets.every(target=>isOpusPair(source,target))).map(key => <option key={key} value={key}>{key === 'opus' ? 'OPUS-MT' : 'M2M100'}</option>)}</select></label>
         <p className="text-xs text-muted">{t('Drafts are generated on this device. First use may download the selected model; prepare it in Packs for offline use. You can also enter translations yourself.')}</p>
         <button type="button" className={button} disabled={busy || !original.trim() || !targets.length} onClick={() => void generate()}>{t('Generate translations')}</button>
         {busy && <button type="button" className="ml-3 min-h-11 text-sm text-muted underline" onClick={() => request.current?.abort()}>{t('Cancel')}</button>}

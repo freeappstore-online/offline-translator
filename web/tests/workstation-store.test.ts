@@ -42,7 +42,7 @@ test('browser evaluation requires one output per frozen case',()=>{
  s.enqueue('browser-evaluation',{from:'en',to:'vi',model:'checkpoint',revision:'hash',testSet:'frozen-v1',deviceProfile:'Safari',route:'model-only',cases:[{original:'Where?'}]})
  const c=s.claim(['browser-evaluation'],'browser').job
  assert.throws(()=>s.complete(c.id,c.lease,{worker:'browser',model:'checkpoint',revision:'hash',outputs:[]}),/per frozen case/)
- s.complete(c.id,c.lease,{worker:'browser',model:'checkpoint',revision:'hash',outputs:[{translation:'Ở đâu?'}]});assert.equal(s.snapshot().evidence[0].data.payload.route,'model-only')
+ s.complete(c.id,c.lease,{worker:'browser',model:'checkpoint',revision:'hash',outputs:[{translation:'Ở đâu?'}]});assert.equal(s.snapshot().evidence.find((row:any)=>row.data.kind==='browser-evaluation').data.payload.route,'model-only')
  }finally{s.close()}
 })
 
@@ -58,4 +58,21 @@ test('expired worker leases requeue, full exports preserve immutable evidence an
  const exported=s.snapshot(true);assert.equal(exported.evidence.length,1);assert.ok(exported.audit.length>=4)
  assert.throws(()=>s.complete(job.id,second.lease,{}),/lease/)
  }finally{s.close();rmSync(dir,{recursive:true})}
+})
+
+test('second opinions are separate jobs and require a completed primary assessment',()=>{
+ const s=openWorkstation(':memory:');try {
+ s.importBatch('Spanish sample',[{original:'Where is the station?',translation:'¿Dónde está la estación?',from:'en',to:'es'}])
+ const id=s.snapshot().evidence[0].id
+ assert.equal(s.assess([id],'secondary').count,0)
+ assert.equal(s.assess([id]).count,1)
+ const primary=s.claim(['meaning'],'primary').job
+ s.complete(primary.id,primary.lease,{worker:'primary',model:'judge-a',revision:'v1',verdict:'no-issue-detected',notes:'Fixture assessment, not a native review.'})
+ assert.equal(s.assess([id],'secondary').count,1);assert.equal(s.assess([id],'secondary').count,0)
+ const secondary=s.claim(['meaning'],'secondary').job
+ assert.equal(secondary.payload.stage,'secondary');assert.equal(secondary.payload.primaryModel,'judge-a')
+ assert.equal(secondary.payload.entry.to,'es');assert.equal(secondary.payload.screen.meaning,'not-assessed')
+ assert.throws(()=>s.complete(secondary.id,secondary.lease,{worker:'secondary',model:'judge-a',revision:'v1',verdict:'no-issue-detected',notes:'Same judge'}),/different model/)
+ assert.throws(()=>s.release('unreviewed',[id]),/human/)
+ }finally{s.close()}
 })
