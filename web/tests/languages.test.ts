@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {languageCodes,languageCatalog,isLanguage} from '../src/languages'
+import {dedicatedModelFor} from '../src/dedicated-registry'
 import {modelFor} from '../src/model-options'
 import {packagesForPair,recommendedPackages,estimateSelection} from '../src/package-plan'
 import {buildApprovedIndex} from '../src/approved-phrases'
@@ -10,7 +11,7 @@ import {screenTranslation} from '../../dataset/evaluation/checks.mjs'
 import smoke from '../../dataset/evaluation/smoke-v1.json'
 test('all 12 languages have complete metadata, native names and pinned model routing in 132 directions',()=>{
  assert.equal(languageCodes.length,12);assert.equal(languageCatalog.ar.direction,'rtl')
- for(const from of languageCodes){assert.ok(isLanguage(from));assert.ok(languageCatalog[from].speech);assert.ok(smoke.phrases[from]);for(const to of languageCodes){const m=modelFor('multilingual',from,to);assert.equal(Boolean(m),from!==to);if(m)assert.match(m.revision,/^[a-f0-9]{40}$/);assert.equal(Boolean(modelFor('opus',from,to)),from==='en'&&to==='vi'||from==='vi'&&to==='en')}}
+ for(const from of languageCodes){assert.ok(isLanguage(from));assert.ok(languageCatalog[from].speech);assert.ok(smoke.phrases[from]);for(const to of languageCodes){const m=modelFor('multilingual',from,to);assert.equal(Boolean(m),from!==to);if(m)assert.match(m.revision,/^[a-f0-9]{40}$/);assert.equal(Boolean(modelFor('opus',from,to)),Boolean(dedicatedModelFor(from,to)))}}
  assert.equal(isLanguage('__proto__'),false)
 })
 test('new language pairs cannot invent shared cards, templates, OPUS packs or OCR storage estimates',()=>{

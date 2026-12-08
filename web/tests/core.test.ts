@@ -28,10 +28,11 @@ test('suggestions rank accent-folded Vietnamese without altering the selected te
   const matches = rankSuggestions('ga tau', [card], 'vi')
   assert.equal(matches[0]?.card.vi, card.vi)
 })
-test('OPUS directions use distinct models and Chinese requires multilingual', () => {
+test('OPUS directions use distinct models without pretending Chinese–Vietnamese has a browser export', () => {
   assert.equal(modelFor('opus', 'en', 'vi')?.id, 'Xenova/opus-mt-en-vi')
   assert.equal(modelFor('opus', 'vi', 'en')?.id, 'Xenova/opus-mt-vi-en')
-  assert.equal(modelFor('opus', 'zh', 'en'), undefined)
+  assert.equal(modelFor('opus', 'zh', 'en')?.id, 'Xenova/opus-mt-zh-en')
+  assert.equal(modelFor('opus', 'zh', 'vi'), undefined)
   assert.equal(modelFor('multilingual', 'zh', 'vi')?.id, 'Xenova/m2m100_418M')
 })
 const store = new Map<string, string>()

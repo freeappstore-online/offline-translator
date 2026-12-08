@@ -1,0 +1,1647 @@
+{
+  "id": "dedicated-model-smoke-2026-12-08",
+  "purpose": "Runtime routing smoke samples, not a calibrated quality benchmark. References are assistant-authored and unreviewed.",
+  "summary": {
+    "attempts": 34,
+    "directions": 28,
+    "successfulOutputs": 32,
+    "technicalFailures": 2,
+    "dedicatedDirectionsRunSuccessfully": 28,
+    "assistantAssessments": {
+      "no-issue-detected": 21,
+      "revise": 6,
+      "technical-failure": 2,
+      "uncertain": 5
+    }
+  },
+  "entries": [
+    {
+      "caseId": "station-en-vi",
+      "translation": "Ga tàu đâu?",
+      "elapsedMs": 1764.7999999523163,
+      "runtime": {
+        "preparationMs": 1327.8999999761581,
+        "inferenceMs": 172.70000004768372
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:12:45.159Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Ga tàu ở đâu?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "vi",
+      "model": "Xenova/opus-mt-en-vi",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "30bcd461c0d7338ad106b36314d3eedc2d4e998c",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-d72e6126e96ca0741e1e",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-zh",
+      "translation": "火车站在哪里?",
+      "elapsedMs": 62867.10000002384,
+      "runtime": {
+        "preparationMs": 62720,
+        "inferenceMs": 146.89999997615814
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:13:48.039Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "火车站在哪里？",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "zh",
+      "model": "Xenova/opus-mt-en-zh",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "046f55aec303cdee3e0318604406d4df20f1e8ea",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-35c5c0c1162fdd4e98e7",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-es",
+      "translation": "¿Dónde está la estación de tren?",
+      "elapsedMs": 61025.300000071526,
+      "runtime": {
+        "preparationMs": 60858.89999997616,
+        "inferenceMs": 166.10000002384186
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:14:49.075Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "¿Dónde está la estación de tren?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "es",
+      "model": "Xenova/opus-mt-en-es",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "4b002a4c7edd54a7ced58877258b87f7efd3f892",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-5143986f1c3c721309b5",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-fr",
+      "translation": "Où est la gare?",
+      "elapsedMs": 22888.899999976158,
+      "runtime": {
+        "preparationMs": 22763.800000071526,
+        "inferenceMs": 124.89999997615814
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:15:11.975Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Où est la gare ?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "fr",
+      "model": "Xenova/opus-mt-en-fr",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "28726206f80896b90035bd99cccd5cc1e151f916",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-ee6d587f371af49d5c8d",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-de",
+      "translation": "Wo ist der Bahnhof?",
+      "elapsedMs": 24823.699999928474,
+      "runtime": {
+        "preparationMs": 24719.300000071526,
+        "inferenceMs": 104.10000002384186
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:15:36.809Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Wo ist der Bahnhof?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "de",
+      "model": "Xenova/opus-mt-en-de",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "1ca130c44c4c5441ef16d48aae521a424ab644f7",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-4182ddd6c7756711ddfc",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-it",
+      "translation": "Dov'è la stazione ferroviaria?",
+      "elapsedMs": 49314.10000002384,
+      "runtime": {
+        "preparationMs": 49135.700000047684,
+        "inferenceMs": 177.89999997615814
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:16:26.134Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Dov'è la stazione ferroviaria?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "it",
+      "model": "Xenova/opus-mt-en-it",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "075406e3c8c2c30634d4a1bd8f00c21d9e162011",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-f231fd7728553a57867b",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-ja",
+      "translation": "猛禽はどこにいるのか.",
+      "elapsedMs": 32187.5,
+      "runtime": {
+        "preparationMs": 32066.600000023842,
+        "inferenceMs": 120.5
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:16:58.332Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "駅はどこですか？",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "ja",
+      "model": "Xenova/opus-mt-en-jap",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "9d418190be3aa945eae5bab1bd96bc5e349ad784",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-01cded07d1f04ad2ed93",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "revise",
+        "issues": [
+          {
+            "type": "meaning",
+            "severity": "major",
+            "note": "Output asks about birds of prey rather than the train station; the central referent is wrong."
+          }
+        ],
+        "notes": "Output asks about birds of prey rather than the train station; the central referent is wrong.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "Output asks about birds of prey rather than the train station; the central referent is wrong."
+        ],
+        "note": "Output asks about birds of prey rather than the train station; the central referent is wrong. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-ar",
+      "error": "Error: TypeError: network error",
+      "elapsedMs": 32743.199999928474,
+      "at": "2026-12-08T03:17:31.092Z",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "ar",
+      "model": "Xenova/opus-mt-en-ar",
+      "translation": null,
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "034a684356c19021a187cda4d7f823298b913921",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-6d439e62971f97ec2648",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "technical-failure",
+        "issues": [],
+        "notes": "No translation to assess. Download failed; retain this attempt separately from the successful retry.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "unavailable",
+        "errors": [],
+        "note": "No translation to assess. Download failed; retain this attempt separately from the successful retry. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-hi",
+      "translation": "स्टेशन कहाँ है?",
+      "elapsedMs": 29381.099999904633,
+      "runtime": {
+        "preparationMs": 29159,
+        "inferenceMs": 157.30000007152557
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:19:24.762Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "रेलवे स्टेशन कहाँ है?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "hi",
+      "model": "Xenova/opus-mt-en-hi",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "7aad72006a1588a9c3485ed6203aed99eebbc872",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-1044a1e353e50f5323ef",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "uncertain",
+        "issues": [
+          {
+            "type": "specificity",
+            "severity": "uncertain",
+            "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+          }
+        ],
+        "notes": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+        ],
+        "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-vi-en",
+      "translation": "Where's the train station?",
+      "elapsedMs": 645.2000000476837,
+      "runtime": {
+        "preparationMs": 514.5,
+        "inferenceMs": 130.29999995231628
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:19:25.420Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Ga tàu ở đâu?",
+      "from": "vi",
+      "to": "en",
+      "model": "Xenova/opus-mt-vi-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "541dfd72ec07e8f1563795e0224408ad8d729e80",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-d5c74fa96105181e7ed7",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-zh-en",
+      "translation": "Where's the train station?",
+      "elapsedMs": 63378.60000002384,
+      "runtime": {
+        "preparationMs": 63029.5,
+        "inferenceMs": 348.6999999284744
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:20:28.809Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "火车站在哪里？",
+      "from": "zh",
+      "to": "en",
+      "model": "Xenova/opus-mt-zh-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-b144369ab09fa595ac96",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-es-en",
+      "translation": "Where's the train station?",
+      "elapsedMs": 37475.200000047684,
+      "runtime": {
+        "preparationMs": 37326.89999997616,
+        "inferenceMs": 147.80000007152557
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:21:06.307Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "¿Dónde está la estación de tren?",
+      "from": "es",
+      "to": "en",
+      "model": "Xenova/opus-mt-es-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-5a8dbacfad66e8a3cc26",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-es-fr",
+      "translation": "Où est la gare?",
+      "elapsedMs": 38977.09999990463,
+      "runtime": {
+        "preparationMs": 38858.39999997616,
+        "inferenceMs": 118.40000009536743
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:21:45.296Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Où est la gare ?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "¿Dónde está la estación de tren?",
+      "from": "es",
+      "to": "fr",
+      "model": "Xenova/opus-mt-es-fr",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "3bef5f612825d503f6fb85e0527a1fe30f2578c2",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-02fe1fe3ca60ce47d1a8",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-es-de",
+      "translation": "Wo ist der Bahnhof?",
+      "elapsedMs": 33241,
+      "runtime": {
+        "preparationMs": 33125.300000071526,
+        "inferenceMs": 115.5
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:22:18.549Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Wo ist der Bahnhof?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "¿Dónde está la estación de tren?",
+      "from": "es",
+      "to": "de",
+      "model": "Xenova/opus-mt-es-de",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "7f493e4b81b684478396f37de4c1ebc28ecd5855",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-865cda6ee01f67cc7013",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-es-it",
+      "translation": "Dov'e' la stazione ferroviaria?",
+      "elapsedMs": 30688.199999928474,
+      "runtime": {
+        "preparationMs": 30524.900000095367,
+        "inferenceMs": 163.19999992847443
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:22:49.250Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Dov'è la stazione ferroviaria?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "¿Dónde está la estación de tren?",
+      "from": "es",
+      "to": "it",
+      "model": "Xenova/opus-mt-es-it",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "596c67cda7cb919f0d67221f3a31bd7df79f19d0",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-e91e40c403ef9cef7efa",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "revise",
+        "issues": [
+          {
+            "type": "fluency",
+            "severity": "minor",
+            "note": "Meaning preserved; Dov'e' uses an apostrophe in place of the required accented è."
+          }
+        ],
+        "notes": "Meaning preserved; Dov'e' uses an apostrophe in place of the required accented è.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "Meaning preserved; Dov'e' uses an apostrophe in place of the required accented è."
+        ],
+        "note": "Meaning preserved; Dov'e' uses an apostrophe in place of the required accented è. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-fr-en",
+      "translation": "Where's the station?",
+      "elapsedMs": 44106.10000002384,
+      "runtime": {
+        "preparationMs": 43979.799999952316,
+        "inferenceMs": 125.90000009536743
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:23:33.369Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Où est la gare ?",
+      "from": "fr",
+      "to": "en",
+      "model": "Xenova/opus-mt-fr-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "6b166a182780e118c997879d0ad5be4b53671644",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-dc0fd019d84dfaa924fd",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "uncertain",
+        "issues": [
+          {
+            "type": "specificity",
+            "severity": "uncertain",
+            "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+          }
+        ],
+        "notes": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+        ],
+        "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-fr-es",
+      "translation": "¿Dónde está la estación?",
+      "elapsedMs": 28339.799999952316,
+      "runtime": {
+        "preparationMs": 28198.299999952316,
+        "inferenceMs": 141.29999995231628
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:24:01.719Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "¿Dónde está la estación de tren?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Où est la gare ?",
+      "from": "fr",
+      "to": "es",
+      "model": "Xenova/opus-mt-fr-es",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "962338be51033b548c13dbb6f4da3ddb8c8aba0e",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-3db3a9429c66f38fef82",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "uncertain",
+        "issues": [
+          {
+            "type": "specificity",
+            "severity": "uncertain",
+            "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+          }
+        ],
+        "notes": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+        ],
+        "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-fr-de",
+      "translation": "Wo ist der Bahnhof?",
+      "elapsedMs": 594.2999999523163,
+      "runtime": {
+        "preparationMs": 492.5,
+        "inferenceMs": 101.79999995231628
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:24:02.326Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Wo ist der Bahnhof?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Où est la gare ?",
+      "from": "fr",
+      "to": "de",
+      "model": "Xenova/opus-mt-fr-de",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "7eea1996b4480d073cf560fcba6d4480aaf9a2bb",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-25726e57d046093202e2",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-de-en",
+      "translation": "Where's the station?",
+      "elapsedMs": 28814.700000047684,
+      "runtime": {
+        "preparationMs": 28693.399999976158,
+        "inferenceMs": 121.10000002384186
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:24:31.151Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Wo ist der Bahnhof?",
+      "from": "de",
+      "to": "en",
+      "model": "Xenova/opus-mt-de-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "399dfd68706739fffd503f876093e455ae268a06",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-d3bbf6fdfc5c83b428fe",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "uncertain",
+        "issues": [
+          {
+            "type": "specificity",
+            "severity": "uncertain",
+            "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+          }
+        ],
+        "notes": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+        ],
+        "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-de-es",
+      "translation": "¿Dónde está la estación?",
+      "elapsedMs": 28129.100000023842,
+      "runtime": {
+        "preparationMs": 28005.899999976158,
+        "inferenceMs": 122.89999997615814
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:24:59.290Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "¿Dónde está la estación de tren?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Wo ist der Bahnhof?",
+      "from": "de",
+      "to": "es",
+      "model": "Xenova/opus-mt-de-es",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "d339419ee3bda301bdcd00249d4436b74664ee7e",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-c80748a189ae58919b1f",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "uncertain",
+        "issues": [
+          {
+            "type": "specificity",
+            "severity": "uncertain",
+            "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+          }
+        ],
+        "notes": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity."
+        ],
+        "note": "Rail/train qualification became generic station. It may be understood in travel context, but needs native review for referent specificity. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-de-fr",
+      "translation": "Où est la gare?",
+      "elapsedMs": 31818.199999928474,
+      "runtime": {
+        "preparationMs": 31646.200000047684,
+        "inferenceMs": 171.70000004768372
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:25:31.120Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Où est la gare ?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Wo ist der Bahnhof?",
+      "from": "de",
+      "to": "fr",
+      "model": "Xenova/opus-mt-de-fr",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "e783da03d247c4d16778e938530e9b5d7bd1523d",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-ffdfdbb991326e38d1ac",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-it-en",
+      "translation": "Where's the train station?",
+      "elapsedMs": 42436.60000002384,
+      "runtime": {
+        "preparationMs": 42139.39999997616,
+        "inferenceMs": 296.7999999523163
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:26:13.576Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Dov'è la stazione ferroviaria?",
+      "from": "it",
+      "to": "en",
+      "model": "Xenova/opus-mt-it-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "fd0b89b9c052adc1f2f64152f555aa17353728be",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-791cc390db1c1cdc80cd",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-it-es",
+      "translation": "¿Dónde está la estación de tren?",
+      "elapsedMs": 34209.800000071526,
+      "runtime": {
+        "preparationMs": 34036.5,
+        "inferenceMs": 170.5
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:26:47.807Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "¿Dónde está la estación de tren?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Dov'è la stazione ferroviaria?",
+      "from": "it",
+      "to": "es",
+      "model": "Xenova/opus-mt-it-es",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "0eba27fe6da2208231ea5e7047b0f62241ffc2bb",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-ff5eead370223a7147c0",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-it-fr",
+      "translation": "Où est la gare?",
+      "elapsedMs": 36915.89999997616,
+      "runtime": {
+        "preparationMs": 36720,
+        "inferenceMs": 195.5
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:27:24.736Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Où est la gare ?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Dov'è la stazione ferroviaria?",
+      "from": "it",
+      "to": "fr",
+      "model": "Xenova/opus-mt-it-fr",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "7843e3b7137d19face19cb32e27256888d26fe84",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-e4031936d713cb56db9c",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-ja-en",
+      "error": "Error: TypeError: Failed to fetch",
+      "elapsedMs": 6516,
+      "at": "2026-12-08T03:27:31.267Z",
+      "original": "駅はどこですか？",
+      "from": "ja",
+      "to": "en",
+      "model": "Xenova/opus-mt-ja-en",
+      "translation": null,
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-cdd1ac47db30e6762ab9",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "technical-failure",
+        "issues": [],
+        "notes": "No translation to assess. Download failed; retain this attempt separately from the successful retry.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "unavailable",
+        "errors": [],
+        "note": "No translation to assess. Download failed; retain this attempt separately from the successful retry. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-ko-en",
+      "translation": "Where's the train station?",
+      "elapsedMs": 32438.799999952316,
+      "runtime": {
+        "preparationMs": 32079.899999976158,
+        "inferenceMs": 285.89999997615814
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:28:55.955Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "기차역은 어디에 있나요?",
+      "from": "ko",
+      "to": "en",
+      "model": "Xenova/opus-mt-ko-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "d9fa1ac6008242100fecb4fff9b0a5917a1be81f",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-067704c4dd7541fc4b25",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-ar-en",
+      "translation": "Where's the train station?",
+      "elapsedMs": 27577.100000023842,
+      "runtime": {
+        "preparationMs": 27419.799999952316,
+        "inferenceMs": 157.10000002384186
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:29:23.549Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "أين محطة القطار؟",
+      "from": "ar",
+      "to": "en",
+      "model": "Xenova/opus-mt-ar-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "09c7556866400dcc53562ba8d7035119e7d9a2c1",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-a4c18944c2340a6150f8",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-hi-en",
+      "translation": "Where's the railway station?",
+      "elapsedMs": 26202.300000071526,
+      "runtime": {
+        "preparationMs": 26051.399999976158,
+        "inferenceMs": 150.60000002384186
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:29:49.768Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "रेलवे स्टेशन कहाँ है?",
+      "from": "hi",
+      "to": "en",
+      "model": "Xenova/opus-mt-hi-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "99853100ed9d932987a6816e8cf7b1b6742a6116",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-d2b265b62f4c1a947365",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-en-ar",
+      "translation": "أين محطة القطار؟",
+      "elapsedMs": 35416.799999952316,
+      "runtime": {
+        "preparationMs": 35314.199999928474,
+        "inferenceMs": 102.30000007152557
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:30:25.200Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "أين محطة القطار؟",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "Where is the train station?",
+      "from": "en",
+      "to": "ar",
+      "model": "Xenova/opus-mt-en-ar",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "034a684356c19021a187cda4d7f823298b913921",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-ea7386cd1d405ea2d433",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "station-ja-en",
+      "translation": "Where's the train station?",
+      "elapsedMs": 44156.700000047684,
+      "runtime": {
+        "preparationMs": 43975,
+        "inferenceMs": 179.79999995231628
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:31:09.369Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "Where is the train station?",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "駅はどこですか？",
+      "from": "ja",
+      "to": "en",
+      "model": "Xenova/opus-mt-ja-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16",
+        "route": "model-only",
+        "testSet": "multilingual-smoke-v1@2026-12-07.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-620a72a88f48276442f5",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "no-issue-detected",
+        "issues": [],
+        "notes": "The station question meaning appears preserved in this single sample.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "no issue detected",
+        "errors": [],
+        "note": "The station question meaning appears preserved in this single sample. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "great-wall-en-zh",
+      "translation": "我要回长城去",
+      "elapsedMs": 1474.9000000953674,
+      "runtime": {
+        "preparationMs": 1231.1999999284744,
+        "inferenceMs": 188.30000007152557
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:31:44.906Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "我需要去长城。",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "I need to go to the Great Wall.",
+      "from": "en",
+      "to": "zh",
+      "model": "Xenova/opus-mt-en-zh",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "046f55aec303cdee3e0318604406d4df20f1e8ea",
+        "route": "model-only",
+        "testSet": "great-wall-entity-smoke@2026-12-08.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Local development in-app browser; full UA captured by runner"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-d47d03e27139f087486e",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "revise",
+        "issues": [
+          {
+            "type": "added-meaning",
+            "severity": "major",
+            "note": "The established place name is preserved, but return/back was added; necessity is less explicit."
+          }
+        ],
+        "notes": "The established place name is preserved, but return/back was added; necessity is less explicit.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "The established place name is preserved, but return/back was added; necessity is less explicit."
+        ],
+        "note": "The established place name is preserved, but return/back was added; necessity is less explicit. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "great-wall-en-zh",
+      "translation": "我要去大墙。",
+      "elapsedMs": 3278.399999976158,
+      "runtime": {
+        "preparationMs": 2281.600000023842,
+        "inferenceMs": 996.2000000476837
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:31:48.199Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "我需要去长城。",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "I need to go to the Great Wall.",
+      "from": "en",
+      "to": "zh",
+      "model": "Xenova/m2m100_418M",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "9c374f0b7aca709787cea97b047bfbbd1559d177",
+        "route": "model-only",
+        "testSet": "great-wall-entity-smoke@2026-12-08.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Local development in-app browser; full UA captured by runner"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-0aba59b3e96cf0420072",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "revise",
+        "issues": [
+          {
+            "type": "entity-fidelity",
+            "severity": "major",
+            "note": "The established Great Wall place name was replaced by a generic big wall."
+          }
+        ],
+        "notes": "The established Great Wall place name was replaced by a generic big wall.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "The established Great Wall place name was replaced by a generic big wall."
+        ],
+        "note": "The established Great Wall place name was replaced by a generic big wall. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "great-wall-zh-en",
+      "translation": "I need to go to the Wall.",
+      "elapsedMs": 727.1000000238419,
+      "runtime": {
+        "preparationMs": 580.7999999523163,
+        "inferenceMs": 146
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:31:48.969Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "I need to go to the Great Wall.",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "我需要去长城",
+      "from": "zh",
+      "to": "en",
+      "model": "Xenova/opus-mt-zh-en",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+        "route": "model-only",
+        "testSet": "great-wall-entity-smoke@2026-12-08.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Local development in-app browser; full UA captured by runner"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-ad1fb53c424d532446cd",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "revise",
+        "issues": [
+          {
+            "type": "entity-fidelity",
+            "severity": "major",
+            "note": "The established Great Wall name was shortened to the ambiguous the Wall."
+          }
+        ],
+        "notes": "The established Great Wall name was shortened to the ambiguous the Wall.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "The established Great Wall name was shortened to the ambiguous the Wall."
+        ],
+        "note": "The established Great Wall name was shortened to the ambiguous the Wall. Assistant assessment only; not calibrated or human-approved."
+      }
+    },
+    {
+      "caseId": "great-wall-zh-en",
+      "translation": "I need to go to the city.",
+      "elapsedMs": 3545.100000023842,
+      "runtime": {
+        "preparationMs": 2383.100000023842,
+        "inferenceMs": 1161.5
+      },
+      "execution": "WASM worker",
+      "at": "2026-12-08T03:31:52.528Z",
+      "screen": {
+        "policyVersion": "2026-12-07.v1",
+        "status": "screened",
+        "flags": [],
+        "meaning": "not-assessed"
+      },
+      "reference": "I need to go to the Great Wall.",
+      "referenceStatus": "assistant-authored-unreviewed",
+      "original": "我需要去长城",
+      "from": "zh",
+      "to": "en",
+      "model": "Xenova/m2m100_418M",
+      "experiment": {
+        "build": "aa12c4718013f66b",
+        "modelRevision": "9c374f0b7aca709787cea97b047bfbbd1559d177",
+        "route": "model-only",
+        "testSet": "great-wall-entity-smoke@2026-12-08.1",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "deviceProfile": "Local development in-app browser; full UA captured by runner"
+      },
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "id": "smoke-5214441776d559505c6d",
+      "assistantAssessment": {
+        "evaluator": "Codex assistant",
+        "evaluatorRevision": "session-2026-12-08; exact underlying model identifier not exposed",
+        "verdict": "revise",
+        "issues": [
+          {
+            "type": "entity-fidelity",
+            "severity": "major",
+            "note": "The Great Wall destination was changed to the city."
+          }
+        ],
+        "notes": "The Great Wall destination was changed to the city.",
+        "status": "assistant-assessment-not-human-approved"
+      },
+      "check": {
+        "status": "review",
+        "errors": [
+          "The Great Wall destination was changed to the city."
+        ],
+        "note": "The Great Wall destination was changed to the city. Assistant assessment only; not calibrated or human-approved."
+      }
+    }
+  ]
+}

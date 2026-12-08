@@ -1,3 +1,4 @@
+import { dedicatedModelFor } from './dedicated-registry'
 /** Translation availability is model coverage, not a claim of measured quality. */
 export const languageCatalog = {
   en: { name: 'English', english: 'English', flag: '🇬🇧', lang: 'en', speech: 'english', direction: 'ltr' },
@@ -18,4 +19,4 @@ export type CardLanguage = 'en' | 'vi' | 'zh'
 export const languageCodes = Object.keys(languageCatalog) as Language[]
 export const isLanguage = (value: unknown): value is Language => typeof value === 'string' && Object.hasOwn(languageCatalog,value)
 export const isCardLanguage = (value: Language): value is CardLanguage => value==='en'||value==='vi'||value==='zh'
-export const isOpusPair = (from: Language,to: Language) => from!==to && (from==='en'&&to==='vi'||from==='vi'&&to==='en')
+export const isOpusPair = (from: Language,to: Language) => Boolean(dedicatedModelFor(from,to))

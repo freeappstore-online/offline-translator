@@ -1,0 +1,1244 @@
+{
+  "checkedAt": "2026-12-08",
+  "scope": [
+    "en",
+    "vi",
+    "zh",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "ja",
+    "ko",
+    "ar",
+    "hi"
+  ],
+  "source": "Hugging Face API: Xenova and onnx-community bilingual OPUS exports; broader exact-pair export search; Helsinki-NLP exact and tc-big direct source checkpoints. Group models and pivots excluded.",
+  "models": [
+    {
+      "pair": "ar-en",
+      "id": "Xenova/opus-mt-ar-en",
+      "revision": "09c7556866400dcc53562ba8d7035119e7d9a2c1",
+      "bytes": 117621466,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-ar-en",
+        "revisionAtAudit": "c5b2a50db78d6be98ae207223f8d4f63bc7a0ff1",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "de-en",
+      "id": "Xenova/opus-mt-de-en",
+      "revision": "399dfd68706739fffd503f876093e455ae268a06",
+      "bytes": 111519745,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-de-en",
+        "revisionAtAudit": "1a922f3b32a8e809e17a47d4b32142d8105924e5",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "de-es",
+      "id": "Xenova/opus-mt-de-es",
+      "revision": "d339419ee3bda301bdcd00249d4436b74664ee7e",
+      "bytes": 115255853,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-de-es",
+        "revisionAtAudit": "0c0187af74abb222c9d53a672e41dec7dc867b3f",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "de-fr",
+      "id": "Xenova/opus-mt-de-fr",
+      "revision": "e783da03d247c4d16778e938530e9b5d7bd1523d",
+      "bytes": 115089428,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-de-fr",
+        "revisionAtAudit": "2b4fe242d21e50e89d2917fa4d0b3616d157e339",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "en-ar",
+      "id": "Xenova/opus-mt-en-ar",
+      "revision": "034a684356c19021a187cda4d7f823298b913921",
+      "bytes": 117602786,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-ar",
+        "revisionAtAudit": "03087980e8ce753d64b3248ed0a912444545b840",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "en-de",
+      "id": "Xenova/opus-mt-en-de",
+      "revision": "1ca130c44c4c5441ef16d48aae521a424ab644f7",
+      "bytes": 111519780,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-de",
+        "revisionAtAudit": "6183067f769a302e3861815543b9f312c71b0ca4",
+        "license": "cc-by-4.0"
+      }
+    },
+    {
+      "pair": "en-es",
+      "id": "Xenova/opus-mt-en-es",
+      "revision": "4b002a4c7edd54a7ced58877258b87f7efd3f892",
+      "bytes": 119377271,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-es",
+        "revisionAtAudit": "5bc4493d463cf000c1f0b50f8d56886a392ed4ab",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "en-fr",
+      "id": "Xenova/opus-mt-en-fr",
+      "revision": "28726206f80896b90035bd99cccd5cc1e151f916",
+      "bytes": 113111733,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-fr",
+        "revisionAtAudit": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "en-hi",
+      "id": "Xenova/opus-mt-en-hi",
+      "revision": "7aad72006a1588a9c3485ed6203aed99eebbc872",
+      "bytes": 116657642,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-hi",
+        "revisionAtAudit": "75d7f7c9232b2891c7d65fe4ef635616c72be867",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "en-it",
+      "id": "Xenova/opus-mt-en-it",
+      "revision": "075406e3c8c2c30634d4a1bd8f00c21d9e162011",
+      "bytes": 136474044,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-it",
+        "revisionAtAudit": "be5a254d936f1a8c8da080406ca582a6615e6658",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "en-ja",
+      "id": "Xenova/opus-mt-en-jap",
+      "revision": "9d418190be3aa945eae5bab1bd96bc5e349ad784",
+      "bytes": 98933769,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-jap",
+        "revisionAtAudit": "a863894cdd2b80f3bc1c5966734aee9ffec207d1",
+        "license": "apache-2.0"
+      },
+      "qualityNote": "Poor meaning observed in the initial station sample (2026-12-08); experimental, not recommended. See the recorded smoke evidence."
+    },
+    {
+      "pair": "en-vi",
+      "id": "Xenova/opus-mt-en-vi",
+      "revision": "30bcd461c0d7338ad106b36314d3eedc2d4e998c",
+      "bytes": 106645206,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-vi",
+        "revisionAtAudit": "989c9fb9ec63987901022baf0182dcec3e149be6",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "en-zh",
+      "id": "Xenova/opus-mt-en-zh",
+      "revision": "046f55aec303cdee3e0318604406d4df20f1e8ea",
+      "bytes": 119495576,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-en-zh",
+        "revisionAtAudit": "408d9bc410a388e1d9aef112a2daba955b945255",
+        "license": "apache-2.0"
+      },
+      "qualityNote": "Great Wall sample preserved the place name but added return/back and weakened necessity (2026-12-08). Experimental; inspect comparison evidence."
+    },
+    {
+      "pair": "es-de",
+      "id": "Xenova/opus-mt-es-de",
+      "revision": "7f493e4b81b684478396f37de4c1ebc28ecd5855",
+      "bytes": 115255853,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-es-de",
+        "revisionAtAudit": "77bd27c5e41c7472be7dd49de96ccc2bec854b55",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "es-en",
+      "id": "Xenova/opus-mt-es-en",
+      "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+      "bytes": 119377236,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-es-en",
+        "revisionAtAudit": "c96e2c5399ebfae4fc43d9669556b9afa74bb69d",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "es-fr",
+      "id": "Xenova/opus-mt-es-fr",
+      "revision": "3bef5f612825d503f6fb85e0527a1fe30f2578c2",
+      "bytes": 130793838,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-es-fr",
+        "revisionAtAudit": "f8be65b3aff01c69f3b9092a4ff81b873612140d",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "es-it",
+      "id": "Xenova/opus-mt-es-it",
+      "revision": "596c67cda7cb919f0d67221f3a31bd7df79f19d0",
+      "bytes": 112689331,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-es-it",
+        "revisionAtAudit": "fceafc8047ea894bc73639e43638677ce8084ee4",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "fr-de",
+      "id": "Xenova/opus-mt-fr-de",
+      "revision": "7eea1996b4480d073cf560fcba6d4480aaf9a2bb",
+      "bytes": 115089430,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-fr-de",
+        "revisionAtAudit": "db80d261062d75a60e1d4897f13673313a33d50b",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "fr-en",
+      "id": "Xenova/opus-mt-fr-en",
+      "revision": "6b166a182780e118c997879d0ad5be4b53671644",
+      "bytes": 113111733,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-fr-en",
+        "revisionAtAudit": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "fr-es",
+      "id": "Xenova/opus-mt-fr-es",
+      "revision": "962338be51033b548c13dbb6f4da3ddb8c8aba0e",
+      "bytes": 130793838,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-fr-es",
+        "revisionAtAudit": "f4263aff464dbfb2650a4b1793baf6f82b91ae91",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "hi-en",
+      "id": "Xenova/opus-mt-hi-en",
+      "revision": "99853100ed9d932987a6816e8cf7b1b6742a6116",
+      "bytes": 115710176,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-hi-en",
+        "revisionAtAudit": "a7d96a16729f812578bd55e7366147beda625d86",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "it-en",
+      "id": "Xenova/opus-mt-it-en",
+      "revision": "fd0b89b9c052adc1f2f64152f555aa17353728be",
+      "bytes": 136865393,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-it-en",
+        "revisionAtAudit": "42556a0848fc726f4d27399f20b19ff6f01afe11",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "it-es",
+      "id": "Xenova/opus-mt-it-es",
+      "revision": "0eba27fe6da2208231ea5e7047b0f62241ffc2bb",
+      "bytes": 112689331,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-it-es",
+        "revisionAtAudit": "bf60834fa2d3999a6bedf4f3ea27bd9e4daa6407",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "it-fr",
+      "id": "Xenova/opus-mt-it-fr",
+      "revision": "7843e3b7137d19face19cb32e27256888d26fe84",
+      "bytes": 113057156,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-it-fr",
+        "revisionAtAudit": "f28e1c68d3919d8e0759d8001bdfdd57aac73f8b",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "ja-en",
+      "id": "Xenova/opus-mt-ja-en",
+      "revision": "1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16",
+      "bytes": 114701000,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-ja-en",
+        "revisionAtAudit": "0770961a39ba6bd66305b149c3f4110bcafca2e6",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "ko-en",
+      "id": "Xenova/opus-mt-ko-en",
+      "revision": "d9fa1ac6008242100fecb4fff9b0a5917a1be81f",
+      "bytes": 119601552,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-ko-en",
+        "revisionAtAudit": "e42d1f41b66194e6d10512f8a27bebc1f4f5097e",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "vi-en",
+      "id": "Xenova/opus-mt-vi-en",
+      "revision": "541dfd72ec07e8f1563795e0224408ad8d729e80",
+      "bytes": 106706880,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-vi-en",
+        "revisionAtAudit": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+        "license": "apache-2.0"
+      }
+    },
+    {
+      "pair": "zh-en",
+      "id": "Xenova/opus-mt-zh-en",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "bytes": 119495849,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ],
+      "upstream": {
+        "id": "Helsinki-NLP/opus-mt-zh-en",
+        "revisionAtAudit": "cf109095479db38d6df799875e34039d4938aaa6",
+        "license": "cc-by-4.0"
+      },
+      "qualityNote": "Great Wall sample returned the incomplete name the Wall (2026-12-08). Experimental; inspect comparison evidence."
+    }
+  ],
+  "missing": [
+    "en-pt",
+    "en-ko",
+    "vi-zh",
+    "vi-es",
+    "vi-fr",
+    "vi-de",
+    "vi-it",
+    "vi-pt",
+    "vi-ja",
+    "vi-ko",
+    "vi-ar",
+    "vi-hi",
+    "zh-vi",
+    "zh-es",
+    "zh-fr",
+    "zh-de",
+    "zh-it",
+    "zh-pt",
+    "zh-ja",
+    "zh-ko",
+    "zh-ar",
+    "zh-hi",
+    "es-vi",
+    "es-zh",
+    "es-pt",
+    "es-ja",
+    "es-ko",
+    "es-ar",
+    "es-hi",
+    "fr-vi",
+    "fr-zh",
+    "fr-it",
+    "fr-pt",
+    "fr-ja",
+    "fr-ko",
+    "fr-ar",
+    "fr-hi",
+    "de-vi",
+    "de-zh",
+    "de-it",
+    "de-pt",
+    "de-ja",
+    "de-ko",
+    "de-ar",
+    "de-hi",
+    "it-vi",
+    "it-zh",
+    "it-de",
+    "it-pt",
+    "it-ja",
+    "it-ko",
+    "it-ar",
+    "it-hi",
+    "pt-en",
+    "pt-vi",
+    "pt-zh",
+    "pt-es",
+    "pt-fr",
+    "pt-de",
+    "pt-it",
+    "pt-ja",
+    "pt-ko",
+    "pt-ar",
+    "pt-hi",
+    "ja-vi",
+    "ja-zh",
+    "ja-es",
+    "ja-fr",
+    "ja-de",
+    "ja-it",
+    "ja-pt",
+    "ja-ko",
+    "ja-ar",
+    "ja-hi",
+    "ko-vi",
+    "ko-zh",
+    "ko-es",
+    "ko-fr",
+    "ko-de",
+    "ko-it",
+    "ko-pt",
+    "ko-ja",
+    "ko-ar",
+    "ko-hi",
+    "ar-vi",
+    "ar-zh",
+    "ar-es",
+    "ar-fr",
+    "ar-de",
+    "ar-it",
+    "ar-pt",
+    "ar-ja",
+    "ar-ko",
+    "ar-hi",
+    "hi-vi",
+    "hi-zh",
+    "hi-es",
+    "hi-fr",
+    "hi-de",
+    "hi-it",
+    "hi-pt",
+    "hi-ja",
+    "hi-ko",
+    "hi-ar"
+  ],
+  "gaps": [
+    {
+      "pair": "en-pt",
+      "status": "needs-browser-export",
+      "source": "Helsinki-NLP/opus-mt-tc-big-en-pt",
+      "revision": "9f2863d807ecf91a374bdbecb8d01e402e90622e",
+      "license": "cc-by-4.0"
+    },
+    {
+      "pair": "en-ko",
+      "status": "needs-browser-export",
+      "source": "Helsinki-NLP/opus-mt-tc-big-en-ko",
+      "revision": "ae8606b7b29a495f31ce679cee2007f536a3a5ce",
+      "license": "cc-by-4.0"
+    },
+    {
+      "pair": "vi-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "vi-es",
+      "source": "Helsinki-NLP/opus-mt-vi-es",
+      "revision": "db3aa9bf219b0147fa8dc595c27fbcf04458e0d5",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "vi-fr",
+      "source": "Helsinki-NLP/opus-mt-vi-fr",
+      "revision": "5b45d1095061b03f62d4956706098ec8125f80b2",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "vi-de",
+      "source": "Helsinki-NLP/opus-mt-vi-de",
+      "revision": "ae1a97bce004f985a23637ce6927af2a589b469a",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "vi-it",
+      "source": "Helsinki-NLP/opus-mt-vi-it",
+      "revision": "65a0300d9fe8860790927d8dc9b0c1b294a2daeb",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "vi-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "vi-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "vi-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "vi-ar",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "vi-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "zh-vi",
+      "source": "Helsinki-NLP/opus-mt-zh-vi",
+      "revision": "67ea2dbfbaf13a16772a40346d3d72b59e591443",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "zh-es",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "zh-fr",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "zh-de",
+      "source": "Helsinki-NLP/opus-mt-zh-de",
+      "revision": "799162f10e25405aaa5088ca013295596a4ca517",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "zh-it",
+      "source": "Helsinki-NLP/opus-mt-zh-it",
+      "revision": "b6b0e76640b762544365d1910abf7b7a9fe20326",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "zh-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "zh-ja",
+      "status": "needs-browser-export",
+      "source": "Helsinki-NLP/opus-mt-tc-big-zh-ja",
+      "revision": "d621a8794dc9f9477b6e74e2fead2746a39ea999",
+      "license": "cc-by-4.0"
+    },
+    {
+      "pair": "zh-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "zh-ar",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "zh-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "es-vi",
+      "source": "Helsinki-NLP/opus-mt-es-vi",
+      "revision": "3b1f187c8377aa4526212b8f4d3f57ef6018b4fb",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "es-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "es-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "es-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "es-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "es-ar",
+      "source": "Helsinki-NLP/opus-mt-es-ar",
+      "revision": "76efb7da47ad1ad8169635a847c1bd9d1c1815a7",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "es-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "fr-vi",
+      "source": "Helsinki-NLP/opus-mt-fr-vi",
+      "revision": "d663c5c0dade35f4ad209c7268d0628499abaf7d",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "fr-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "fr-it",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "fr-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "fr-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "fr-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "fr-ar",
+      "source": "Helsinki-NLP/opus-mt-fr-ar",
+      "revision": "5469dc759cd9fd856e45b0a916001efe44d1e700",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "fr-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "de-vi",
+      "source": "Helsinki-NLP/opus-mt-de-vi",
+      "revision": "15fd303eeb467bef06cfd7ee9d58e7b8cca2f815",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "de-zh",
+      "source": "Helsinki-NLP/opus-mt-de-ZH",
+      "revision": "cf77098253bb466b05d2beafd3a3c3dea92ed23b",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "de-it",
+      "source": "Helsinki-NLP/opus-mt-de-it",
+      "revision": "9038fd00f2ee9f1671c14f5be664477f78222c39",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "de-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "de-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "de-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "de-ar",
+      "source": "Helsinki-NLP/opus-mt-de-ar",
+      "revision": "d5d9d874e996ff95c10a58bccaab541e5033022b",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "de-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "it-vi",
+      "source": "Helsinki-NLP/opus-mt-it-vi",
+      "revision": "6eb1b26fdf8772a31a73072cc00df655ad8296cc",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "it-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "it-de",
+      "source": "Helsinki-NLP/opus-mt-it-de",
+      "revision": "11728e1aafacde290f2a1fbe2bc7357486ac3a7f",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "it-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "it-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "it-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "it-ar",
+      "source": "Helsinki-NLP/opus-mt-it-ar",
+      "revision": "11004c1520b360d6955a0b52c85db0c2e2e696f4",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "it-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-en",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-vi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-es",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-fr",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-de",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-it",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-ar",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "pt-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ja-vi",
+      "source": "Helsinki-NLP/opus-mt-ja-vi",
+      "revision": "434d6a7a10ad829bb2c2c79a167c7338dda06fd3",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ja-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ja-es",
+      "source": "Helsinki-NLP/opus-mt-ja-es",
+      "revision": "d1693e4d2bc285d02653ff6438fe21e2b3c6025e",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ja-fr",
+      "source": "Helsinki-NLP/opus-mt-ja-fr",
+      "revision": "a14bc251dd3c570ee4f26f413d0608be44a5dfb8",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ja-de",
+      "source": "Helsinki-NLP/opus-mt-ja-de",
+      "revision": "def44ae1b731921085f54a0c4c37290fae0126c2",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ja-it",
+      "source": "Helsinki-NLP/opus-mt-ja-it",
+      "revision": "3bcf51adb7fccaf00e21a18361f095256a41456c",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ja-pt",
+      "source": "Helsinki-NLP/opus-mt-ja-pt",
+      "revision": "15f163ca52b8d17d729d3c76aa3d9eabc4213367",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ja-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ja-ar",
+      "source": "Helsinki-NLP/opus-mt-ja-ar",
+      "revision": "bc38619092d9e24ce6d97a1bfcb532d2961d1616",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ja-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ko-vi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ko-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ko-es",
+      "source": "Helsinki-NLP/opus-mt-ko-es",
+      "revision": "b79ef2771d1e6417a19139d10bab271a62e13b59",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ko-fr",
+      "source": "Helsinki-NLP/opus-mt-ko-fr",
+      "revision": "989b054e59e1c8c2ace3a5033fce4218283c77ba",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ko-de",
+      "source": "Helsinki-NLP/opus-mt-ko-de",
+      "revision": "a910edb40195b294f978396ad7378d1dfa70d5d5",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ko-it",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ko-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ko-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ko-ar",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ko-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ar-vi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ar-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ar-es",
+      "source": "Helsinki-NLP/opus-mt-ar-es",
+      "revision": "da86e973e723a8196adc90ed17119da2e096c776",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ar-fr",
+      "source": "Helsinki-NLP/opus-mt-ar-fr",
+      "revision": "e507d7bc850855f060e6bbe4751bb03141b99b7d",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ar-de",
+      "source": "Helsinki-NLP/opus-mt-ar-de",
+      "revision": "8e6cbcce68feaf4eed2b926eccd31bfca97fab05",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ar-it",
+      "source": "Helsinki-NLP/opus-mt-ar-it",
+      "revision": "a9cd988d359c7a11a12a674dfb0f7d4ed7eeae50",
+      "status": "needs-browser-export",
+      "license": "apache-2.0"
+    },
+    {
+      "pair": "ar-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ar-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ar-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "ar-hi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-vi",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-zh",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-es",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-fr",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-de",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-it",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-pt",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-ja",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-ko",
+      "status": "no-verified-direct-checkpoint"
+    },
+    {
+      "pair": "hi-ar",
+      "status": "no-verified-direct-checkpoint"
+    }
+  ],
+  "unapprovedCandidates": [
+    {
+      "pair": "en-ko",
+      "id": "bjkang12104/opus-mt-en-ko",
+      "revision": "490ec7f05f217827b0eea2678104f4b0f19d1139",
+      "bytes": 280250741,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ]
+    },
+    {
+      "pair": "ja-ar",
+      "id": "harisnaeem/opus-mt-ja-ar-ONNX",
+      "revision": "61ac15633d779a286d18b29998a2629acacd4a8b",
+      "bytes": 295848584,
+      "license": null,
+      "files": [
+        "config.json",
+        "tokenizer_config.json",
+        "tokenizer.json",
+        "generation_config.json",
+        "onnx/encoder_model_quantized.onnx",
+        "onnx/decoder_model_merged_quantized.onnx"
+      ]
+    }
+  ]
+}

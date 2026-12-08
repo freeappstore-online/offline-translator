@@ -19,6 +19,11 @@ export function useLocale() {
   return useSyncExternalStore(callback => { listeners.add(callback); return () => { listeners.delete(callback) } }, () => locale)
 }
 const messages: Record<string, Partial<Record<Locale, string>>> = {
+  "Unavailable for this direction": {"vi": "Chưa có cho chiều dịch này", "zh": "此方向暂不可用"},
+  "No verified browser-ready dedicated model for this direction yet. Choose M2M100 explicitly or another direction.": {"vi": "Chưa có mô hình riêng đã kiểm tra cho chiều dịch này trên trình duyệt. Hãy chọn M2M100 hoặc chiều dịch khác.", "zh": "此方向尚无经过验证的浏览器专用模型。请选择 M2M100 或其他方向。"},
+  "{size} MB for this direction": {"vi": "{size} MB cho chiều dịch này", "zh": "此方向约 {size} MB"},
+  "This experimental model produced a meaning error in an initial test. Compare results before relying on it.": {"vi": "Mô hình thử nghiệm này đã dịch sai nghĩa trong một bài kiểm tra ban đầu. Hãy so sánh kết quả trước khi sử dụng.", "zh": "此实验模型在初步测试中出现了语义错误。请先比较结果。"},
+
   "Photo translation tools": {"vi": "Công cụ dịch ảnh", "zh": "图片翻译工具"},
   "Show original": {"vi": "Hiện ảnh gốc", "zh": "显示原图"},
   "Copy text": {"vi": "Sao chép văn bản", "zh": "复制文字"},

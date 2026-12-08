@@ -1,4 +1,5 @@
-import { languageCatalog, isLanguage, isCardLanguage, isOpusPair, type Language, type CardLanguage } from './languages'
+import { dedicatedModelFor } from './dedicated-registry'
+import { languageCatalog, isLanguage, isCardLanguage, type Language, type CardLanguage } from './languages'
 import { LanguagePicker } from './LanguagePicker'
 import { CardLibrary } from './CardLibrary'
 import { readPersonalCards, personalCardsEvent, personalCardsKey, type PersonalCard } from './personal-cards'
@@ -80,7 +81,6 @@ export default function App() {
   function changeTranslationPair(from: Language,to: Language) {
     if(from===to)return
     setTranslationFrom(from);setTranslationTo(to);setIncoming(undefined)
-    if(!modelFor(engine,from,to))setEngine('multilingual')
   }
   const [cards, setCards] = useState<Phrase[]>([])
   const [personalCards, setPersonalCards] = useState(readPersonalCards)
@@ -97,7 +97,6 @@ export default function App() {
     if (from === to) return
     setIncoming({ id: Date.now(), text: text.slice(0, 500), from, to, method })
     setTranslationFrom(from);setTranslationTo(to)
-    if (!modelFor(engine,from,to)) setEngine('multilingual')
     navigate('/translate')
   }
 
@@ -229,14 +228,14 @@ export default function App() {
                   const next = event.target.value as Engine
                   setIncoming(undefined)
                   setEngine(next)
-                  if (next==='opus'&&!isOpusPair(translationFrom,translationTo)) {setTranslationFrom('en');setTranslationTo('vi')}
                 }}>
-                  {Object.entries(engines).map(([id, name]) => <option key={id} value={id}>{name.split(' · ')[0]}</option>)}
+                  {Object.entries(engines).map(([id, name]) => <option key={id} value={id}>{name.split(' · ')[0]}{id==='opus'&&!dedicatedModelFor(translationFrom,translationTo)?' · '+t('Unavailable for this direction'):''}</option>)}
                 </select>
               </label>
                 <p className="text-sm text-muted">
-                  {t('First use downloads {size} plus the runtime. Your text stays on this device.', { size: t(engine === 'opus' ? 'about 107 MB per direction' : 'about 640 MB for all directions') })}
+                  {engine==='opus'&&!modelFor(engine,translationFrom,translationTo) ? t('No verified browser-ready dedicated model for this direction yet. Choose M2M100 explicitly or another direction.') : t('First use downloads {size} plus the runtime. Your text stays on this device.', { size: engine === 'opus' ? t('{size} MB for this direction', {size:Math.ceil((dedicatedModelFor(translationFrom,translationTo)?.bytes ?? 0)/1000000)}) : t('about 640 MB for all directions') })}
                 </p>
+                {modelFor(engine,translationFrom,translationTo)?.qualityNote&&<p className="text-sm text-warning">{t('This experimental model produced a meaning error in an initial test. Compare results before relying on it.')}</p>}
               </div>
             </details>
 

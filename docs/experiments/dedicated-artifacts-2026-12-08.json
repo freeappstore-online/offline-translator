@@ -1,0 +1,258 @@
+{
+  "checkedAt": "2026-12-08T03:21:15.383Z",
+  "purpose": "Pinned artifact presence/size audit only; not runtime or meaning validation.",
+  "results": [
+    {
+      "pair": "ar-en",
+      "id": "Xenova/opus-mt-ar-en",
+      "revision": "09c7556866400dcc53562ba8d7035119e7d9a2c1",
+      "status": "artifact-match",
+      "bytes": 117621466,
+      "expectedBytes": 117621466,
+      "missing": []
+    },
+    {
+      "pair": "de-en",
+      "id": "Xenova/opus-mt-de-en",
+      "revision": "399dfd68706739fffd503f876093e455ae268a06",
+      "status": "artifact-match",
+      "bytes": 111519745,
+      "expectedBytes": 111519745,
+      "missing": []
+    },
+    {
+      "pair": "de-es",
+      "id": "Xenova/opus-mt-de-es",
+      "revision": "d339419ee3bda301bdcd00249d4436b74664ee7e",
+      "status": "artifact-match",
+      "bytes": 115255853,
+      "expectedBytes": 115255853,
+      "missing": []
+    },
+    {
+      "pair": "de-fr",
+      "id": "Xenova/opus-mt-de-fr",
+      "revision": "e783da03d247c4d16778e938530e9b5d7bd1523d",
+      "status": "artifact-match",
+      "bytes": 115089428,
+      "expectedBytes": 115089428,
+      "missing": []
+    },
+    {
+      "pair": "en-ar",
+      "id": "Xenova/opus-mt-en-ar",
+      "revision": "034a684356c19021a187cda4d7f823298b913921",
+      "status": "artifact-match",
+      "bytes": 117602786,
+      "expectedBytes": 117602786,
+      "missing": []
+    },
+    {
+      "pair": "en-de",
+      "id": "Xenova/opus-mt-en-de",
+      "revision": "1ca130c44c4c5441ef16d48aae521a424ab644f7",
+      "status": "artifact-match",
+      "bytes": 111519780,
+      "expectedBytes": 111519780,
+      "missing": []
+    },
+    {
+      "pair": "en-es",
+      "id": "Xenova/opus-mt-en-es",
+      "revision": "4b002a4c7edd54a7ced58877258b87f7efd3f892",
+      "status": "artifact-match",
+      "bytes": 119377271,
+      "expectedBytes": 119377271,
+      "missing": []
+    },
+    {
+      "pair": "en-fr",
+      "id": "Xenova/opus-mt-en-fr",
+      "revision": "28726206f80896b90035bd99cccd5cc1e151f916",
+      "status": "artifact-match",
+      "bytes": 113111733,
+      "expectedBytes": 113111733,
+      "missing": []
+    },
+    {
+      "pair": "en-hi",
+      "id": "Xenova/opus-mt-en-hi",
+      "revision": "7aad72006a1588a9c3485ed6203aed99eebbc872",
+      "status": "artifact-match",
+      "bytes": 116657642,
+      "expectedBytes": 116657642,
+      "missing": []
+    },
+    {
+      "pair": "en-it",
+      "id": "Xenova/opus-mt-en-it",
+      "revision": "075406e3c8c2c30634d4a1bd8f00c21d9e162011",
+      "status": "artifact-match",
+      "bytes": 136474044,
+      "expectedBytes": 136474044,
+      "missing": []
+    },
+    {
+      "pair": "en-ja",
+      "id": "Xenova/opus-mt-en-jap",
+      "revision": "9d418190be3aa945eae5bab1bd96bc5e349ad784",
+      "status": "artifact-match",
+      "bytes": 98933769,
+      "expectedBytes": 98933769,
+      "missing": []
+    },
+    {
+      "pair": "en-vi",
+      "id": "Xenova/opus-mt-en-vi",
+      "revision": "30bcd461c0d7338ad106b36314d3eedc2d4e998c",
+      "status": "artifact-match",
+      "bytes": 106645206,
+      "expectedBytes": 106645206,
+      "missing": []
+    },
+    {
+      "pair": "en-zh",
+      "id": "Xenova/opus-mt-en-zh",
+      "revision": "046f55aec303cdee3e0318604406d4df20f1e8ea",
+      "status": "artifact-match",
+      "bytes": 119495576,
+      "expectedBytes": 119495576,
+      "missing": []
+    },
+    {
+      "pair": "es-de",
+      "id": "Xenova/opus-mt-es-de",
+      "revision": "7f493e4b81b684478396f37de4c1ebc28ecd5855",
+      "status": "artifact-match",
+      "bytes": 115255853,
+      "expectedBytes": 115255853,
+      "missing": []
+    },
+    {
+      "pair": "es-en",
+      "id": "Xenova/opus-mt-es-en",
+      "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+      "status": "artifact-match",
+      "bytes": 119377236,
+      "expectedBytes": 119377236,
+      "missing": []
+    },
+    {
+      "pair": "es-fr",
+      "id": "Xenova/opus-mt-es-fr",
+      "revision": "3bef5f612825d503f6fb85e0527a1fe30f2578c2",
+      "status": "artifact-match",
+      "bytes": 130793838,
+      "expectedBytes": 130793838,
+      "missing": []
+    },
+    {
+      "pair": "es-it",
+      "id": "Xenova/opus-mt-es-it",
+      "revision": "596c67cda7cb919f0d67221f3a31bd7df79f19d0",
+      "status": "artifact-match",
+      "bytes": 112689331,
+      "expectedBytes": 112689331,
+      "missing": []
+    },
+    {
+      "pair": "fr-de",
+      "id": "Xenova/opus-mt-fr-de",
+      "revision": "7eea1996b4480d073cf560fcba6d4480aaf9a2bb",
+      "status": "artifact-match",
+      "bytes": 115089430,
+      "expectedBytes": 115089430,
+      "missing": []
+    },
+    {
+      "pair": "fr-en",
+      "id": "Xenova/opus-mt-fr-en",
+      "revision": "6b166a182780e118c997879d0ad5be4b53671644",
+      "status": "artifact-match",
+      "bytes": 113111733,
+      "expectedBytes": 113111733,
+      "missing": []
+    },
+    {
+      "pair": "fr-es",
+      "id": "Xenova/opus-mt-fr-es",
+      "revision": "962338be51033b548c13dbb6f4da3ddb8c8aba0e",
+      "status": "artifact-match",
+      "bytes": 130793838,
+      "expectedBytes": 130793838,
+      "missing": []
+    },
+    {
+      "pair": "hi-en",
+      "id": "Xenova/opus-mt-hi-en",
+      "revision": "99853100ed9d932987a6816e8cf7b1b6742a6116",
+      "status": "artifact-match",
+      "bytes": 115710176,
+      "expectedBytes": 115710176,
+      "missing": []
+    },
+    {
+      "pair": "it-en",
+      "id": "Xenova/opus-mt-it-en",
+      "revision": "fd0b89b9c052adc1f2f64152f555aa17353728be",
+      "status": "artifact-match",
+      "bytes": 136865393,
+      "expectedBytes": 136865393,
+      "missing": []
+    },
+    {
+      "pair": "it-es",
+      "id": "Xenova/opus-mt-it-es",
+      "revision": "0eba27fe6da2208231ea5e7047b0f62241ffc2bb",
+      "status": "artifact-match",
+      "bytes": 112689331,
+      "expectedBytes": 112689331,
+      "missing": []
+    },
+    {
+      "pair": "it-fr",
+      "id": "Xenova/opus-mt-it-fr",
+      "revision": "7843e3b7137d19face19cb32e27256888d26fe84",
+      "status": "artifact-match",
+      "bytes": 113057156,
+      "expectedBytes": 113057156,
+      "missing": []
+    },
+    {
+      "pair": "ja-en",
+      "id": "Xenova/opus-mt-ja-en",
+      "revision": "1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16",
+      "status": "artifact-match",
+      "bytes": 114701000,
+      "expectedBytes": 114701000,
+      "missing": []
+    },
+    {
+      "pair": "ko-en",
+      "id": "Xenova/opus-mt-ko-en",
+      "revision": "d9fa1ac6008242100fecb4fff9b0a5917a1be81f",
+      "status": "artifact-match",
+      "bytes": 119601552,
+      "expectedBytes": 119601552,
+      "missing": []
+    },
+    {
+      "pair": "vi-en",
+      "id": "Xenova/opus-mt-vi-en",
+      "revision": "541dfd72ec07e8f1563795e0224408ad8d729e80",
+      "status": "artifact-match",
+      "bytes": 106706880,
+      "expectedBytes": 106706880,
+      "missing": []
+    },
+    {
+      "pair": "zh-en",
+      "id": "Xenova/opus-mt-zh-en",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "status": "artifact-match",
+      "bytes": 119495849,
+      "expectedBytes": 119495849,
+      "missing": []
+    }
+  ]
+}

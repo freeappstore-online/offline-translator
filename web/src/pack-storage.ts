@@ -1,11 +1,12 @@
+import { dedicatedModels } from './dedicated-registry'
+import { languageCatalog } from './languages'
 import { modelFor, type Language } from './model-options'
 
 export const modelCache = 'offline-translator-models-v1'
 export const phraseCache = 'offline-translator-phrases-v1'
 export const phraseUrl = new URL('/offline-phrase-package.json', location.origin).href
 export const packs = [
-  { key: 'en-vi', name: 'English → Vietnamese', size: 'About 107 MB', from: 'en', to: 'vi', model: modelFor('opus', 'en', 'vi')! },
-  { key: 'vi-en', name: 'Vietnamese → English', size: 'About 107 MB', from: 'vi', to: 'en', model: modelFor('opus', 'vi', 'en')! },
+  ...dedicatedModels.map(row => ({ key:row.key, name:`${languageCatalog[row.from].english} → ${languageCatalog[row.to].english}`, size:`About ${Math.ceil(row.bytes / 1000000)} MB`, from:row.from, to:row.to, model:{id:row.id,revision:row.revision} })),
   { key: 'multilingual', name: '12 translation languages', size: 'About 640 MB', from: 'en', to: 'vi', model: modelFor('multilingual', 'en', 'vi')! },
 ] satisfies { key: string; name: string; size: string; from: Language; to: Language; model: { id: string; revision: string } }[]
 

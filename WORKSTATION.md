@@ -81,3 +81,7 @@ Implement bounded provider adapters; calibrate independent judges with EN↔VI h
 ## 2026-12-07 · Multilingual quality workflow
 
 See [TRANSLATION_QUALITY.md](TRANSLATION_QUALITY.md). The workstation now exposes 12-language evaluation choices, a 22-direction frozen runtime smoke suite, actual browser-runner execution, per-language sample coverage, deterministic screening and separately queued secondary assessments. Use a different REVIEW_SECONDARY_MODEL for second opinions. The new meaning worker is manual and bounded; without `--execute` it never calls a provider. Recommendations still require pair/direction/device evidence. Browser execution is implemented; native-device coverage, agent calibration, broader regression suites and quality-qualified releases require further evidence. The older "browser worker not implemented" notes above describe the original foundation, superseded by this section.
+
+## Dedicated models across all pairs (2026-12-08)
+
+Workflow → **Model coverage** inventories all 132 directions. It distinguishes pinned browser artifacts, source checkpoints awaiting export, and unverified gaps. Queue available dedicated smoke jobs or matched dedicated/M2M100 jobs; Evaluation also offers **Compare both models** for identical frozen inputs. Models run only when a browser worker is started. See [dedicated model rollout](docs/DEDICATED_MODELS.md) for coverage, conversion gates and recommendation policy. Inventory counts are not quality scores.
