@@ -1,0 +1,254 @@
+{
+  "id": "live-groq-validation-pilot-2026-12-08",
+  "purpose": "Synthetic connection/workflow pilot, not calibrated judge accuracy or human approval.",
+  "summary": {
+    "assessments": 4,
+    "providerRequests": 4,
+    "reportedTokens": 2118,
+    "humanApprovalsCreated": 0
+  },
+  "assessments": [
+    {
+      "created": "2026-12-08T09:32:45.640Z",
+      "source": {
+        "original": "我需要去长城",
+        "translation": "I need to go to the city.",
+        "from": "zh",
+        "to": "en",
+        "translationModel": "Xenova/m2m100_418M"
+      },
+      "stage": "primary",
+      "result": {
+        "verdict": "revise",
+        "notes": "The translation misrepresents the key entity: 原文中的“长城”指的是Great Wall, 而译文将其错误地翻译为“city”。这导致意义错误、实体错误和信息遗漏。",
+        "severity": "major",
+        "errors": [
+          {
+            "category": "entities",
+            "sourceSpan": "长城",
+            "targetSpan": "city",
+            "explanation": "Incorrect entity translation; '长城' (Great Wall) was rendered as 'city'."
+          },
+          {
+            "category": "omissions",
+            "sourceSpan": "长城",
+            "targetSpan": null,
+            "explanation": "The specific reference to the Great Wall is omitted."
+          }
+        ],
+        "dimensions": {
+          "meaning": "incorrect",
+          "omissions": "yes",
+          "additions": "no",
+          "negation": "no",
+          "entities": "incorrect",
+          "numbers": "none",
+          "register": "neutral"
+        },
+        "languageCompetence": "adequate",
+        "worker": "configured-validator",
+        "model": "openai/gpt-oss-120b",
+        "revision": "openai/gpt-oss-120b",
+        "providerModel": "openai/gpt-oss-120b",
+        "provider": "https://api.groq.com",
+        "validatorBuild": "302ed586096489b6",
+        "promptVersion": "meaning-2026-12-08.v2",
+        "policyVersion": "2026-12-07.v1",
+        "settings": {
+          "temperature": 0.2,
+          "maxOutputTokens": 3000,
+          "maxInputChars": 20000
+        },
+        "usage": {
+          "queue_time": 0.15965712,
+          "prompt_tokens": 374,
+          "prompt_time": 0.014600938,
+          "completion_tokens": 247,
+          "completion_time": 0.527586499,
+          "total_tokens": 621,
+          "total_time": 0.542187437,
+          "completion_tokens_details": {
+            "reasoning_tokens": 65
+          }
+        },
+        "providerAttempts": 1,
+        "assessmentStatus": "AI-assessed-not-human-approved",
+        "requiresHumanReview": true,
+        "elapsedMs": 1047,
+        "at": "2026-12-08T09:32:45.639Z"
+      }
+    },
+    {
+      "created": "2026-12-08T09:32:46.325Z",
+      "source": {
+        "original": "我需要去长城",
+        "translation": "I need to go to the city.",
+        "from": "zh",
+        "to": "en",
+        "translationModel": "Xenova/m2m100_418M"
+      },
+      "stage": "secondary",
+      "result": {
+        "verdict": "reject",
+        "notes": "The translation completely misinterprets the source text. '长城' (Great Wall) is translated as 'the city', which is a fundamental entity error and changes the meaning entirely.",
+        "severity": "critical",
+        "errors": [
+          {
+            "category": "entity",
+            "sourceSpan": "长城",
+            "targetSpan": "the city",
+            "explanation": "The source refers to the Great Wall, but the translation says 'the city'."
+          }
+        ],
+        "dimensions": {
+          "meaning": "Completely incorrect; the destination is wrong.",
+          "omissions": "None, but the core entity is wrong.",
+          "additions": "None.",
+          "negation": "N/A.",
+          "entities": "Critical error: 'Great Wall' became 'city'.",
+          "numbers": "N/A.",
+          "register": "Neutral, but irrelevant due to meaning failure."
+        },
+        "languageCompetence": "adequate",
+        "worker": "configured-validator",
+        "model": "qwen/qwen3.8-27b",
+        "revision": "qwen/qwen3.8-27b",
+        "providerModel": "qwen/qwen3.8-27b",
+        "provider": "https://api.groq.com",
+        "validatorBuild": "302ed586096489b6",
+        "promptVersion": "meaning-2026-12-08.v2",
+        "policyVersion": "2026-12-07.v1",
+        "settings": {
+          "temperature": 0.2,
+          "maxOutputTokens": 3000,
+          "maxInputChars": 20000
+        },
+        "usage": {
+          "queue_time": 0.051347176,
+          "prompt_tokens": 296,
+          "prompt_time": 0.020051783,
+          "completion_tokens": 241,
+          "completion_time": 0.480695246,
+          "total_tokens": 537,
+          "total_time": 0.500747029
+        },
+        "providerAttempts": 1,
+        "assessmentStatus": "AI-assessed-not-human-approved",
+        "requiresHumanReview": true,
+        "elapsedMs": 681,
+        "at": "2026-12-08T09:32:46.325Z"
+      }
+    },
+    {
+      "created": "2026-12-08T09:33:07.339Z",
+      "source": {
+        "original": "Where is the train station?",
+        "translation": "Où est la gare?",
+        "from": "en",
+        "to": "fr",
+        "translationModel": "Xenova/opus-mt-en-fr"
+      },
+      "stage": "primary",
+      "result": {
+        "verdict": "no-issue-detected",
+        "notes": "The French translation accurately conveys the meaning of the English source without omissions, additions, or changes in register. Proper nouns, numbers, and negation are correctly handled.",
+        "severity": "none",
+        "errors": [],
+        "dimensions": {
+          "meaning": "correct",
+          "omissions": "none",
+          "additions": "none",
+          "negation": "none",
+          "entities": "none",
+          "numbers": "none",
+          "register": "appropriate"
+        },
+        "languageCompetence": "adequate",
+        "worker": "configured-validator",
+        "model": "openai/gpt-oss-120b",
+        "revision": "openai/gpt-oss-120b",
+        "providerModel": "openai/gpt-oss-120b",
+        "provider": "https://api.groq.com",
+        "validatorBuild": "302ed586096489b6",
+        "promptVersion": "meaning-2026-12-08.v2",
+        "policyVersion": "2026-12-07.v1",
+        "settings": {
+          "temperature": 0.2,
+          "maxOutputTokens": 3000,
+          "maxInputChars": 20000
+        },
+        "usage": {
+          "queue_time": 0.158940297,
+          "prompt_tokens": 374,
+          "prompt_time": 0.017106552,
+          "completion_tokens": 135,
+          "completion_time": 0.284549436,
+          "total_tokens": 509,
+          "total_time": 0.301655988,
+          "completion_tokens_details": {
+            "reasoning_tokens": 33
+          }
+        },
+        "providerAttempts": 1,
+        "assessmentStatus": "AI-assessed-not-human-approved",
+        "requiresHumanReview": true,
+        "elapsedMs": 658,
+        "at": "2026-12-08T09:33:07.339Z"
+      }
+    },
+    {
+      "created": "2026-12-08T09:33:07.842Z",
+      "source": {
+        "original": "Where is the train station?",
+        "translation": "Où est la gare?",
+        "from": "en",
+        "to": "fr",
+        "translationModel": "Xenova/opus-mt-en-fr"
+      },
+      "stage": "secondary",
+      "result": {
+        "verdict": "no-issue-detected",
+        "notes": "The translation accurately conveys the meaning of the source sentence. 'Train station' is correctly translated as 'gare', and the interrogative structure is appropriate for French.",
+        "severity": "none",
+        "errors": [],
+        "dimensions": {
+          "meaning": "Accurate",
+          "omissions": "None",
+          "additions": "None",
+          "negation": "N/A",
+          "entities": "Correct",
+          "numbers": "N/A",
+          "register": "Appropriate"
+        },
+        "languageCompetence": "adequate",
+        "worker": "configured-validator",
+        "model": "qwen/qwen3.8-27b",
+        "revision": "qwen/qwen3.8-27b",
+        "providerModel": "qwen/qwen3.8-27b",
+        "provider": "https://api.groq.com",
+        "validatorBuild": "302ed586096489b6",
+        "promptVersion": "meaning-2026-12-08.v2",
+        "policyVersion": "2026-12-07.v1",
+        "settings": {
+          "temperature": 0.2,
+          "maxOutputTokens": 3000,
+          "maxInputChars": 20000
+        },
+        "usage": {
+          "queue_time": 0.048045711,
+          "prompt_tokens": 298,
+          "prompt_time": 0.020840897,
+          "completion_tokens": 153,
+          "completion_time": 0.305243224,
+          "total_tokens": 451,
+          "total_time": 0.326084121
+        },
+        "providerAttempts": 1,
+        "assessmentStatus": "AI-assessed-not-human-approved",
+        "requiresHumanReview": true,
+        "elapsedMs": 499,
+        "at": "2026-12-08T09:33:07.841Z"
+      }
+    }
+  ]
+}

@@ -61,10 +61,13 @@ export function openWorkstation(path) {
     db.prepare('UPDATE jobs SET state=?,updated=?,lease=NULL,lease_until=NULL,error=NULL WHERE id=?').run(state,now(),id)
     audit(`job.${action}`,{id}); return {id,state}
   }
-  function claim(kinds,worker) { return transaction(()=>{
+  function claim(kinds,worker,scope = {}) { return transaction(()=>{
     recover(); requireText(worker,'Worker name',200)
     if (!Array.isArray(kinds)||!kinds.length||kinds.some(k=>!['draft','critic','meaning','browser-evaluation'].includes(k))) throw new Error('Supported job kinds required.')
-    const job=db.prepare(`SELECT * FROM jobs WHERE state='queued' AND kind IN (${kinds.map(()=>'?').join(',')}) ORDER BY created LIMIT 1`).get(...kinds)
+    const ids=scope.evidenceIds
+    if(ids!==undefined&&(!Array.isArray(ids)||!ids.length||ids.length>500||ids.some(id=>typeof id!=='string'||!id.trim())))throw new Error('Choose 1–500 evidence IDs.')
+    const filter=ids?` AND kind='meaning' AND json_extract(payload,'$.evidenceId') IN (${ids.map(()=>'?').join(',')})`:''
+    const job=db.prepare(`SELECT * FROM jobs WHERE state='queued' AND kind IN (${kinds.map(()=>'?').join(',')})${filter} ORDER BY created LIMIT 1`).get(...kinds,...(ids||[]))
     if (!job) return {job:null}
     const lease=randomUUID(),until=Date.now()+5*60*1000
     db.prepare("UPDATE jobs SET state='running',lease=?,lease_until=?,attempt=attempt+1,updated=? WHERE id=?").run(lease,until,now(),job.id)
@@ -80,6 +83,7 @@ export function openWorkstation(path) {
     const job=leased(id,lease)
     if (error) {
       db.prepare("UPDATE jobs SET state='failed',error=?,updated=?,lease=NULL,lease_until=NULL WHERE id=?").run(requireText(error,'Error'),now(),id)
+      if(job.kind==='meaning'&&result&&typeof result==='object'){for(const key of ['worker','model','revision'])requireText(result[key],key,300);db.prepare('INSERT INTO evidence VALUES(?,?,?,?)').run(randomUUID(),id,json({kind:'meaning-failure',payload:JSON.parse(job.payload),result:{...result,error:String(error)}}),now())}
     } else {
       if (!result||typeof result!=='object'||Array.isArray(result)) throw new Error('Result object required.')
       requireText(result.worker,'Result worker',200); requireText(result.model,'Result model',300)
@@ -126,15 +130,15 @@ export function openWorkstation(path) {
     for(const id of new Set(evidenceIds)) {
       const row=db.prepare('SELECT data FROM evidence WHERE id=?').get(id); if(!row) throw new Error('Evidence not found.')
       const data=JSON.parse(row.data)
-      if(data.kind!=='imported-translation'||!data.entry.translation||data.entry.error) continue
-      if(db.prepare("SELECT id FROM jobs WHERE kind='meaning' AND json_extract(payload,'$.evidenceId')=? AND COALESCE(json_extract(payload,'$.stage'),'primary')=? AND state IN ('queued','paused','running','completed')").get(id,stage)) continue
-      let primary
+      if(data.kind!=='imported-translation'||screenTranslation(data.entry).status==='technical-failure') continue
+      if(db.prepare("SELECT id FROM jobs WHERE kind='meaning' AND json_extract(payload,'$.evidenceId')=? AND COALESCE(json_extract(payload,'$.stage'),'primary')=? AND state IN ('queued','paused','running','completed','failed')").get(id,stage)) continue
+      let primary,primaryEvidenceId
       if(stage==='secondary'){
-        const row=db.prepare("SELECT e.data FROM evidence e JOIN jobs j ON e.job_id=j.id WHERE j.kind='meaning' AND json_extract(j.payload,'$.evidenceId')=? AND COALESCE(json_extract(j.payload,'$.stage'),'primary')='primary' ORDER BY e.rowid DESC LIMIT 1").get(id)
+        const row=db.prepare("SELECT e.id,e.data FROM evidence e JOIN jobs j ON e.job_id=j.id WHERE j.kind='meaning' AND json_extract(j.payload,'$.evidenceId')=? AND COALESCE(json_extract(j.payload,'$.stage'),'primary')='primary' AND j.state='completed' AND json_extract(e.data,'$.kind')='meaning' ORDER BY e.rowid DESC LIMIT 1").get(id)
         if(!row)continue
-        primary=JSON.parse(row.data).result
+        primary=JSON.parse(row.data).result;primaryEvidenceId=row.id
       }
-      enqueue('meaning',{evidenceId:id,stage,primaryModel:primary?.model,entry:data.entry,screen:screenTranslation(data.entry),rubric:'meaning, omissions, additions, negation, entities, numbers, register; critical/major/minor severity; no numerical accuracy probability'});count++
+      enqueue('meaning',{evidenceId:id,stage,primaryModel:primary?.model,primaryEvidenceId,entry:data.entry,screen:screenTranslation(data.entry),rubric:'meaning, omissions, additions, negation, entities, numbers, register; critical/major/minor severity; no numerical accuracy probability'});count++
     }
     return {count}
   }) }

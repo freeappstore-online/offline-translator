@@ -84,10 +84,25 @@ export function loadEnvFiles() {
   }
 }
 
-export async function chatJson({ system, user, model, maxTokens = 1600, signal = AbortSignal.timeout(120000) }) {
+// Read local review settings afresh so editing .env.local does not require exposing keys or restarting Vite.
+export function reviewEnv() {
+  const env={...process.env},seen=new Set()
+  for(const file of [join(root,'.env.local'),join(root,'dataset/agents/.env')]){
+    if(!existsSync(file))continue
+    for(const line of readFileSync(file,'utf8').split('\n')){
+      const match=line.trim().match(/^((?:REVIEW_[A-Z_]+)|OPENAI_API_KEY|WORKSTATION_URL)=(.*)$/)
+      if(!match||seen.has(match[1]))continue
+      let value=match[2].trim();if((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'")))value=value.slice(1,-1)
+      env[match[1]]=value;seen.add(match[1])
+    }
+  }
+  return env
+}
+
+export async function chatJson({ system, user, model, apiKey, apiBase, maxTokens = 1600, signal = AbortSignal.timeout(120000) }) {
   loadEnvFiles()
-  const key = process.env.REVIEW_API_KEY || process.env.OPENAI_API_KEY
-  const base = (process.env.REVIEW_API_BASE || 'https://api.openai.com/v1').replace(/\/$/, '')
+  const key = apiKey || process.env.REVIEW_API_KEY || process.env.OPENAI_API_KEY
+  const base = (apiBase || process.env.REVIEW_API_BASE || 'https://api.openai.com/v1').replace(/\/$/, '')
   const chosen = model || process.env.REVIEW_MODEL || 'gpt-4.1-mini'
   if (!key) {
     throw new Error('Set REVIEW_API_KEY or OPENAI_API_KEY in .env.local (or dataset/agents/.env).')
@@ -104,6 +119,7 @@ export async function chatJson({ system, user, model, maxTokens = 1600, signal =
       temperature: 0.2,
       max_tokens: maxTokens,
       response_format: { type: 'json_object' },
+      ...(base.includes('api.groq.com') && chosen.startsWith('openai/gpt-oss-') ? {reasoning_effort:'low'} : {}),
       messages: [
         { role: 'system', content: system },
         { role: 'user', content: user },
@@ -111,12 +127,18 @@ export async function chatJson({ system, user, model, maxTokens = 1600, signal =
     }),
   })
   if (!response.ok) {
-    throw new Error(`LLM request failed (${response.status}): ${await response.text()}`)
+    const details=await response.json().catch(()=>({}))
+    const code=String(details.error?.code||'')
+    const safeCode=/^[a-z][a-z0-9_.-]{0,80}$/i.test(code)&&!code.startsWith('gsk_')&&!code.startsWith('sk-')?code:''
+    const error = new Error(`Provider request failed (HTTP ${response.status}${safeCode?'; '+safeCode:''}).`)
+    error.status = response.status
+    error.retryAfter = Math.min(30, Math.max(1, Number(response.headers.get('retry-after')) || 5))
+    throw error
   }
   const payload = await response.json()
   const text = payload.choices?.[0]?.message?.content
   if (!text) throw new Error('LLM returned an empty response.')
-  return { model: chosen, data: JSON.parse(text) }
+  return { model: payload.model || chosen, requestedModel: chosen, data: JSON.parse(text), usage: payload.usage, responseId: payload.id, finishReason: payload.choices?.[0]?.finish_reason, settings:{temperature:0.2,maxOutputTokens:maxTokens,responseFormat:'json_object',...(base.includes('api.groq.com')&&chosen.startsWith('openai/gpt-oss-')?{reasoningEffort:'low'}:{})} }
 }
 
 export function normalizeCard(raw, fallbackId) {

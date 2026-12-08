@@ -85,3 +85,26 @@ See [TRANSLATION_QUALITY.md](TRANSLATION_QUALITY.md). The workstation now expose
 ## Dedicated models across all pairs (2026-12-08)
 
 Workflow → **Model coverage** inventories all 132 directions. It distinguishes pinned browser artifacts, source checkpoints awaiting export, and unverified gaps. Queue available dedicated smoke jobs or matched dedicated/M2M100 jobs; Evaluation also offers **Compare both models** for identical frozen inputs. Models run only when a browser worker is started. See [dedicated model rollout](docs/DEDICATED_MODELS.md) for coverage, conversion gates and recommendation policy. Inventory counts are not quality scores.
+
+## 2026-12-08 · Connected AI validation
+
+**Evaluation**, **Review results** and **Connect workers** now contain AI validation controls. Readiness displays endpoint, model IDs and key presence only; it does not test credentials. Start explicitly to send queued source/translation pairs to the configured provider. Maximum assessments defaults to two (primary plus second opinion); up to 50 can be chosen. Existing queued secondary jobs may run first. Each assessment has a 20,000-character input cap, a 3,000-token output cap, a two-minute timeout and at most one transient/rate-limit retry (maximum 30-second backoff). This bounds requests/tokens, not currency. Stop aborts active network work; failed/interrupted jobs require explicit retry. No scheduler is started.
+
+Select imported translation records in Review results to scope a batch. The runner uses atomic claims and leases; it cannot consume other selected scopes or duplicate completed jobs. Successful primary reviews queue a second opinion by default; it runs within the same assessment cap or waits for a later batch. Second judges do not see the primary verdict or rationale. Keys stay in `.env.local` / `dataset/agents/.env` on the local server. Updated file settings are read at the next batch start. The browser never receives the key. No provider call occurs on page load or dry checks.
+
+Both configured judges must be distinct. `REVIEW_MODEL_REVISION` and `REVIEW_SECONDARY_MODEL_REVISION` can record separate version labels; unset versions use the requested model ID and must not be mistaken for immutable model snapshots. Record requested/provider model, response ID, token usage when returned, bounded settings, attempts, elapsed time, prompt/policy version, error spans, dimensions and severity. A model's uncertainty or contradictory pass is treated as uncertain. Invalid/truncated JSON is a technical review failure, not an approval. Human decisions remain separate and required for release evidence.
+
+CLI shares the same runner:
+
+```sh
+node dataset/agents/workstation-worker.mjs
+node dataset/agents/workstation-worker.mjs --execute --max-jobs 2
+# Restrict to one imported evidence record:
+node dataset/agents/workstation-worker.mjs --execute --max-jobs 2 --evidence-id EVIDENCE_ID
+```
+
+`--no-secondary` disables automatic second-opinion queueing after new primary results; already queued secondary jobs still run. The key/endpoint remain shared across both judges. Independent providers require a future per-provider credential adapter. Real native-language calibration and human-reviewed holdouts are still required before making quality/release claims.
+
+### Live pilot
+
+The first live Groq pilot completed four assessments (two primary, two blind secondary) on two synthetic examples, using 2,118 reported tokens and no retries. Both models flagged the Great Wall→city error; they differed in verdict/severity (revise/major versus reject/critical), so the UI asks for human review. Both found no issue in the correct English→French station example. No human decisions or releases were created. See `docs/experiments/live-validation-pilot-2026-12-08.json`; private response IDs remain only in local evidence. This is connection/workflow validation, not a multilingual calibration study.

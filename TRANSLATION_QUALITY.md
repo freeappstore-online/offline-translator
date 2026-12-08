@@ -53,3 +53,7 @@ First-use model preparation/download now has a separate ten-minute upper bound; 
 ## All-pair dedicated-model comparisons (2026-12-08)
 
 The maintainer requests dedicated alternatives for every ordered pair in the 12-language scope, not only English pairs. See `docs/DEDICATED_MODELS.md` and the pinned inventory. **Model coverage** in the local workstation distinguishes executable exports, source-only checkpoints and unverified gaps. Dedicated and M2M100 comparison jobs use identical frozen inputs and bypass cards. Keep each direction, model ID/revision, q8 runtime, preparation/inference timings, errors and meaning assessments separately. Do not infer a quality ranking from checkpoint availability, smaller size or a single smoke sample. Recommendations remain provisional until representative comparative evidence and human calibration exist.
+
+## Connected reviewer execution — 2026-12-08
+
+The local workstation now runs explicitly started, bounded two-model validation batches. Primary assessments can queue blind second opinions automatically. Both CLI and UI share the same runner, schema checks, retry/input/output/time bounds, token-usage provenance and stop behavior. No AI verdict creates a human decision. Inspect disagreements, uncertainty and severe entity/negation/number errors before accepting evidence. This implements reviewer execution; it does not by itself establish judge accuracy. See WORKSTATION.md for operator controls and privacy.

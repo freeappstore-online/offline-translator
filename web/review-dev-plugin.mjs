@@ -1,3 +1,4 @@
+import {createValidationController} from './validation-controller.mjs'
 import { openWorkstation } from './workstation-store.mjs'
 import { join } from 'node:path'
 import {
@@ -6,6 +7,7 @@ import {
   chatJson,
   ensureUniqueId,
   loadEnvFiles,
+  reviewEnv,
   normalizeCard,
   normalizeCritique,
   readPhrases,
@@ -52,7 +54,9 @@ export function reviewDevPlugin() {
     name: 'offline-translator-review-dev',
     configureServer(server) {
       const store = openWorkstation(join(paths.root, 'dataset/review/workstation.sqlite'))
-      server.httpServer?.once('close', () => store.close())
+      loadEnvFiles()
+      const validators=createValidationController({store,chat:chatJson,getEnv:reviewEnv})
+      server.httpServer?.once('close', () => { validators.close(); store.close() })
       server.middlewares.use(async (req, res, next) => {
         if (!req.url?.startsWith('/__review')) return next()
         const origin = req.headers.origin
@@ -69,6 +73,7 @@ export function reviewDevPlugin() {
           const url = new URL(req.url, 'http://127.0.0.1')
           const path = url.pathname
 
+          if (req.method === 'GET' && path === '/__review/workflow/validators') return send(res,200,validators.status())
           if (req.method === 'GET' && path === '/__review/workflow') return send(res, 200, store.snapshot())
           if (req.method === 'GET' && path === '/__review/workflow/export') return send(res, 200, { ...store.snapshot(true), exportedAt: new Date().toISOString() })
 
@@ -96,6 +101,8 @@ export function reviewDevPlugin() {
           if (req.method === 'POST' && path.startsWith('/__review/workflow/')) {
             const route = path.slice('/__review/workflow/'.length)
             let result
+            if (route === 'validators/start') return send(res,202,validators.start(body))
+            if (route === 'validators/stop') return send(res,200,validators.stop())
             if (route === 'jobs') {
               let payload = body.payload || {}
               if (body.kind === 'critic') {
@@ -117,8 +124,8 @@ export function reviewDevPlugin() {
               writeQueue(upsertQueueItem(queue, item))
               appendLog({ worker: 'stage-card', evidenceId: body.evidenceId, queueId: item.id })
               result = { id: item.id }
-            } else if (route === 'action') result = store.action(body.id, body.action)
-            else if (route === 'claim') result = store.claim(body.kinds, body.worker)
+            } else if (route === 'action') { result = store.action(body.id, body.action); if(body.action==='cancel'&&validators.status().run.current?.id===body.id)validators.stop() }
+            else if (route === 'claim') result = store.claim(body.kinds, body.worker, body.scope)
             else if (route === 'heartbeat') result = store.heartbeat(body.id, body.lease)
             else if (route === 'complete') result = store.complete(body.id, body.lease, body.result, body.error)
             else if (route === 'import') result = store.importBatch(body.name, body.entries)
