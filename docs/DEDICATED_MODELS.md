@@ -42,6 +42,8 @@ Initial English→Japanese smoke output was unrelated to the station question. T
 
 ## Validation from this rollout
 
-47 automated tests and the production build pass. All 28 dedicated directions completed one model-only desktop in-app-browser station smoke sample successfully. Two initial downloads failed (English→Arabic and Japanese→English); both succeeded on separate retries, and the original failures remain in the JSON. This does not establish compatibility or performance on Safari/mobile devices.
+48 automated tests and the production build pass. All 28 dedicated directions completed one model-only desktop in-app-browser station smoke sample successfully. Two initial downloads failed (English→Arabic and Japanese→English); both succeeded on separate retries, and the original failures remain in the JSON. This does not establish compatibility or performance on Safari/mobile devices.
 
 Four additional matched Great Wall samples compare dedicated OPUS and M2M100 on identical English↔Chinese inputs. Both families show entity/meaning errors: M2M100 outputs generic big wall / the city; OPUS outputs return to the Great Wall / the Wall. No name-handling fix is claimed. Raw output, exact revisions, build, timestamps, preparation/inference timings, technical errors and separate assistant assessments are in [the smoke JSON](experiments/dedicated-smoke-2026-12-08.json). References and assessments remain unreviewed by humans. Automatic literal/script screening missed these semantic errors, demonstrating why independent meaning review is required.
+
+Imported model-only logs contribute an explicitly labelled imported-output runtime status in Model coverage. Exact model revisions must match; latest attempt timestamps select the displayed status, while prior failures remain in evidence. Hybrid/card outputs do not count as model-only runtime validation.
