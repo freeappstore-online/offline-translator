@@ -269,3 +269,5 @@
 @media(min-width:1024px) {
  .translation-suggestions { top:auto; bottom:3.5rem; max-height:min(12rem,calc(100% - 3.5rem)); }
 }
+/* Explicit photo zoom pans inside its bounded preview; do not cap its scale. */
+.camera-preview svg[role='group'].max-w-none { max-height:none; }
