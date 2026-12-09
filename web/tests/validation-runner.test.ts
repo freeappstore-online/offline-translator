@@ -70,3 +70,13 @@ test('explicit stop is displayed as stopped and retains the interrupted job for 
  controller.start({maxJobs:1});await started;controller.stop();await new Promise(resolve=>setImmediate(resolve))
  assert.equal(controller.status().run.state,'stopped');assert.equal(store.snapshot().jobs[0].state,'failed');controller.close();store.close()
 })
+
+test('guided start queues a missing second opinion for an already assessed source',async()=>{
+ const {store,id}=setup()
+ await runMeaningBatch({store,env,maxJobs:1,evidenceIds:[id],secondOpinion:false,chat:async(input:any)=>({model:input.model,data:assessment(),finishReason:'stop'})})
+ const calls:string[]=[]
+ const controller=createValidationController({store,env,chat:async(input:any)=>{calls.push(input.model);return {model:input.model,data:assessment(),finishReason:'stop'}}})
+ controller.start({evidenceIds:[id],maxJobs:2,secondOpinion:true})
+ for(let i=0;i<100&&controller.status().run.state==='running';i++)await new Promise(resolve=>setTimeout(resolve,5))
+ assert.deepEqual(calls,['judge-b']);assert.equal(store.snapshot().decisions.length,0);controller.close();store.close()
+})

@@ -2,6 +2,18 @@
 
 Local URL: http://127.0.0.1:5173/review. Start `pnpm dev` from the repository using Node 22.13+ (Node 24 recommended). Default unlock: `local-review`; set `REVIEW_PASSPHRASE` in the root `.env.local` to change it. This is a private Vite development surface, never a public management API.
 
+## Everyday translation review
+
+The default screen now guides the entire batch without chat prompts or terminal commands:
+
+1. **Add translations:** in the app open Packs → Export test records → Export translation JSON, then import the file here. Duplicate imports reuse the existing batch.
+2. **Run AI checks:** choose a batch, select the next five or tick individual translations, then click Review selected translations. Only the selection is sent to the configured provider. Two independent reviewers run within bounded request limits; opening the screen never starts AI calls.
+3. **Review findings:** choose Need your decision, read both findings on each translation, enter your reviewer name and a note, then accept, request a fix or reject. Decisions do not publish cards or certify a model. Export review JSON for later analytics.
+
+Failed requests require an explicit prepared retry followed by Start. Missing second opinions for previously assessed translations are queued when starting a selected batch. Completed records are excluded from new selections. Advanced tools retain Jobs, model tests, coverage, releases and worker connections; card library review remains separate.
+
+Keep the local development server running. Translation logs from other browsers/devices must be exported and imported explicitly. API credentials remain server-side.
+
 ## Workflow available now
 
 1. **Overview:** stage one draft seed per line. Jobs wait for a connected worker; opening the UI does not invoke AI.

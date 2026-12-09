@@ -1,3 +1,4 @@
+import {TranslationReviewGuide} from './TranslationReviewGuide'
 import {meaningSummary} from './validation-summary'
 import {ValidationPanel} from './ValidationPanel'
 import {collectRuntimeResults} from './model-runtime-evidence'
@@ -18,9 +19,9 @@ const input='min-h-11 w-full rounded-xl border border-line bg-paper p-3'
 const button='min-h-11 rounded-full border border-line px-4 font-semibold disabled:opacity-50'
 const panel='rounded-2xl border border-line bg-panel p-4 sm:p-6'
 const languages=Object.fromEntries(languageCodes.map(code=>[code,code==='en'?'English':`${languageCatalog[code].name} (${languageCatalog[code].english})`]))
-const sections=['Overview','Jobs','Evaluation','Language quality','Model coverage','Review results','Releases','Connect workers'] as const
+const sections=['Translation review','Overview','Jobs','Evaluation','Language quality','Model coverage','Review results','Releases','Connect workers'] as const
 export default function WorkstationWorkflow({request}: {request:Fetcher}) {
-  const [tab,setTab]=useState<typeof sections[number]>('Overview')
+  const [tab,setTab]=useState<typeof sections[number]>('Translation review')
   const [data,setData]=useState<Snapshot>({jobs:[],evidence:[],batches:[],decisions:[],releases:[]})
   const [error,setError]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false)
   const [seed,setSeed]=useState(''),[search,setSearch]=useState(''),[filter,setFilter]=useState('all')
@@ -38,8 +39,8 @@ export default function WorkstationWorkflow({request}: {request:Fetcher}) {
   const summaries=useMemo(()=>{const groups=new Map<string,typeof data.evidence>();for(const row of data.evidence){if(row.data.kind!=='meaning')continue;const id=String(row.data.payload?.evidenceId||'');const group=groups.get(id)||[];group.push(row);groups.set(id,group)}return new Map(data.evidence.filter(row=>row.data.entry).map(row=>[row.id,meaningSummary(groups.get(row.id)||[],row.id)]))},[data.evidence])
   const evidence=data.evidence.filter(e=>JSON.stringify(e.data).toLowerCase().includes(search.toLowerCase()))
   return <div className="space-y-4">
-    <nav aria-label="Workstation workflow" className="flex flex-wrap gap-2">{sections.map(name=><button className={`${button} ${tab===name?'bg-accent text-on-accent':''}`} key={name} onClick={()=>setTab(name)}>{name}</button>)}</nav>
-    <p className="text-sm text-muted">Private local workspace · Jobs persist on disk · No agents connected automatically</p>
+    <nav aria-label="Workstation workflow" className="flex flex-wrap items-start gap-3"><button className={`${button} ${tab==='Translation review'?'bg-accent text-on-accent':''}`} onClick={()=>setTab('Translation review')}>Translation review</button><details className="min-w-0"><summary className="min-h-11 cursor-pointer rounded-full border border-line px-4 py-2">Advanced tools{tab!=='Translation review'?` · ${tab}`:''}</summary><div className="mt-2 flex max-w-full flex-wrap gap-2">{sections.filter(name=>name!=='Translation review').map(name=><button className={`${button} ${tab===name?'bg-accent text-on-accent':''}`} key={name} onClick={()=>setTab(name)}>{name}</button>)}</div></details></nav>
+    {tab==='Translation review'&&<TranslationReviewGuide data={data} request={request} refresh={refresh} onAdvanced={()=>setTab('Evaluation')}/>}
     {error&&<p role="alert" className="text-danger">{error}</p>}{message&&<p role="status">{message}</p>}
     {tab==='Overview'&&<section className={panel}>
       <h2 className="text-xl font-bold">Build evidence before releasing</h2>

@@ -73,7 +73,7 @@ export default function ReviewWorkstation() {
       setApiReady(Boolean(info.hasApiKey))
       await reviewFetch('/__review/sync', { method: 'POST', body: '{}' })
       await refresh()
-      setStatus('Workstation unlocked. Jobs wait for a connected worker.')
+      setStatus('Workstation unlocked. Import translations or review your saved results.')
     } catch (err) {
       setAuthed(false)
       setError(String(err))
@@ -117,9 +117,9 @@ export default function ReviewWorkstation() {
     )
   }
 
-  const navigation = <div className="mb-4 flex flex-wrap items-center gap-3"><h1 className="mr-auto text-2xl font-bold">Developer workstation</h1><button className="min-h-11 rounded-full border border-line px-4" onClick={() => setView('workflow')}>Workflow</button><button className="min-h-11 rounded-full border border-line px-4" onClick={() => { setView('cards'); void refresh().catch(err => setError(String(err))) }}>Card library review</button><button className="min-h-11 rounded-full border border-line px-4" onClick={() => { sessionStorage.removeItem(passKey); setAuthed(false); setPassphrase('') }}>Lock</button></div>
-  if (view === 'workflow') return <div className="mx-auto max-w-6xl">{navigation}<WorkstationWorkflow request={reviewFetch}/></div>
-  return (<div className="mx-auto max-w-6xl">{navigation}
+  const navigation = <div className="mb-4 flex flex-wrap items-center gap-3"><h1 className="mr-auto text-2xl font-bold">Translation workstation</h1><button className="min-h-11 rounded-full border border-line px-4" onClick={() => setView('workflow')}>Translation review</button><button className="min-h-11 rounded-full border border-line px-4" onClick={() => { setView('cards'); void refresh().catch(err => setError(String(err))) }}>Card library review</button><button className="min-h-11 rounded-full border border-line px-4" onClick={() => { sessionStorage.removeItem(passKey); setAuthed(false); setPassphrase('') }}>Lock</button></div>
+  if (view === 'workflow') return <div className="mx-auto w-full min-w-0 max-w-6xl">{navigation}<WorkstationWorkflow request={reviewFetch}/></div>
+  return (<div className="mx-auto w-full min-w-0 max-w-6xl">{navigation}
     <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
       <aside className="rounded-[1.25rem] border border-line bg-panel p-4">
         <h1 className="font-display text-2xl">Review workstation</h1>
