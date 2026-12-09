@@ -106,7 +106,7 @@ export default function ReviewWorkstation() {
     return (
       <form className="mx-auto mt-10 max-w-md rounded-[1.25rem] border border-line bg-panel p-6" onSubmit={unlock}>
         <h1 className="font-display text-3xl">Review workstation</h1>
-        <p className="mt-2 text-sm text-muted">Local-only deck review. Not shown in the public app nav. Default passphrase is <code>local-review</code> unless you set <code>REVIEW_PASSPHRASE</code>.</p>
+        <p className="mt-2 text-sm text-muted">Private translation and card review. Import logs, run AI checks and record your decisions. Default passphrase is <code>local-review</code> unless you set <code>REVIEW_PASSPHRASE</code>.</p>
         <label className="mt-4 block text-sm font-semibold">Passphrase
           <input className="mt-1 min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2" type="password" value={passphrase}
             onChange={event => setPassphrase(event.target.value)} required />

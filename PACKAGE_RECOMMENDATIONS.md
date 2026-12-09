@@ -39,3 +39,9 @@ Source size snapshot: `docs/package-storage-estimates-2026-11-26.json`. Recheck 
 ## Validation
 
 Browser checks passed: recommended defaults, live checkbox totals, fresh customisation reset, info dialogs, Chinese-pair filtering, cards-only install, full recommended install using saved model files, model/pair activation, reload readiness and 320/375-pixel horizontal fit. Cached M2M100 and Whisper inference ran successfully with the explicitly cached shared runtime. The small written runtime probe exposed another M2M100 meaning error (bakery → kitchen), reinforcing that the preset is provisional. Physical device capacity/quality testing remains ongoing.
+
+## Flow refinements — 9 December 2026
+
+Packs opens with the active translation direction instead of resetting to English→Vietnamese. Bundle capability labels and customisation groups derive from the actual resources available for that pair; unsupported camera/card groups are omitted. A successful translation-package activation offers Continue translating. Changing the selection, preset, direction or removing a resource clears that continuation state, requiring the new selection to be activated explicitly. Releasing active model memory is disabled during installation.
+
+Recommendations remain provisional and await further model/device quality testing. No model ranking or supported direction changed in this UX pass.

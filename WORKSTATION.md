@@ -120,3 +120,7 @@ node dataset/agents/workstation-worker.mjs --execute --max-jobs 2 --evidence-id 
 ### Live pilot
 
 The first live Groq pilot completed four assessments (two primary, two blind secondary) on two synthetic examples, using 2,118 reported tokens and no retries. Both models flagged the Great Wall→city error; they differed in verdict/severity (revise/major versus reject/critical), so the UI asks for human review. Both found no issue in the correct English→French station example. No human decisions or releases were created. See `docs/experiments/live-validation-pilot-2026-12-08.json`; private response IDs remain only in local evidence. This is connection/workflow validation, not a multilingual calibration study.
+
+## Flow refinements — 9 December 2026
+
+The source list is labelled Translations & findings because it supports both selection and inspecting results. Reviewer-name entry appears for every visible completed review, including previously decided rows when revising a decision; it is not limited to the count of undecided results. Unlock copy describes translation validation as well as deck review. No API request, human decision or release runs automatically.

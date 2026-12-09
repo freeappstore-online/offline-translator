@@ -19,6 +19,24 @@ export function useLocale() {
   return useSyncExternalStore(callback => { listeners.add(callback); return () => { listeners.delete(callback) } }, () => locale)
 }
 const messages: Record<string, Partial<Record<Locale, string>>> = {
+  "Close": {"vi":"Đóng","zh":"关闭"},
+  "1 card": {"vi":"1 thẻ","zh":"1 张卡片"},
+  "Change photo or languages": {"vi":"Đổi ảnh hoặc ngôn ngữ","zh":"更换照片或语言"},
+  "Undo new draft": {"vi":"Hoàn tác bản nháp mới","zh":"撤销新草稿"},
+  "Expand conversation": {"vi": "Mở rộng hội thoại", "zh": "展开对话"},
+  "Exit expanded view": {"vi": "Thoát chế độ mở rộng", "zh": "退出展开视图"},
+  "Generate missing translations": {"vi": "Dịch những phần còn thiếu", "zh": "生成缺少的译文"},
+  "Generate a new draft": {"vi": "Tạo bản dịch nháp mới", "zh": "生成新草稿"},
+
+  "Clear text": {"vi": "Xóa nội dung", "zh": "清空文字"},
+  "Use M2M100 for this pair": {"vi": "Dùng M2M100 cho cặp ngôn ngữ này", "zh": "为此语言对使用 M2M100"},
+  "Retry translation": {"vi": "Thử dịch lại", "zh": "重试翻译"},
+  "Continue translating": {"vi": "Tiếp tục dịch", "zh": "继续翻译"},
+  "No packages saved for this pair yet.": {"vi": "Chưa lưu gói nào cho cặp ngôn ngữ này.", "zh": "尚未保存此语言对的资源包。"},
+  "No matching cards. Try another phrase or add your own.": {"vi": "Không có thẻ phù hợp. Thử câu khác hoặc thêm thẻ của bạn.", "zh": "没有匹配的卡片。请尝试其他短语或自行添加。"},
+  "No matching saved translations. Try another search.": {"vi": "Không có bản dịch đã lưu phù hợp. Thử từ khóa khác.", "zh": "没有匹配的已保存译文。请更换搜索词。"},
+  "Templates are available in English, Vietnamese and Chinese. Write your full sentence below to create a card in this language.": {"vi": "Mẫu câu hiện có bằng tiếng Anh, tiếng Việt và tiếng Trung. Bạn vẫn có thể tạo thẻ bằng câu đầy đủ ở ngôn ngữ này.", "zh": "模板目前支持英语、越南语和中文。您仍可输入完整句子，以此语言创建卡片。"},
+
   "Unavailable for this direction": {"vi": "Chưa có cho chiều dịch này", "zh": "此方向暂不可用"},
   "No verified browser-ready dedicated model for this direction yet. Choose M2M100 explicitly or another direction.": {"vi": "Chưa có mô hình riêng đã kiểm tra cho chiều dịch này trên trình duyệt. Hãy chọn M2M100 hoặc chiều dịch khác.", "zh": "此方向尚无经过验证的浏览器专用模型。请选择 M2M100 或其他方向。"},
   "{size} MB for this direction": {"vi": "{size} MB cho chiều dịch này", "zh": "此方向约 {size} MB"},

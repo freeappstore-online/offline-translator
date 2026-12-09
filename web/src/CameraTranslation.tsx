@@ -1,3 +1,4 @@
+import {useWorkspaceSession} from './workspace-session'
 import { languageCatalog, isCardLanguage, type CardLanguage, type Language } from './languages'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { engines, modelFor, type Engine } from './model-options'
@@ -8,7 +9,7 @@ import { fitOverlayText, type OcrRegion } from './camera-overlay'
 import { cropBox, transformPhoto } from './camera-image'
 import type { ImageBox } from './camera-overlay'
 import { ReadAloud } from './ReadAloud'
-import { t } from './i18n'
+import { t,languageName } from './i18n'
 import { logOcr } from './ocr-log'
 const control = 'min-h-11 rounded-xl border border-line bg-paper px-3 py-2 text-sm disabled:opacity-50'
 const action = 'min-h-11 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-on-accent disabled:opacity-50'
@@ -16,19 +17,23 @@ function PhotoToolIcon({kind}: {kind: 'copy' | 'download'}) {return <svg aria-hi
 type Result = { text: string; source: string; personal?: boolean; reviewWarning?: boolean }
 type Region = OcrRegion & { translation?: Result; error?: string }
 export function CameraTranslation({ onTranslate, engine, onEngineChange }: { engine: Engine; onEngineChange: (engine: Engine) => void; onTranslate: (text: string, from: Language, to: Language, engine: Engine, signal: AbortSignal, report: (status: string) => void) => Promise<Result> }) {
-  const [from,setFrom]=useState<CardLanguage>('en'),[to,setTo]=useState<Language>('vi')
+  const [from,setFrom]=useWorkspaceSession<CardLanguage>('camera:from','en'),[to,setTo]=useWorkspaceSession<Language>('camera:to','vi')
   const model=engine
-  const [image,setImage]=useState(''),[size,setSize]=useState({width:0,height:0}),[regions,setRegions]=useState<Region[]>([]),[plainText,setPlainText]=useState(''),[status,setStatus]=useState('')
+  const [overlayEngine,setOverlayEngine]=useWorkspaceSession<Engine>('camera:overlay-engine',engine)
+  const [image,setImage]=useWorkspaceSession('camera:image',''),[size,setSize]=useWorkspaceSession('camera:size',{width:0,height:0}),[regions,setRegions]=useWorkspaceSession<Region[]>('camera:regions',[]),[plainText,setPlainText]=useWorkspaceSession('camera:text',''),[status,setStatus]=useState('')
   const [exporting,setExporting]=useState(false)
-  const [busy,setBusy]=useState(false),[progress,setProgress]=useState<number>(),[view,setView]=useState<'original'|'recognized'|'translated'>('recognized'),[zoom,setZoom]=useState(false),[selected,setSelected]=useState<string>()
-  const [cropping,setCropping]=useState(false),[crop,setCrop]=useState<ImageBox>(),[autoTranslate,setAutoTranslate]=useState(true)
-  const cropStart=useRef<{x:number;y:number}|undefined>(undefined),originalPhoto=useRef<{image:string;size:{width:number;height:number}}|undefined>(undefined)
+  const [setupOpen,setSetupOpen]=useState(false)
+  const [busy,setBusy]=useState(false),[progress,setProgress]=useState<number>(),[view,setView]=useWorkspaceSession<'original'|'recognized'|'translated'>('camera:view','recognized'),[zoom,setZoom]=useState(false),[selected,setSelected]=useState<string>()
+  const [cropping,setCropping]=useState(false),[crop,setCrop]=useState<ImageBox>(),[autoTranslate,setAutoTranslate]=useWorkspaceSession('camera:auto',true)
+  const cropStart=useRef<{x:number;y:number}|undefined>(undefined)
+  const [originalPhoto,setOriginalPhoto]=useWorkspaceSession<{image:string;size:{width:number;height:number}}|undefined>('camera:original',undefined)
   const fontStack=useRef('')
   const request=useRef<AbortController|null>(null),input=useRef<HTMLInputElement>(null),photo=useRef<HTMLInputElement>(null),run=useRef(0),measurement=useRef<CanvasRenderingContext2D|null>(null)
   useEffect(()=>()=>{run.current++;request.current?.abort();void releaseOcr()},[])
   const active=regions.find(region=>region.id===selected)
   const translated=regions.filter(region=>region.translation).length
   function clearTranslations(){setStatus('Language or model changed. Translate the image again.');setRegions(previous=>previous.map(({translation: _translation,error: _error,...region})=>region));setView('recognized')}
+  useEffect(()=>{if(overlayEngine!==engine){clearTranslations();setOverlayEngine(engine)}},[engine])
   async function recognize(value=image) {
     request.current?.abort();const id=++run.current,controller=new AbortController();request.current=controller
     setBusy(true);setRegions([]);setPlainText('');setSelected(undefined);setView('recognized');setStatus('Preparing camera recognition…');setProgress(undefined)
@@ -52,7 +57,7 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
   async function choose(file?: File) {
     if(!file)return
     if(!/^image\//.test(file.type)||file.size>20*1024*1024){setStatus('Choose an image smaller than 20 MB.');return}
-    request.current?.abort();const id=++run.current;setBusy(true);setImage('');setRegions([]);setPlainText('');setSelected(undefined);setStatus('Preparing image…');setZoom(false);setCropping(false);setCrop(undefined)
+    request.current?.abort();const id=++run.current;setBusy(true);setImage('');setRegions([]);setPlainText('');setSelected(undefined);setStatus('Preparing image…');setSetupOpen(false);setZoom(false);setCropping(false);setCrop(undefined)
     const url=URL.createObjectURL(file)
     try {
       const bitmap=await new Promise<HTMLImageElement>((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Could not read this image. Try JPG or PNG.'));img.src=url})
@@ -60,7 +65,7 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
       const scale=Math.min(1,2400/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale)
       const context=canvas.getContext('2d');if(!context)throw new Error('Could not prepare the image.')
       context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(bitmap,0,0,canvas.width,canvas.height)
-      const value=canvas.toDataURL('image/png');setImage(value);setSize({width:canvas.width,height:canvas.height});originalPhoto.current={image:value,size:{width:canvas.width,height:canvas.height}};await recognize(value)
+      const value=canvas.toDataURL('image/png');setImage(value);setSize({width:canvas.width,height:canvas.height});setOriginalPhoto({image:value,size:{width:canvas.width,height:canvas.height}});await recognize(value)
     }catch(error){if(run.current===id){setStatus(String(error));setBusy(false)}}finally{URL.revokeObjectURL(url)}
   }
   async function translate(only?: string, snapshot=regions) {
@@ -84,12 +89,12 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
     }catch(error){if(run.current===id)setStatus(controller.signal.aborted?'Translation canceled. Completed areas are kept.':String(error))}
     finally{if(run.current===id){request.current=null;setBusy(false);setProgress(undefined)}}
   }
-  function closeImage(){run.current++;request.current?.abort();request.current=null;void releaseOcr();setImage('');setRegions([]);setPlainText('');setSelected(undefined);setStatus('');setBusy(false);setProgress(undefined);setZoom(false);setExporting(false);setCropping(false);setCrop(undefined);originalPhoto.current=undefined}
+  function closeImage(){run.current++;request.current?.abort();request.current=null;void releaseOcr();setImage('');setRegions([]);setPlainText('');setSelected(undefined);setStatus('');setBusy(false);setProgress(undefined);setZoom(false);setExporting(false);setCropping(false);setCrop(undefined);setOriginalPhoto(undefined)}
   async function editPhoto(kind: 'rotate'|'crop'|'restore') {
     if(kind==='crop'&&!crop)return
     request.current?.abort();const id=++run.current;setBusy(true);setStatus('Preparing image…')
     try {
-      const result=kind==='restore'?originalPhoto.current:await transformPhoto(image,size,kind==='crop'?crop:undefined)
+      const result=kind==='restore'?originalPhoto:await transformPhoto(image,size,kind==='crop'?crop:undefined)
       if(!result||run.current!==id)return
       setImage(result.image);setSize(result.size);setCropping(false);setCrop(undefined);setZoom(false)
       await recognize(result.image)
@@ -117,17 +122,22 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
   function measure(text: string,fontSize: number){measurement.current??=document.createElement('canvas').getContext('2d');if(!measurement.current)return text.length*fontSize*0.6;fontStack.current ||= getComputedStyle(document.body).fontFamily;measurement.current.font=`${fontSize}px ${fontStack.current}`;return measurement.current.measureText(text).width}
   return <section className="mx-auto max-w-xl space-y-4 rounded-3xl bg-panel p-4 text-ink sm:p-5">
     <h2 className="text-xl font-bold">{t('Camera translation')}</h2>
-    <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Translate from" value={from} codes={['en','vi','zh']} disabled={busy} onChange={value=>{setFrom(value as CardLanguage);if(value===to)setTo(from);setRegions([]);setPlainText('');setSelected(undefined);if(!modelFor(model,value,value===to?from:to))onEngineChange('multilingual')}}/><LanguagePicker label="Translate to" value={to} disabled={busy} onChange={value=>{setTo(value as Language);if(value===from){setFrom(isCardLanguage(to)?to:from==='en'?'vi':'en');setRegions([]);setPlainText('')}else clearTranslations();if(!modelFor(model,value===from?(isCardLanguage(to)?to:from==='en'?'vi':'en'):from,value))onEngineChange('multilingual')}}/></div>
+    {image&&<p className="text-xs text-muted">{languageName(from)} → {languageName(to)}</p>}
+    <details open={!image||setupOpen} onToggle={event=>{if(image)setSetupOpen(event.currentTarget.open)}}><summary className={image?'min-h-11 cursor-pointer py-2 text-sm font-semibold text-accent':'hidden'}>{t('Change photo or languages')}</summary><div className="space-y-3">
+    <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Translate from" value={from} codes={['en','vi','zh']} disabled={busy} onChange={value=>{setFrom(value as CardLanguage);if(value===to)setTo(from);setRegions([]);setPlainText('');setSelected(undefined)}}/><LanguagePicker label="Translate to" value={to} disabled={busy} onChange={value=>{setTo(value as Language);if(value===from){setFrom(isCardLanguage(to)?to:from==='en'?'vi':'en');setRegions([]);setPlainText('')}else clearTranslations()}}/></div>
     <p className="text-xs text-muted">{t('Camera reads English, Vietnamese and Chinese. Translation is available in 12 languages.')}</p>
+
     <p className="text-xs text-muted">{t('Images stay on this device. Download the camera language once while online.')}</p>
     <input ref={input} className="hidden" tabIndex={-1} type="file" accept="image/*" aria-label={t('Choose photo')} onChange={event=>{void choose(event.target.files?.[0]);event.target.value=''}}/>
     <input ref={photo} className="hidden" tabIndex={-1} type="file" accept="image/*" capture="environment" aria-label={t('Take photo')} onChange={event=>{void choose(event.target.files?.[0]);event.target.value=''}}/>
     <div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} onClick={()=>photo.current?.click()}>{t('Take photo')}</button><button type="button" disabled={busy} className={control} onClick={()=>input.current?.click()}>{t('Choose photo')}</button></div>
+    </div></details>
+    {!modelFor(model,from,to)&&<div className="rounded-xl bg-paper p-3"><p className="text-sm">{t('This model does not support the selected language pair.')}</p><button type="button" className={control+' mt-2'} onClick={()=>{onEngineChange('multilingual');clearTranslations()}}>{t('Use M2M100 for this pair')}</button></div>}
     {image && <>
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-paper p-2" role="toolbar" aria-label={t('Photo translation tools')}>
-        <button type="button" role="switch" aria-checked={view==='original'} className="flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-semibold" onClick={()=>setView(view==='original'?(translated?'translated':'recognized'):'original')}><span>{t('Show original')}</span><span aria-hidden="true" className={`flex h-6 w-10 items-center rounded-full px-0.5 ${view==='original'?'bg-accent justify-end':'bg-line justify-start'}`}><span className="size-5 rounded-full bg-panel"/></span></button>
-        <button type="button" disabled={!plainText&&!regions.length || view==='translated'&&!translated} className={control+' flex items-center gap-2'} onClick={()=>void copyText()}><PhotoToolIcon kind="copy"/>{t('Copy text')}</button>
-        <button type="button" disabled={busy||exporting||!translated} className={control+' flex items-center gap-2'} onClick={()=>void downloadTranslation()}><PhotoToolIcon kind="download"/>{t(exporting?'Preparing download…':'Download translation')}</button>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-1 rounded-2xl border border-line bg-paper p-1 sm:p-2" role="toolbar" aria-label={t('Photo translation tools')}>
+        <button type="button" role="switch" aria-checked={view==='original'} className="flex min-h-11 min-w-0 items-center gap-1 rounded-xl px-1 text-xs font-semibold sm:text-sm" onClick={()=>setView(view==='original'?(translated?'translated':'recognized'):'original')}><span className="min-w-0">{t('Show original')}</span><span aria-hidden="true" className={`flex h-6 w-10 shrink-0 items-center rounded-full px-0.5 ${view==='original'?'bg-accent justify-end':'bg-line justify-start'}`}><span className="size-5 rounded-full bg-panel"/></span></button>
+        <button type="button" disabled={!plainText&&!regions.length || view==='translated'&&!translated} className={control+' flex items-center justify-center gap-2 px-2 sm:px-3'} onClick={()=>void copyText()}><PhotoToolIcon kind="copy"/><span className="sr-only sm:not-sr-only">{t('Copy text')}</span></button>
+        <button type="button" disabled={busy||exporting||!translated} className={control+' flex items-center justify-center gap-2 px-2 sm:px-3'} onClick={()=>void downloadTranslation()}><PhotoToolIcon kind="download"/><span className="sr-only sm:not-sr-only">{t(exporting?'Preparing download…':'Download translation')}</span></button>
         <button type="button" aria-label={t('Close photo')} className="ml-auto flex size-11 items-center justify-center rounded-full text-xl text-muted" onClick={closeImage}>×</button>
       </div>
       {cropping&&<div className="rounded-xl border border-line bg-paper p-3 text-sm"><p>{t('Drag over the text you want to translate, then apply the crop.')}</p><label className="my-3 flex items-center gap-3">{t('Crop margin')}<input type="range" min="0" max="40" defaultValue="10" onChange={event=>{const inset=Number(event.target.value)/100;setCrop(cropBox({x:size.width*inset,y:size.height*inset},{x:size.width*(1-inset),y:size.height*(1-inset)},size))}}/></label><div className="mt-2 flex gap-2"><button className={action} disabled={!crop||busy} onClick={()=>void editPhoto('crop')}>{t('Apply crop')}</button><button className={control} onClick={()=>{setCropping(false);setCrop(undefined)}}>{t('Cancel crop')}</button></div></div>}
@@ -146,7 +156,7 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
           {cropping&&crop&&<><path d={`M0 0H${size.width}V${size.height}H0Z M${crop.x0} ${crop.y0}V${crop.y1}H${crop.x1}V${crop.y0}Z`} fill="black" fillOpacity={0.5} fillRule="evenodd" pointerEvents="none"/><rect x={crop.x0} y={crop.y0} width={crop.x1-crop.x0} height={crop.y1-crop.y0} fill="none" className="stroke-secondary" strokeWidth={4} pointerEvents="none"/></>}
         </svg>
       </div>
-      <details><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">{t('Adjust photo')}</summary><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} aria-pressed={cropping} onClick={()=>{setCropping(!cropping);setCrop(cropBox({x:size.width*0.1,y:size.height*0.1},{x:size.width*0.9,y:size.height*0.9},size));setZoom(false)}}>{t('Crop photo')}</button><button type="button" disabled={busy||cropping} className={control} onClick={()=>void editPhoto('rotate')}>{t('Rotate photo')}</button><button type="button" disabled={busy||cropping} className={control} onClick={()=>void editPhoto('restore')}>{t('Restore photo')}</button></div></details><div className="flex flex-wrap gap-2"><button type="button" className={control} aria-pressed={view==='recognized'} disabled={!regions.length} onClick={()=>setView(view==='recognized'?'translated':'recognized')}>{t('Highlight recognized text')}</button><button type="button" className={control} aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{t(zoom?'Fit photo':'Zoom photo')}</button><button type="button" disabled={busy||cropping} className={control} onClick={()=>void recognize()}>{t('Read text again')}</button>{regions.some(region=>!region.translation) && <button type="button" disabled={busy||cropping} className={action} onClick={()=>void translate()}>{t(translated?'Translate remaining areas':'Translate image')}</button>}</div>
+      <details><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">{t('Adjust photo')}</summary><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} aria-pressed={cropping} onClick={()=>{setCropping(!cropping);setCrop(cropBox({x:size.width*0.1,y:size.height*0.1},{x:size.width*0.9,y:size.height*0.9},size));setZoom(false)}}>{t('Crop photo')}</button><button type="button" disabled={busy||cropping} className={control} onClick={()=>void editPhoto('rotate')}>{t('Rotate photo')}</button><button type="button" disabled={busy||cropping||!originalPhoto} className={control} onClick={()=>void editPhoto('restore')}>{t('Restore photo')}</button></div></details><div className="flex flex-wrap gap-2"><button type="button" className={control} aria-pressed={view==='recognized'} disabled={!regions.length} onClick={()=>setView(view==='recognized'?'translated':'recognized')}>{t('Highlight recognized text')}</button><button type="button" className={control} aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{t(zoom?'Fit photo':'Zoom photo')}</button><button type="button" disabled={busy||cropping} className={control} onClick={()=>void recognize()}>{t('Read text again')}</button>{regions.some(region=>!region.translation) && <button type="button" disabled={busy||cropping} className={action} onClick={()=>void translate()}>{t(translated?'Translate remaining areas':'Translate image')}</button>}</div>
       {!!regions.length && <p className="text-xs text-muted">{t('Translations stay on the photo. Tap an area to inspect it.')} {t('{done} of {total} areas translated',{done:translated,total:regions.length})}</p>}
     </>}
     {busy && <button type="button" className={control} onClick={()=>request.current?.abort()}>{t('Cancel')}</button>}

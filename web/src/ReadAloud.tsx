@@ -1,22 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Language } from './model-options'
 import { t } from './i18n'
+let activeUtterance: SpeechSynthesisUtterance | undefined
+const playbackEvent='offline-translator-playback'
+function playback(value?:SpeechSynthesisUtterance){activeUtterance=value;window.dispatchEvent(new Event(playbackEvent))}
 export function ReadAloud({ text, language }: { text: string; language: Language }) {
+  const owned=useRef<SpeechSynthesisUtterance|undefined>(undefined)
   const [speaking, setSpeaking] = useState(false)
   const [message, setMessage] = useState('')
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   useEffect(() => { if (!('speechSynthesis' in window)) return; const sync = () => setVoices(speechSynthesis.getVoices()); sync(); speechSynthesis.addEventListener('voiceschanged', sync); return () => speechSynthesis.removeEventListener('voiceschanged', sync) }, [])
-  useEffect(() => () => { if ('speechSynthesis' in window) speechSynthesis.cancel() }, [text, language])
+  useEffect(()=>{const sync=()=>setSpeaking(Boolean(owned.current&&activeUtterance===owned.current));window.addEventListener(playbackEvent,sync);return()=>window.removeEventListener(playbackEvent,sync)},[])
+  useEffect(() => () => { if ('speechSynthesis' in window&&owned.current&&activeUtterance===owned.current){speechSynthesis.cancel();playback()} }, [text, language])
   function speak() {
     if (!('speechSynthesis' in window)) { setMessage('Read aloud is unavailable in this browser.'); return }
-    if (speaking) { speechSynthesis.cancel(); setSpeaking(false); return }
+    if (speaking) { speechSynthesis.cancel();playback(); return }
     const candidates = (voices.length ? voices : speechSynthesis.getVoices()).filter(entry => entry.localService && entry.lang.toLowerCase().split('-')[0] === language)
     const voice = candidates.find(entry => language !== 'zh' || /^zh-(cn|sg|hans)/i.test(entry.lang)) ?? candidates[0]
     if (!voice) { setMessage('No local voice for this language. Install a device voice to read aloud offline.'); return }
     speechSynthesis.cancel()
     const utterance = new SpeechSynthesisUtterance(text); utterance.voice = voice; utterance.lang = voice.lang
-    utterance.onstart = () => setSpeaking(true); utterance.onend = () => setSpeaking(false)
-    utterance.onerror = () => { setSpeaking(false); setMessage('Could not read aloud. Please try again.') }
+    owned.current=utterance;playback(utterance)
+    utterance.onend = () => {if(activeUtterance===utterance)playback()}
+    utterance.onerror = () => {if(activeUtterance===utterance){playback();setMessage('Could not read aloud. Please try again.')}}
     setMessage(''); speechSynthesis.speak(utterance)
   }
   return <span className="inline-flex flex-col items-end gap-1">

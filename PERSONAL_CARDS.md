@@ -43,3 +43,11 @@ Original language and Translate to are adjacent searchable fields in sentence-fi
 Template selection now expands fields and the completed-phrase preview directly below the selected recommendation. The sentence, language pair and other recommendations remain visible. Selecting another structure switches the expanded region; selecting the same one collapses it. Editing the sentence collapses the region and recalculates recommendations. The typed sentence is never replaced by choosing a template. There is no Back to my sentence screen.
 
 When a structure is selected, only that recommendation is shown. Collapsing it or editing the sentence restores the ranked choices in place.
+
+## Flow refinements — 9 December 2026
+
+Free-form card creation now exposes all 12 translation languages; suggested templates remain limited to actual English/Vietnamese/Chinese structures. Draft generation uses the model explicitly selected in the editor and the same directional registry as Translate. Unsupported directions offer an explicit M2M100 choice; they never silently substitute it.
+
+Generate translations fills missing versions only, preserving completed/manual translations after a partial failure. Each populated version has an explicit Generate a new draft action with Undo. Changing the original/source clears that Undo snapshot so an old translation cannot be restored against a different sentence. Unsaved card/template work and collection/search context survive app-tab navigation in memory. Saving or closing discards the draft session. A full page reload does not preserve unfinished work.
+
+Personal cards with no version for the library's selected language still remain discoverable, but show their actual alternate target language explicitly. Saved-results search distinguishes no matches from an empty collection. Arabic text uses automatic direction in card inputs, rows and details.
