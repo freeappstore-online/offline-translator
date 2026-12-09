@@ -262,3 +262,10 @@
  .packs-summary > section > div:not(:first-child), .packs-summary .package-model-notice { display:block; }
  .packs-summary > div:has(>span) { display:flex; }
 }
+/* Suggestions are a dismissible overlay, never an extra row that pushes the
+   microphone or result out of a height-constrained translation panel. */
+.translation-composer { position:relative; }
+.translation-suggestions { position:absolute; inset-inline:0; top:100%; z-index:30; max-height:min(12rem,30dvh); overflow:auto; box-shadow:var(--navigation-shadow); }
+@media(min-width:1024px) {
+ .translation-suggestions { top:auto; bottom:3.5rem; max-height:min(12rem,calc(100% - 3.5rem)); }
+}

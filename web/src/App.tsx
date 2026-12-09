@@ -603,7 +603,7 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
             </div>
           </div>
         {showSuggestions && (
-          <div className="rounded-xl border-t border-line bg-panel text-ink">
+          <div className="translation-suggestions rounded-xl border-t border-line bg-panel text-ink">
             <p className="px-3 pt-2 text-[0.7rem] font-semibold tracking-wide text-muted uppercase">{t("Suggested cards · tap to use")}</p>
             <ul id={suggestionsId} role="listbox" aria-label={t("Suggested phrases")} className="max-h-40 overflow-auto py-1">
               {suggestions.map(({ card }, index) => {
