@@ -180,7 +180,7 @@ export default function App() {
   }
   return (
     <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => null} onNavigate={navigate}>
-      <div className="bg-canvas bg-canvas-art mx-auto min-h-svh w-full max-w-2xl px-4 pb-32 pt-4 sm:px-6">
+      <div className="bg-canvas bg-canvas-art mx-auto min-h-svh w-full max-w-2xl px-4 pb-32 pt-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:pb-10 lg:pt-6 xl:px-10">
         <header className="mb-4 flex items-center justify-between gap-3 text-canvas-ink">
           <h1 className="text-center font-sans text-base font-bold sm:text-xl">🌐 Offline <span className="text-secondary">Translator</span></h1><button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="flex size-11 items-center justify-center rounded-full border border-white/30" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button>
         </header>
@@ -194,7 +194,7 @@ export default function App() {
           </select>
         </label>
         </section>}
-        <nav aria-label={t('Main')} className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 grid w-[min(calc(100%-1.5rem),40rem)] -translate-x-1/2 grid-cols-5 gap-0.5 rounded-3xl border border-line bg-panel px-1 py-2 text-ink shadow-navigation">
+        <nav aria-label={t('Main')} className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 grid w-[min(calc(100%-1.5rem),40rem)] -translate-x-1/2 grid-cols-5 gap-0.5 rounded-3xl border border-line bg-panel px-1 py-2 text-ink shadow-navigation lg:sticky lg:bottom-auto lg:left-auto lg:top-16 lg:mb-6 lg:w-full lg:translate-x-0 lg:rounded-2xl lg:px-2 lg:shadow-sm">
           {[
             { href: '/translate', label: 'Translate', icon: 'translate' },
             { href: '/conversation', label: 'Conversation', icon: 'conversation' },
@@ -202,9 +202,9 @@ export default function App() {
             { href: '/camera', label: 'Camera', icon: 'camera' },
             { href: '/packs', label: 'Packs', icon: 'packs' },
           ].map(item => <a key={item.href} href={item.href} aria-label={t(item.label)} aria-current={path === item.href ? 'page' : undefined}
-            className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.65rem] font-semibold ${path === item.href ? 'bg-accent-soft text-accent' : 'text-muted'}`}
+            className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.65rem] font-semibold lg:min-h-12 lg:flex-row lg:gap-3 lg:text-sm ${path === item.href ? 'bg-accent-soft text-accent' : 'text-muted'}`}
             onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(item.href) } }}>
-            <NavigationIcon kind={item.icon} /><span className="max-w-full text-center text-[0.65rem] leading-tight">{t(item.icon === 'conversation' ? 'Talk' : item.label)}</span></a>)}
+            <NavigationIcon kind={item.icon} /><span className="max-w-full text-center text-[0.65rem] leading-tight lg:text-sm">{t(item.icon === 'conversation' ? 'Talk' : item.label)}</span></a>)}
         </nav>
         {path !== '/camera' && <div className="text-canvas-ink [&_h1]:text-canvas-ink"><PageHeader title={title} /></div>}
         {!cards.length && path !== '/translate' && path !== '/packs' && path !== '/camera' && path !== '/conversation' && collection === 'shared' && (
@@ -255,7 +255,7 @@ export default function App() {
             setTranslationFrom(from);setTranslationTo(to)
             setIncoming(undefined)
           }} />
-          <details className="mx-auto mt-3 max-w-2xl rounded-2xl bg-panel px-4 text-sm"><summary className="min-h-11 cursor-pointer py-3 text-muted">{t('Export test records')}</summary><div className="flex flex-wrap gap-2 pb-4">
+          <details className="mx-auto mt-3 w-full rounded-2xl bg-panel px-4 text-sm"><summary className="min-h-11 cursor-pointer py-3 text-muted">{t('Export test records')}</summary><div className="flex flex-wrap gap-2 pb-4">
           <button type="button" className={control} disabled={!history.length}
             onClick={() => exportLog(history)}>{t("Export translation JSON")}</button>
           <button type="button" className={control} onClick={exportSpeechLog}>{t('Export speech JSON')}</button>
@@ -285,7 +285,7 @@ function Translate({ cards, personalCards, engine, from, to, log, incoming, onPa
   const target = to
 
   return (
-    <div className="mx-auto grid max-w-xl gap-3">
+    <div className="mx-auto grid w-full gap-3">
       <TranslationPanel cards={cards} engine={engine} log={log} lookup={lookup}
         initialText={incoming?.text} initialMethod={incoming?.method} from={source} to={target} onSwap={() => { onPairChange(to,from); setOutgoing(undefined) }} onFromChange={code=>onPairChange(code,code===to?from:to)} onToChange={code=>onPairChange(code===from?to:from,code)} showTitle={false} result={outgoing} onResult={setOutgoing} />
     </div>
@@ -427,16 +427,16 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log, onPai
       })}
     </section>}
 
-  return <div className="mx-auto max-w-xl space-y-3">
+  return <div className="mx-auto w-full space-y-3">
     <div className="grid grid-cols-2 gap-3 rounded-2xl bg-panel p-3"><LanguagePicker label="Translate from" value={near} disabled={voiceBusy||translating} onChange={code=>onPairChange(code,code===far?near:far)}/><LanguagePicker label="Translate to" value={far} disabled={voiceBusy||translating} onChange={code=>onPairChange(code===near?far:near,code)}/></div>
     <div className="grid grid-cols-2 gap-1 rounded-2xl bg-panel p-1" role="tablist" aria-label={t('Conversation style')}>
       {([['chat', 'Chat'], ['face', 'Face to face']] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={style === id} disabled={voiceBusy || translating}
         className={`min-h-11 rounded-xl px-3 text-sm font-semibold disabled:opacity-50 ${style === id ? 'bg-accent text-on-accent' : 'text-muted'}`} onClick={() => setStyle(id)}>{t(label)}</button>)}
     </div>
     {style === 'chat' ? <section className="overflow-hidden rounded-3xl bg-paper" aria-label={t('Chat conversation')}>
-      <div ref={thread} className="flex h-[min(48svh,28rem)] min-h-56 flex-col gap-4 overflow-y-auto p-3 sm:p-4" aria-label={t('Conversation messages')}>
+      <div ref={thread} className="flex h-[min(48svh,28rem)] min-h-56 lg:h-[min(58svh,40rem)] flex-col gap-4 overflow-y-auto p-3 sm:p-4" aria-label={t('Conversation messages')}>
         {!turns.length && !voiceBusy && !translating && <p className="m-auto px-4 text-center text-sm text-muted">{t('Tap either microphone to start a conversation.')}</p>}
-        {turns.map(turn => <article key={turn.id} className={`w-fit max-w-[92%] rounded-3xl p-4 ${turn.from === rightCode ? 'self-end rounded-br-md bg-accent-soft text-ink' : 'self-start rounded-bl-md bg-panel text-ink'}`}>
+        {turns.map(turn => <article key={turn.id} className={`w-fit max-w-[92%] rounded-3xl lg:max-w-[70%] p-4 ${turn.from === rightCode ? 'self-end rounded-br-md bg-accent-soft text-ink' : 'self-start rounded-bl-md bg-panel text-ink'}`}>
           <div className="flex items-start justify-between gap-3"><p className="pt-2 text-xs text-muted" dir={languageCatalog[turn.from].direction} lang={turn.from}>{turn.original}</p><ReadAloud text={turn.translation} language={turn.to} /></div>
           <p className="mt-1 wrap-anywhere text-xl font-semibold leading-snug" lang={turn.to} dir={languageCatalog[turn.to].direction}>{turn.translation}</p>
           <p className="mt-2 text-[0.65rem] text-muted">{languageName(turn.from)} → {languageName(turn.to)}</p>
@@ -558,13 +558,13 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
   const activeOptionId = showSuggestions ? `${suggestionsId}-option-${suggestions[activeSuggest]?.card.id}` : undefined
 
   return (
-    <form className="reference-translator flex min-w-0 flex-col gap-4 text-ink" aria-labelledby={headingId} onSubmit={event => {
+    <form className="reference-translator flex min-w-0 flex-col gap-4 text-ink lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-6" aria-labelledby={headingId} onSubmit={event => {
       event.preventDefault()
       if (speechBusy) return
       setSuggestOpen(false)
       void findTranslation()
     }}>
-      <div className="rounded-[1.5rem] bg-panel p-4 sm:p-5">
+      <div className="rounded-[1.5rem] bg-panel p-4 sm:p-5 lg:flex lg:min-h-[26rem] lg:min-w-0 lg:flex-col lg:p-6">
       <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
         <LanguagePicker label="Translate from" value={from} disabled={busy||speechBusy} onChange={code=>onFromChange?.(code)}/>
         <div className="flex flex-col items-center gap-1"><button type="button" disabled={!onSwap || busy || speechBusy} onClick={onSwap} aria-label={t('Swap languages')} className="flex size-12 items-center justify-center rounded-full bg-accent text-2xl text-on-accent disabled:opacity-50">→</button><span className="max-w-16 text-center text-[0.65rem] text-muted">{t('Tap to swap')}</span></div>
@@ -573,8 +573,8 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
       <h2 id={headingId} className="sr-only">{languageName(from)} → {languageName(to)}</h2>
       {showTitle && <p className="sr-only">{languageName(from)} → {languageName(to)}</p>}
       <label htmlFor={inputId} className="sr-only">{t('Write in {language}', { language: languageName(from) })}</label>
-      <div className="rounded-2xl border border-line bg-panel p-3 shadow-sm">
-        <textarea id={inputId} lang={from} dir={languageCatalog[from].direction} className={`block min-h-24 w-full resize-none border-0 bg-transparent py-2 text-lg outline-none placeholder:text-muted ${speechPreview !== null ? 'text-interim' : 'text-ink'}`} rows={3}
+      <div className="rounded-2xl border border-line bg-panel p-3 shadow-sm lg:flex lg:flex-1 lg:flex-col">
+        <textarea id={inputId} lang={from} dir={languageCatalog[from].direction} className={`block min-h-24 w-full resize-none lg:min-h-52 lg:flex-1 border-0 bg-transparent py-2 text-lg outline-none placeholder:text-muted ${speechPreview !== null ? 'text-interim' : 'text-ink'}`} rows={3}
           disabled={speechBusy} required maxLength={500} placeholder={typePrompt(from)} value={speechPreview ?? draft}
           role="combobox" aria-autocomplete="list" aria-expanded={showSuggestions} aria-controls={suggestionsId}
           aria-activedescendant={activeOptionId}
@@ -630,7 +630,7 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
         )}
       </div>
       </div>
-      <div className="relative flex min-h-40 flex-1 flex-col rounded-[1.5rem] bg-panel p-5 text-ink" role="status">
+      <div className="relative flex min-h-40 flex-1 flex-col rounded-[1.5rem] bg-panel p-5 text-ink lg:min-w-0 lg:p-6" role="status">
         <div className="flex items-start justify-between gap-2"><p className="text-sm font-semibold text-accent">{t('{language} translation', { language: languageName(to) })}</p>{result && <ReadAloud text={result.text} language={to} />}</div>
         {result ? <>
           <p className="mt-1 wrap-anywhere text-xl font-semibold leading-snug sm:text-2xl" lang={to} dir={languageCatalog[to].direction}>{result.text}</p>
