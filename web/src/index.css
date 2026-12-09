@@ -108,3 +108,143 @@
   /* The offline app has no account features; preserve the SDK shell accessibility controls. */
   #root > div > header > div:last-child > button.bg-accent { display: none; }
 }
+
+/* Viewport workspaces: controls stay in the frame; content owns its scrolling. */
+.app-frame {
+  height: var(--workspace-height, calc(100dvh - 3.3rem));
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  overflow: hidden;
+  padding-top: .5rem;
+  padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+}
+.app-frame > header { flex-shrink: 0; margin: 0; }
+.app-frame > aside, .app-frame > #app-preferences { flex-shrink: 0; max-height: 35%; overflow: auto; margin: 0; }
+.app-navigation {
+  position: static; order: 10; flex-shrink: 0; transform: none; translate: none;
+  width: 100%; margin: 0; padding: .25rem;
+}
+.app-navigation > a { min-height: 3.25rem; }
+.workspace-title { flex-shrink: 0; }
+.workspace-title > *, .workspace-title h1 { margin-block: 0; padding-block: 0; }
+.workspace-title h1 { font-size: 1.125rem; line-height: 1.4; }
+.app-workspace { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: .5rem; overflow: hidden; }
+.workspace-disclosure { flex-shrink: 0; margin: 0; max-height: 35%; overflow: auto; }
+.translation-workspace, .conversation-workspace { flex: 1; min-height: 0; }
+.reference-translator { height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0,1.1fr) minmax(0,1fr); gap: .5rem; }
+.translation-input, .translation-result { min-height: 0; padding: .75rem; display: flex; flex-direction: column; overflow: visible; }
+.translation-input > div:first-child { flex-shrink: 0; margin-bottom: .5rem; }
+.translation-composer { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: .5rem; }
+.translation-composer textarea { flex: 1; min-height: 3rem; padding-block: .25rem; font-size: 1rem; }
+.translation-composer > div { flex-shrink: 0; }
+.speech-input > button { width: 2.75rem; height: 2.75rem; }
+.speech-input [role='status'] { max-height: 3rem; overflow: auto; }
+.translation-result > div:first-child { flex-shrink: 0; }
+.translation-reading { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-inline-end: .25rem; }
+.translation-actions { flex-shrink: 0; margin-top: .5rem; padding-top: .25rem; }
+.translation-submit { flex-shrink: 0; padding-top: .25rem; }
+.translation-submit:empty { display: none; }
+.translation-submit [role='status'] { max-height: 3rem; overflow: auto; margin-top: .25rem; }
+.conversation-workspace { display: flex; flex-direction: column; gap: .5rem; }
+.conversation-workspace > * { margin-block: 0; flex-shrink: 0; }
+.conversation-workspace > section { flex: 1; min-height: 0; height: auto; display: flex; flex-direction: column; }
+.conversation-workspace [aria-label][class*='overflow-y-auto'] { min-height: 0; height: auto; flex: 1; }
+.card-workspace, .saved-workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .5rem; margin: 0; }
+.card-controls { flex-shrink: 0; }
+.card-controls > div:first-child { max-width: none; padding: .5rem .75rem; }
+.card-controls > div:first-child label { display: flex; align-items: center; gap: .75rem; }
+.card-controls > div:first-child select { flex: 1; min-width: 0; margin: 0; }
+.card-browser, .saved-browser { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2px .25rem 1rem 2px; }
+.card-browser > :first-child, .saved-browser > :first-child { margin-top: 0; }
+.card-editor-workspace { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.packs-workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .5rem; padding: .75rem; }
+.packs-language-controls, .packs-summary { flex-shrink: 0; }
+.packs-summary { position: static; }
+.packs-summary > section { margin: 0; padding: .75rem; }
+.packs-summary > div:last-child { margin-top: 0; }
+.packs-workspace.is-custom .packs-summary > section > p { display: none; }
+.packs-browser { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-inline-end: .25rem; }
+.packs-browser > section { margin-top: 0; }
+.package-installbar { bottom: 0; margin-bottom: 0; }
+.camera-workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .5rem; padding: .75rem; }
+.camera-controls { flex-shrink: 0; max-height: 45%; overflow: auto; }
+.camera-controls > :first-child { margin-top: 0; }
+.camera-preview { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.camera-preview svg[role='group'] { max-height: 48dvh; }
+.camera-inspector { position: static; min-height: 0; max-height: 40%; overflow: auto; flex-shrink: 0; }
+@media (min-width: 1024px) {
+  .app-frame { gap: .75rem; padding-top: .75rem; padding-bottom: .75rem; }
+  .app-navigation { order: 0; }
+  .app-navigation > a { min-height: 2.75rem; }
+  .reference-translator { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr); gap: 1rem; }
+  .translation-input, .translation-result { padding: 1.25rem; }
+  .translation-composer textarea { min-height: 3rem; }
+  .packs-workspace { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); grid-template-rows: auto minmax(0,1fr); gap: 1rem; padding: 1.25rem; }
+  .packs-summary { max-height: 100%; overflow: auto; }
+  .packs-browser { height: 100%; }
+  .camera-workspace { display: grid; grid-template-columns: minmax(0,1fr) 20rem; grid-template-rows: auto minmax(0,1fr); gap: 1rem; padding: 1.25rem; }
+  .camera-controls { max-height: none; }
+  .camera-preview, .camera-inspector { height: 100%; max-height: none; }
+  .camera-preview svg[role='group'] { max-height: 58dvh; }
+}
+/* Keep every control reachable in short landscape windows, keyboard viewports,
+   and enlarged text, without forcing the whole document to scroll. */
+.app-frame[data-short='true'] .app-workspace { overflow: auto; }
+.app-frame[data-short='true'] .translation-workspace { flex: none; }
+.app-frame[data-short='true'] .reference-translator { height: auto; min-height: 28rem; }
+.app-frame[data-short='true'] .card-controls { max-height: 45%; overflow: auto; }
+
+.card-workspace > *, .saved-workspace > *, .camera-workspace > * { margin-block: 0; }
+.camera-workspace:not([data-image='true']) .camera-controls { max-height: none; min-height: 0; flex-shrink: 1; }
+/* The language row, editable text and microphone need a usable minimum; when
+   settings or a keyboard consume that room, scroll the workspace, not the page. */
+.app-workspace[data-view='/translate'] { overflow: auto; }
+.translation-workspace { min-height: 23.5rem; }
+.reference-translator { grid-template-rows: minmax(14.5rem,1.1fr) minmax(0,1fr); }
+@media (min-width:1024px) { .reference-translator { grid-template-rows:minmax(0,1fr); } }
+.packs-workspace.is-custom .packs-summary > section { display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:.5rem; padding:0; border:0; background:transparent; }
+.packs-workspace.is-custom .packs-summary > section > div:not(:first-child), .packs-workspace.is-custom .packs-summary > div:has(>span) { display:none; }
+.packs-workspace.is-custom .packs-summary h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.packs-workspace.is-custom .packs-summary > section > button { width:auto; margin:0; text-align:start; }
+.package-installbar { position:static; flex-shrink:0; margin:0; }
+@media (min-width:1024px) { .packs-workspace.is-custom { grid-template-rows:auto minmax(0,1fr) auto; } }
+.camera-controls:has([role='combobox'][aria-expanded='true']) { overflow:visible; position:relative; z-index:30; max-height:none; }
+.face-preview[data-expanded='false'] > section { padding:.5rem; gap:.25rem; }
+.face-preview[data-expanded='false'] > section > p { font-size:1.125rem; }
+/* After translating, give the output the larger share of a phone screen. The
+   source remains editable and its microphone/Clear actions remain available. */
+.reference-translator[data-result='true'] { grid-template-rows:minmax(10.5rem,.65fr) minmax(0,1.35fr); }
+.reference-translator[data-result='true'] .translation-composer { flex-direction:row; align-items:center; gap:.5rem; }
+.reference-translator[data-result='true'] .translation-composer textarea { width:0; height:3rem; }
+.reference-translator[data-result='true'] .translation-composer > div { margin-top:0; gap:.5rem; }
+.reference-translator[data-result='true'] .translation-counter { display:none; }
+@media(min-width:1024px) {
+ .reference-translator[data-result='true'] { grid-template-rows:minmax(0,1fr); }
+ .reference-translator[data-result='true'] .translation-composer { flex-direction:column; align-items:stretch; }
+ .reference-translator[data-result='true'] .translation-composer textarea { width:100%; height:auto; }
+ .reference-translator[data-result='true'] .translation-counter { display:inline; }
+}
+.card-controls { max-height:55%; overflow:auto; }
+.conversation-workspace > div:first-child { padding:.5rem; }
+.conversation-workspace > div:first-child label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.conversation-workspace > div:first-child [role='combobox'], .conversation-workspace > div:first-child [class*='min-h-12'] { min-height:2.75rem; }
+@media(min-width:1024px) {
+ .conversation-workspace > div:first-child label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; }
+}
+@media(min-width:1024px) {
+ .packs-workspace.is-custom .packs-summary > section { display:block; padding:1rem; border:1px solid var(--line); background:var(--paper); }
+ .packs-workspace.is-custom .packs-summary > section > div:not(:first-child) { display:block; }
+ .packs-workspace.is-custom .packs-summary > section > p { display:block; }
+ .packs-workspace.is-custom .packs-summary > div:has(>span) { display:flex; }
+ .packs-workspace.is-custom .packs-summary h2 { position:static; width:auto; height:auto; overflow:visible; clip-path:none; }
+ .packs-workspace.is-custom .packs-summary > section > button { width:100%; margin-top:.5rem; text-align:center; }
+ .package-installbar { grid-template-columns:minmax(0,1fr) auto; }
+ .package-installbar > button { min-width:16rem; }
+}
+@media(min-width:1024px) {
+ .translation-workspace { min-height:18rem; }
+ .app-frame[data-short='true'] .reference-translator { min-height:18rem; }
+}
+.card-browser > h2 { position:sticky; top:0; z-index:1; background:var(--canvas); padding-block:.25rem; }

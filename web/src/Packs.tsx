@@ -2,7 +2,7 @@ import type { CardLanguage } from './languages'
 import { inferenceRuntimeSaved } from './inference-runtime'
 import { t, languageName } from './i18n'
 import { LanguagePicker } from './LanguagePicker'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { translateWithModel, releaseTranslation } from './downloaded-translation'
 import { modelCache, packSaved, packs, phraseCache, phraseUrl, savePhrases } from './pack-storage'
 import { speechCache, speechModel } from './speech-model'
@@ -13,7 +13,7 @@ import { packagesForPair, recommendedPackages, estimateSelection, formatStorage,
 import type { Engine, Language } from './model-options'
 import type { Phrase } from './phrases'
 const button = 'min-h-11 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent disabled:opacity-50'
-export function Packs({ cards, onReady, initialPair, onContinue }: { cards: Phrase[]; initialPair: {from:Language;to:Language};onContinue:()=>void; onReady: (engine: Engine, from: Language, to: Language) => void }) {
+export function Packs({ cards, onReady, initialPair, onContinue, footer }: {footer?:ReactNode; cards: Phrase[]; initialPair: {from:Language;to:Language};onContinue:()=>void; onReady: (engine: Engine, from: Language, to: Language) => void }) {
   const [pair, setPair] = useState<{ from: Language; to: Language }>(initialPair)
   const [saved, setSaved] = useState<Record<string, boolean>>({}), [runtimes, setRuntimes] = useState({ onnx: false, ocr: false })
   const [active, setActive] = useState<string>(), [busy, setBusy] = useState(false), [checking, setChecking] = useState(true), [status, setStatus] = useState('')
@@ -22,6 +22,8 @@ export function Packs({ cards, onReady, initialPair, onContinue }: { cards: Phra
   const [custom, setCustom] = useState(false), [selected, setSelected] = useState<string[]>(recommendedPackages(initialPair.from, initialPair.to))
   const [activated,setActivated]=useState(false)
   const [info, setInfo] = useState<{ title: string; text: string }>()
+  const browser=useRef<HTMLDivElement>(null)
+  useEffect(()=>{browser.current?.scrollTo({top:0})},[pair.from,pair.to,custom])
   const dialog = useRef<HTMLDialogElement>(null), request = useRef<AbortController | null>(null), alive = useRef(true)
   const items = packagesForPair(pair.from, pair.to, new TextEncoder().encode(JSON.stringify(cards)).length)
   const recommended = recommendedPackages(pair.from, pair.to), selection = custom ? selected : recommended
@@ -94,9 +96,9 @@ export function Packs({ cards, onReady, initialPair, onContinue }: { cards: Phra
   function totals(live = true) { return <div className="text-sm"><output aria-live={live ? 'polite' : 'off'} aria-atomic="true" className="block font-semibold">{t('Estimated package storage')}: {formatStorage(estimate.total)}</output><p className="mt-1 text-xs text-muted">{t('Additional space needed')}: {checking ? t('Checking…') : formatStorage(estimate.additional)}</p></div> }
   function installButton() { return <button type="button" disabled={busy || checking || !selection.length || (selection.includes('phrases') && !cards.length)} className={button + ' w-full'} onClick={() => void install(selection)}>{t(ready ? 'Use installed package' : custom ? 'Install selected packages' : 'Install recommended package')}</button> }
   const policy = 'This is a provisional starter bundle for text, voice, camera and cards. M2M100 is selected to share one model across both directions. Model recommendations will be revised after further testing of capabilities, translation accuracy, speed, storage, memory and failures on real devices. This is not a proven accuracy ranking.'
-  return <div className="mx-auto w-full rounded-3xl bg-panel p-4 text-ink sm:p-5 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-6 lg:p-6">
-    <div className="grid gap-3 sm:grid-cols-2 lg:col-span-2"><LanguagePicker label="Translate from" value={pair.from} disabled={busy} onChange={value => choose('from', value)} /><LanguagePicker label="Translate to" value={pair.to} disabled={busy} onChange={value => choose('to', value)} /></div>
-    <div className="min-w-0 lg:sticky lg:top-36">
+  return <div className={`packs-workspace ${custom?'is-custom':''} mx-auto w-full rounded-3xl bg-panel p-4 text-ink sm:p-5 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-6 lg:p-6`}>
+    <div className="packs-language-controls grid grid-cols-2 gap-3 lg:col-span-2"><LanguagePicker label="Translate from" value={pair.from} disabled={busy} onChange={value => choose('from', value)} /><LanguagePicker label="Translate to" value={pair.to} disabled={busy} onChange={value => choose('to', value)} /></div>
+    <div className="packs-summary min-w-0 lg:sticky lg:top-36">
     <section className="mt-5 lg:mt-0 rounded-2xl border border-line bg-paper p-4">
       <div className="flex items-center justify-between gap-2"><h2 className="text-base font-bold">{t(custom ? 'Your package' : 'Recommended package')}</h2>{infoButton(t('Package recommendation'), policy)}</div>
       <p className="mb-4 mt-1 text-xs text-muted">{custom ? t(selection.length === 1 ? '1 package selected' : '{count} packages selected', { count: selection.length }) : [...new Set(items.filter(item=>recommended.includes(item.key)).map(item=>t({translation:'Text',speech:'Voice input',camera:'Camera',phrases:'Cards'}[item.kind])))].join(' · ')}</p>
@@ -110,18 +112,20 @@ export function Packs({ cards, onReady, initialPair, onContinue }: { cards: Phra
     <div className="mt-3 flex items-center gap-2 text-xs text-muted"><span>{t('Estimates include shared runtimes once.')}</span>{infoButton(t('Storage estimate'), 'Estimates use pinned model file sizes and decompressed camera data, counting shared runtimes once. Additional space excludes complete saved packages. Browser overhead, partial downloads and temporary installation files may need more room. Storage is not runtime memory. Unticking does not delete saved packages.')}</div>
     {storage.quota && estimate.additional > storage.quota - (storage.usage ?? 0) && <p role="status" className="mt-2 text-xs text-warning">{t('Estimated free browser storage is below this selection.')}</p>}
     </div>
-    <div className="min-w-0">
+    <div ref={browser} className="packs-browser min-w-0" role="region" tabIndex={0} aria-label={t('Available packages')}>
     {custom && <section id="package-customisation" className="mt-4 lg:mt-0" aria-label={t('Customise packages')}>
       {(['translation', 'speech', 'camera', 'phrases'] as const).filter(kind=>items.some(item=>item.kind===kind)).map(kind => <fieldset key={kind} className="mb-4"><legend className="mb-1 text-sm font-semibold">{t({ translation: 'Translation models', speech: 'Voice input', camera: 'Camera languages', phrases: 'Travel phrases' }[kind])}</legend><div className="divide-y divide-line rounded-2xl border border-line px-3">{items.filter(item => item.kind === kind).map(item => <div key={item.key} className="flex items-center gap-2">
         <label className="flex min-h-16 min-w-0 flex-1 cursor-pointer items-center gap-3 py-3"><input type="checkbox" className="size-5 shrink-0 accent-accent" disabled={busy} checked={selected.includes(item.key)} onChange={event => {setActivated(false);setSelected(previous => event.target.checked ? [...previous, item.key] : previous.filter(key => key !== item.key))}} /><span className="min-w-0"><span className="block text-sm font-semibold">{itemName(item)}</span><span className="mt-1 block text-xs text-muted">{formatStorage(item.bytes)}{saved[item.key] ? ' · ' + t('Saved') : ''}</span></span></label>
         {infoButton(itemName(item), item.info)}
       </div>)}</div></fieldset>)}
       <p className="text-xs text-muted">{t('Unticking excludes a package from this installation. Saved packages are kept.')}</p>
-      <div className="sticky bottom-28 lg:bottom-4 z-20 mt-4 space-y-3 rounded-2xl border border-line bg-panel p-3 shadow-navigation">{totals()}{installButton()}</div>
+
     </section>}
     <details className="mt-2 border-t border-line text-sm"><summary className="min-h-12 cursor-pointer py-3 text-muted">{t('Manage saved packages')}</summary><div className="divide-y divide-line">{!items.some(item=>saved[item.key])&&<p className="py-3 text-sm text-muted">{t('No packages saved for this pair yet.')}</p>}{items.filter(item => saved[item.key]).map(item => <div key={item.key} className="py-3"><p className="text-sm font-semibold">{itemName(item)}</p><div className="flex flex-wrap gap-4"><button type="button" disabled={busy} className="min-h-11 text-xs text-accent underline" onClick={() => void install([item.key], false, true)}>{t(item.kind === 'phrases' ? 'Save library again' : 'Check saved model')}</button><button type="button" disabled={busy} className="min-h-11 text-xs text-muted underline" onClick={() => void remove(item.key)}>{t('Remove')}</button></div></div>)}</div></details>
     <details className="border-t border-line text-sm text-muted"><summary className="min-h-12 cursor-pointer py-3">{t('Storage & downloads')}</summary><p>{t('App storage ·')} {formatStorage(storage.usage ?? 0)}</p>{storage.quota && <p>{t('Estimated free browser storage')}: {formatStorage(Math.max(0, storage.quota - (storage.usage ?? 0)))}</p>}<p className="mt-3 text-xs">{t('Saved models still need session preparation after reopening.')}</p><button type="button" className="mt-2 min-h-11 underline" onClick={async () => { const granted = await navigator.storage?.persist?.(); setPersistent(Boolean(granted)); setStatus(granted ? 'Storage protection enabled.' : 'The browser did not grant storage protection.') }}>{t(persistent ? 'Storage protection enabled.' : 'Protect offline downloads')}</button><button type="button" disabled={busy} className="mt-2 block min-h-11 underline disabled:opacity-50" onClick={() => { releaseTranslation(); releaseSpeech(); void import('./ocr-engine').then(module => module.releaseOcr()); setStatus('Active models released. Downloaded files are kept.') }}>{t('Release active model memory')}</button></details>
+    {footer}
     </div>
+    {custom&&<div className="package-installbar grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-center gap-3 rounded-2xl border border-line bg-panel p-3 lg:col-span-2"><div className="text-sm"><output aria-live="polite" aria-label={t('Estimated package storage')} className="block font-semibold">{formatStorage(estimate.total)} {t('total')}</output><p className="mt-1 text-xs text-muted"><span className="sr-only">{t('Additional space needed')}: </span>+{checking?t('Checking…'):formatStorage(estimate.additional)} {t('needed')}</p>{defaultModel&&<p className="mt-1 text-[0.7rem] text-muted lg:hidden">{t('Will use {model}',{model:defaultModel})}</p>}</div>{installButton()}</div>}
     <dialog ref={dialog} onClose={() => setInfo(undefined)} aria-labelledby="package-info-title" className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-line bg-popover p-5 text-ink backdrop:bg-scrim"><h2 id="package-info-title" className="text-lg font-bold">{info?.title}</h2><p className="mt-3 text-sm leading-relaxed">{t(info?.text ?? '')}</p><form method="dialog" className="mt-4"><button className={button}>{t('Close')}</button></form></dialog>
   </div>
 }

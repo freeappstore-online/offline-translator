@@ -2,7 +2,7 @@
 
 ## Current setup — 26 November 2026
 
-Packs preserves both searchable language fields. The initial card offers a one-tap **Install recommended package** action with estimated total package storage and additional space needed in this browser. **Customise packages** expands grouped checkboxes and info buttons. Every entry into customisation starts from the displayed recommendation; changing the language pair resets the preset. Checkbox changes update both the top estimate and the sticky install summary immediately. An empty selection cannot be installed. Unticking never deletes an existing package.
+Packs preserves both searchable language fields. The initial card offers a one-tap **Install recommended package** action with estimated total package storage and additional space needed in this browser. **Customise packages** expands grouped checkboxes and info buttons. Every entry into customisation starts from the displayed recommendation; changing the language pair resets the preset. Checkbox changes update the pinned install estimate immediately; the desktop package summary updates too. An empty selection cannot be installed. Unticking never deletes an existing package.
 
 The current preset (`starter-v1-provisional`) includes:
 
@@ -45,3 +45,7 @@ Browser checks passed: recommended defaults, live checkbox totals, fresh customi
 Packs opens with the active translation direction instead of resetting to English→Vietnamese. Bundle capability labels and customisation groups derive from the actual resources available for that pair; unsupported camera/card groups are omitted. A successful translation-package activation offers Continue translating. Changing the selection, preset, direction or removing a resource clears that continuation state, requiring the new selection to be activated explicitly. Releasing active model memory is disabled during installation.
 
 Recommendations remain provisional and await further model/device quality testing. No model ranking or supported direction changed in this UX pass.
+
+## Device-height browsing
+
+The language pair remains above the scrolling resource browser. Customisation uses a pinned install bar with total storage and additional space, updated after each checkbox change. Phone customisation removes duplicate summary text to leave room for choices; desktop keeps its side-by-side summary. Resource management, storage controls and Export test records remain in the resource browser, rather than lengthening the page. No download starts from scrolling or selecting resources.

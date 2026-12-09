@@ -94,7 +94,7 @@ export function SpeechInput({ language, onText, onPreview, onBusyChange, complet
       setStatus(denied ? 'Microphone permission was denied. You can still type.' : error instanceof Error ? error.message : String(error)); logSpeech({ language, error: String(error) })
     }
   }
-  return <div className="flex max-w-64 flex-col items-end gap-2">
+  return <div className="speech-input flex max-w-64 flex-col items-end gap-2">
     <button type="button" disabled={disabled && phase === 'idle'} aria-label={t(phase === 'recording' ? 'Stop recording' : phase !== 'idle' ? 'Cancel speech input' : 'Voice input')} aria-pressed={phase === 'recording'}
       onClick={() => { if (phase === 'recording') void session.current.stop?.(); else if (phase !== 'idle') cancel(); else void start() }}
       className={`flex size-14 items-center justify-center rounded-full text-on-accent disabled:opacity-50 ${phase === 'recording' ? 'bg-danger' : 'bg-accent'}`}>

@@ -19,6 +19,11 @@ export function useLocale() {
   return useSyncExternalStore(callback => { listeners.add(callback); return () => { listeners.delete(callback) } }, () => locale)
 }
 const messages: Record<string, Partial<Record<Locale, string>>> = {
+  "Will use {model}": {"vi":"Sẽ dùng {model}","zh":"将使用 {model}"},
+  "total": {"vi":"tổng cộng","zh":"总计"},
+  "needed": {"vi":"cần thêm","zh":"需新增"},
+  "Translation": {"vi":"Bản dịch","zh":"译文"},
+  "Available packages": {"vi":"Các gói có sẵn","zh":"可用资源包"},
   "Close": {"vi":"Đóng","zh":"关闭"},
   "1 card": {"vi":"1 thẻ","zh":"1 张卡片"},
   "Change photo or languages": {"vi":"Đổi ảnh hoặc ngôn ngữ","zh":"更换照片或语言"},
