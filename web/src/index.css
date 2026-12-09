@@ -111,6 +111,7 @@
 
 /* Viewport workspaces: controls stay in the frame; content owns its scrolling. */
 .app-frame {
+  position: relative;
   height: var(--workspace-height, calc(100dvh - 3.3rem));
   min-height: 0;
   display: flex;
@@ -118,13 +119,15 @@
   gap: .5rem;
   overflow: hidden;
   padding-top: .5rem;
-  padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
 }
 .app-frame > header { flex-shrink: 0; margin: 0; }
 .app-frame > aside, .app-frame > #app-preferences { flex-shrink: 0; max-height: 35%; overflow: auto; margin: 0; }
 .app-navigation {
-  position: static; order: 10; flex-shrink: 0; transform: none; translate: none;
-  width: 100%; margin: 0; padding: .25rem;
+  position: absolute; inset-inline: 0; bottom: 0; flex-shrink: 0;
+  transform: none; translate: none; width: 100%; margin: 0;
+  padding: .25rem .5rem calc(.25rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); border-radius: 0; box-shadow: none;
 }
 .app-navigation > a { min-height: 3.25rem; }
 .workspace-title { flex-shrink: 0; }
@@ -176,7 +179,7 @@
 .camera-inspector { position: static; min-height: 0; max-height: 40%; overflow: auto; flex-shrink: 0; }
 @media (min-width: 1024px) {
   .app-frame { gap: .75rem; padding-top: .75rem; padding-bottom: .75rem; }
-  .app-navigation { order: 0; }
+  .app-navigation { position: static; inset: auto; order: 0; padding: .25rem .5rem; border: 1px solid var(--line); border-radius: 1rem; }
   .app-navigation > a { min-height: 2.75rem; }
   .reference-translator { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr); gap: 1rem; }
   .translation-input, .translation-result { padding: 1.25rem; }

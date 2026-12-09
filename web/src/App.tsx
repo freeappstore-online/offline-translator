@@ -182,7 +182,7 @@ export default function App() {
   }
   return (
     <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => null} onNavigate={navigate}>
-      <div ref={workspaceFrame} className="app-frame bg-canvas bg-canvas-art mx-auto min-h-svh w-full max-w-2xl px-4 pb-32 pt-4 sm:px-6 lg:max-w-7xl lg:px-8 lg:pb-10 lg:pt-6 xl:px-10">
+      <div ref={workspaceFrame} className="app-frame bg-canvas bg-canvas-art mx-auto w-full max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 xl:px-10">
         <header className="mb-4 flex items-center justify-between gap-3 text-canvas-ink">
           <h1 className="text-center font-sans text-base font-bold sm:text-xl">🌐 Offline <span className="text-secondary">Translator</span></h1><button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="flex size-11 items-center justify-center rounded-full border border-white/30" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button>
         </header>
@@ -196,7 +196,7 @@ export default function App() {
           </select>
         </label>
         </section>}
-        <nav aria-label={t('Main')} className="app-navigation fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 grid w-[min(calc(100%-1.5rem),40rem)] -translate-x-1/2 grid-cols-5 gap-0.5 rounded-3xl border border-line bg-panel px-1 py-2 text-ink shadow-navigation lg:sticky lg:bottom-auto lg:left-auto lg:top-16 lg:mb-6 lg:w-full lg:translate-x-0 lg:rounded-2xl lg:px-2 lg:shadow-sm">
+        <nav aria-label={t('Main')} className="app-navigation z-40 grid grid-cols-5 gap-0.5 bg-panel text-ink">
           {[
             { href: '/translate', label: 'Translate', icon: 'translate' },
             { href: '/conversation', label: 'Conversation', icon: 'conversation' },
