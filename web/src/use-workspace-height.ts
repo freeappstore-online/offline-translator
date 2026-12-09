@@ -1,8 +1,11 @@
-import {useEffect,type RefObject} from 'react'
-/** Leave room for the platform header and follow browser/keyboard viewport changes. */
-export function useWorkspaceHeight(ref:RefObject<HTMLDivElement|null>,route:string){
- useEffect(()=>{
-  const frame=ref.current;if(!frame)return
+import {useCallback,useRef} from 'react'
+/** Attach when the frame mounts, including after the platform shell finishes
+ * loading; an App effect can run before the shell renders its children. */
+export function useWorkspaceHeight(){
+ const cleanup=useRef<(()=>void)|undefined>(undefined)
+ const ref=useCallback((frame:HTMLDivElement|null)=>{
+  cleanup.current?.();cleanup.current=undefined
+  if(!frame)return
   const header=document.querySelector('#root > div > header')
   const update=()=>{
    const height=Math.max(0,(window.visualViewport?.height??innerHeight)-(header?.getBoundingClientRect().height??0))
@@ -12,6 +15,7 @@ export function useWorkspaceHeight(ref:RefObject<HTMLDivElement|null>,route:stri
   update()
   const observer=new ResizeObserver(update);if(header)observer.observe(header)
   window.addEventListener('resize',update);window.visualViewport?.addEventListener('resize',update)
-  return()=>{observer.disconnect();window.removeEventListener('resize',update);window.visualViewport?.removeEventListener('resize',update)}
- },[ref,route])
+  cleanup.current=()=>{observer.disconnect();window.removeEventListener('resize',update);window.visualViewport?.removeEventListener('resize',update)}
+ },[])
+ return ref
 }

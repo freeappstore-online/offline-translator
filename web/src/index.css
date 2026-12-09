@@ -248,3 +248,17 @@
  .app-frame[data-short='true'] .reference-translator { min-height:18rem; }
 }
 .card-browser > h2 { position:sticky; top:0; z-index:1; background:var(--canvas); padding-block:.25rem; }
+/* Very short windows still reserve space for package management and exports. */
+.app-frame[data-short='true'] .packs-summary { min-height:0; max-height:40%; overflow:auto; }
+/* The install action is pinned for recommended bundles as well as custom ones;
+   phone summaries omit the storage/model details already shown in that bar. */
+.packs-summary > section > div:not(:first-child), .packs-summary .package-model-notice, .packs-summary > div:has(>span) { display:none; }
+.app-frame[data-short='true'] .packs-summary > section { display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:.5rem; padding:0; border:0; background:transparent; }
+.app-frame[data-short='true'] .packs-summary > section > p { display:none; }
+.app-frame[data-short='true'] .packs-summary h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.app-frame[data-short='true'] .packs-summary > section > button { width:auto; margin:0; text-align:start; }
+@media(min-width:1024px) {
+ .packs-workspace { grid-template-rows:auto minmax(0,1fr) auto; }
+ .packs-summary > section > div:not(:first-child), .packs-summary .package-model-notice { display:block; }
+ .packs-summary > div:has(>span) { display:flex; }
+}
