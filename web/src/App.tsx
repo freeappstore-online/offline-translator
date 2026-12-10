@@ -26,7 +26,7 @@ import { translateWithModel, type TranslationMetrics } from './downloaded-transl
 import { engines, modelFor, type Engine } from './model-options'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { initApp } from '@freeappstore/sdk'
-import { PageHeader, Shell, type NavItem } from '@freeappstore/sdk/ui'
+import { Shell, type NavItem } from '@freeappstore/sdk/ui'
 import { datasetId, loadPhrases, needsHumanReviewWarning, type Phrase, type TargetLanguage } from './phrases'
 import { rankSuggestions } from './suggest-phrases'
 import ReviewWorkstation from './ReviewWorkstation'
@@ -218,8 +218,7 @@ export default function App() {
         <div className="mt-2 space-y-2">{(['opus','multilingual'] as const).map(key=><details key={key} className="rounded-xl border border-line px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold"><span aria-hidden="true">ⓘ </span>{engines[key]}</summary><div className="space-y-2 pb-3 text-sm text-muted"><p>{key==='opus'?'A smaller model for one translation direction. Each direction is downloaded separately.':'One model shared across all 12 languages and both directions.'}</p><p>{key==='opus'?'OPUS-MT':'M2M100'} · {key==='opus'?(dedicatedModelFor(translationFrom,translationTo)?Math.ceil(dedicatedModelFor(translationFrom,translationTo)!.bytes/1000000)+' MB':'Unavailable for this direction'):'About 640 MB'} plus shared runtime.</p><p>{modelFor(key,translationFrom,translationTo)?.qualityNote??'No conclusive comparative quality result for this direction yet. Download availability does not mean quality has been verified.'}</p><p>{key==='multilingual'?'English–Vietnamese user comparisons favour this model. This is preliminary, not a validated benchmark.':'Other pairs have no established quality winner. Automatic provisionally prefers an installed pair model unless a recorded issue favours the multilingual alternative.'}</p><a href="/packs" className="inline-block min-h-11 py-3 text-accent underline" onClick={event=>{event.preventDefault();setSettingsOpen(false);navigate('/packs')}}>Manage downloads</a></div></details>)}</div>
         </section>}
         {renderNavigation(false)}
-        {path === '/translate' && <h1 className="sr-only">{title}</h1>}
-        {path !== '/camera' && path !== '/translate' && <div className="workspace-title text-canvas-ink [&_h1]:text-canvas-ink"><PageHeader title={title} /></div>}
+        <h1 className="sr-only">{title}</h1>
         <div className="app-workspace" data-view={path}>
         {!cards.length && path !== '/translate' && path !== '/packs' && path !== '/camera' && path !== '/conversation' && collection === 'shared' && (
           <div className={panel}>
@@ -426,14 +425,9 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log, onPai
       })}
     </section>}
 
-  return <div className="conversation-workspace mx-auto w-full space-y-3">
-    <div className="grid grid-cols-2 gap-3 rounded-2xl bg-panel p-3"><LanguagePicker label="Translate from" value={near} disabled={voiceBusy||translating} onChange={code=>onPairChange(code,code===far?near:far)}/><LanguagePicker label="Translate to" value={far} disabled={voiceBusy||translating} onChange={code=>onPairChange(code===near?far:near,code)}/></div>
-    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-panel p-1" role="tablist" aria-label={t('Conversation style')}>
-      {([['chat', 'Chat'], ['face', 'Face to face']] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={style === id} disabled={voiceBusy || translating}
-        className={`min-h-11 rounded-xl px-3 text-sm font-semibold disabled:opacity-50 ${style === id ? 'bg-accent text-on-accent' : 'text-muted'}`} onClick={() => setStyle(id)}>{t(label)}</button>)}
-    </div>
-    {style === 'chat' ? <section className="overflow-hidden rounded-3xl bg-paper" aria-label={t('Chat conversation')}>
-      <div ref={thread} className="flex h-[min(48svh,28rem)] min-h-56 lg:h-[min(58svh,40rem)] flex-col gap-4 overflow-y-auto p-3 sm:p-4" aria-label={t('Conversation messages')}>
+  function chatBoard(full=false){return <section className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-3xl bg-paper" aria-label={t('Chat conversation')}>
+      {!full&&<button type="button" aria-label={t('Expand conversation')} title={t('Expand conversation')} disabled={voiceBusy||translating} onClick={()=>setExpanded(true)} className="absolute right-2 top-2 z-10 flex size-11 items-center justify-center rounded-full border border-line bg-panel text-muted disabled:opacity-50"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>}
+      <div ref={thread} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3 pt-14 sm:p-4 sm:pt-14" aria-label={t('Conversation messages')}>
         {!turns.length && !voiceBusy && !translating && <p className="m-auto px-4 text-center text-sm text-muted">{t('Tap either microphone to start a conversation.')}</p>}
         {turns.map(turn => <article key={turn.id} className={`w-fit max-w-[92%] rounded-3xl lg:max-w-[70%] p-4 ${turn.from === rightCode ? 'self-end rounded-br-md bg-accent-soft text-ink' : 'self-start rounded-bl-md bg-panel text-ink'}`}>
           <div className="flex items-start justify-between gap-3"><p className="pt-2 text-xs text-muted" dir={languageCatalog[turn.from].direction} lang={turn.from}>{turn.original}</p><ReadAloud text={turn.translation} language={turn.to} /></div>
@@ -445,7 +439,7 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log, onPai
         {([leftCode, rightCode] as const).map(code => previews[code] != null && <p key={code} className={`max-w-[92%] rounded-2xl bg-panel p-3 text-base text-interim ${code === rightCode ? 'self-end' : 'self-start'}`} lang={code} aria-live="polite">{previews[code] || t('Listening…')}</p>)}
         {translating && <p className="rounded-2xl bg-panel p-3 text-sm text-ink">{heard[pendingFrom]}<span className="mt-1 block text-xs text-muted">{t(status)}</span></p>}
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 border-t border-line bg-panel p-3">
+      <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 border-t border-line bg-panel p-3">
         {([leftCode, rightCode] as const).map((code, index) => <div key={code} className={index === 0 ? 'col-start-1 row-start-1' : 'col-start-3 row-start-1'}>
           <div className="flex min-w-0 flex-col items-center gap-2 [&>div]:w-full [&>div]:min-w-0 [&>div]:items-center" aria-label={t('Speak in {language}', { language: languageName(code) })}>
             <p className="min-h-8 text-center text-xs font-semibold">{languageName(code)}</p>{microphone(code)}
@@ -453,7 +447,15 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log, onPai
         </div>)}
         <button type="button" aria-label={t('Swap languages')} disabled={voiceBusy || translating} onClick={() => setFlipped(value => !value)} className="col-start-2 row-start-1 mt-10 flex size-11 items-center justify-center rounded-full border border-line bg-paper text-xl text-accent disabled:opacity-50">⇄</button>
       </div>
-    </section> : <>{!expanded&&faceBoard()}<dialog ref={faceDialog} onClose={()=>setExpanded(false)} aria-label={t('Face-to-face conversation')} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-paper p-2 text-ink backdrop:bg-scrim"><div className="flex h-full min-h-0 flex-col gap-2"><button type="button" className={control+' shrink-0 self-center'} onClick={()=>faceDialog.current?.close()}>{t('Exit expanded view')}</button><div className="min-h-0 flex-1">{expanded&&faceBoard(true)}</div>{conversationFeedback()}</div></dialog></>}
+    </section>}
+
+  return <div className="conversation-workspace mx-auto w-full space-y-3">
+    <div className="grid grid-cols-2 gap-3 rounded-2xl bg-panel p-3"><LanguagePicker label="Translate from" value={near} disabled={voiceBusy||translating} onChange={code=>onPairChange(code,code===far?near:far)}/><LanguagePicker label="Translate to" value={far} disabled={voiceBusy||translating} onChange={code=>onPairChange(code===near?far:near,code)}/></div>
+    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-panel p-1" role="tablist" aria-label={t('Conversation style')}>
+      {([['chat', 'Chat'], ['face', 'Face to face']] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={style === id} disabled={voiceBusy || translating}
+        className={`min-h-11 rounded-xl px-3 text-sm font-semibold disabled:opacity-50 ${style === id ? 'bg-accent text-on-accent' : 'text-muted'}`} onClick={() => setStyle(id)}>{t(label)}</button>)}
+    </div>
+    {!expanded&&(style==='chat'?chatBoard():faceBoard())}<dialog ref={faceDialog} onClose={()=>setExpanded(false)} aria-label={t(style==='chat'?'Chat conversation':'Face-to-face conversation')} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-paper p-2 text-ink backdrop:bg-scrim"><div className="flex h-full min-h-0 flex-col gap-2"><button type="button" className={control+' shrink-0 self-center'} onClick={()=>faceDialog.current?.close()}>{t('Exit expanded view')}</button><div className="min-h-0 flex-1">{expanded&&(style==='chat'?chatBoard(true):faceBoard(true))}</div>{conversationFeedback()}</div></dialog>
 
     {!expanded&&conversationFeedback()}
   </div>
