@@ -1,3 +1,4 @@
+import {automaticEnabled, automaticKey, installedModel} from './automatic-model'
 import {useWorkspaceHeight} from './use-workspace-height'
 import {resultForDraft,type TranslationResult} from './translation-session'
 import {useWorkspaceSession,seedWorkspaceSession,clearWorkspaceSession} from './workspace-session'
@@ -79,10 +80,13 @@ export default function App() {
   const workspaceFrame=useWorkspaceHeight()
   const [language, setLanguage] = usePreference<TargetLanguage>('translator-target', 'vi', (value): value is TargetLanguage => value === 'vi' || value === 'zh')
   const [engine, setEngine] = usePreference<Engine>('translator-engine', 'opus', (value): value is Engine => value === 'opus' || value === 'multilingual')
+  const [autoModel,setAutoModel]=useState<Engine>()
+  const [automatic,setAutomatic]=usePreference<boolean>(automaticKey,true,(value):value is boolean=>typeof value==='boolean')
   const [pair] = usePreference<'en' | 'vi'>('translator-pair', 'en', (value): value is 'en' | 'vi' => value === 'en' || value === 'vi')
   const [translationFrom,setTranslationFrom] = usePreference<Language>('translator-from',engine==='opus'?'en':pair,isLanguage)
   const [translationTo,setTranslationTo] = usePreference<Language>('translator-to',engine==='opus'?'vi':language,isLanguage)
   useEffect(()=>{if(translationFrom===translationTo)setTranslationTo(translationFrom==='en'?'vi':'en')},[translationFrom,translationTo,setTranslationTo])
+  useEffect(()=>{if(!automatic)return;let active=true;void installedModel(translationFrom,translationTo).then(next=>{if(active){setAutoModel(next);if(next)setEngine(next)}}).catch(()=>{});return()=>{active=false}},[automatic,translationFrom,translationTo,path,settingsOpen,setEngine])
   function changeTranslationPair(from: Language,to: Language) {
     if(from===to)return
     setTranslationFrom(from);setTranslationTo(to);setIncoming(undefined)
@@ -192,6 +196,14 @@ export default function App() {
             {(['en', 'vi', 'zh'] as const).map(code => <option key={code} value={code}>{languageName(code)}</option>)}
           </select>
         </label>
+        <label className="grid gap-1 text-sm font-semibold">Translation model
+          <select className={control} value={automatic?'auto':engine} onChange={event=>{setAutomatic(event.target.value==='auto');if(event.target.value!=='auto')setEngine(event.target.value as Engine)}}>
+            <option value="auto">Automatic · use downloaded models</option>
+            {Object.entries(engines).map(([key,name])=><option key={key} value={key}>{name}</option>)}
+          </select>
+        </label>
+        <p className="mt-2 text-xs text-muted">{automatic?(autoModel?'Using '+engines[autoModel]+' for this direction.':'No complete model download found for this direction. Open Packs to download one.'):'Your model choice is saved on this browser.'}</p>
+        <div className="mt-2 space-y-2">{(['opus','multilingual'] as const).map(key=><details key={key} className="rounded-xl border border-line px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold"><span aria-hidden="true">ⓘ </span>{engines[key]}</summary><div className="space-y-2 pb-3 text-sm text-muted"><p>{key==='opus'?'A smaller model for one translation direction. Each direction is downloaded separately.':'One model shared across all 12 languages and both directions.'}</p><p>{key==='opus'?'OPUS-MT':'M2M100'} · {key==='opus'?(dedicatedModelFor(translationFrom,translationTo)?Math.ceil(dedicatedModelFor(translationFrom,translationTo)!.bytes/1000000)+' MB':'Unavailable for this direction'):'About 640 MB'} plus shared runtime.</p><p>{modelFor(key,translationFrom,translationTo)?.qualityNote??'No conclusive comparative quality result for this direction yet. Download availability does not mean quality has been verified.'}</p><p>{key==='multilingual'?'English–Vietnamese user comparisons favour this model. This is preliminary, not a validated benchmark.':'Other pairs have no established quality winner. Automatic provisionally prefers an installed pair model unless a recorded issue favours the multilingual alternative.'}</p><a href="/packs" className="inline-block min-h-11 py-3 text-accent underline" onClick={event=>{event.preventDefault();setSettingsOpen(false);navigate('/packs')}}>Manage downloads</a></div></details>)}</div>
         </section>}
         <nav aria-label={t('Main')} className="app-navigation z-40 grid grid-cols-5 gap-0.5 bg-panel text-ink">
           {[
@@ -222,31 +234,10 @@ export default function App() {
               : <VoiceConversation personalCards={personalCards} key={engine + translationFrom + translationTo} cards={cards} engine={engine}
                   near={translationFrom} far={translationTo} onPairChange={changeTranslationPair}
                   log={logTranslation} />}
-            {!modelFor(engine,translationFrom,translationTo)&&<div className="mt-3 rounded-2xl bg-panel p-4 text-ink"><p className="text-sm">{t('This model does not support the selected language pair.')}</p><button type="button" className={control+' mt-2'} onClick={()=>setEngine('multilingual')}>{t('Use M2M100 for this pair')}</button></div>}
-            <details className="workspace-disclosure mt-5 rounded-2xl bg-panel px-4 py-1">
-              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold">
-                <span>{t("Translation settings")}</span>
-                <span className="text-right text-muted">{engines[engine].split(' · ')[0]} <span aria-hidden="true">⌄</span></span>
-              </summary>
-              <div className="space-y-3 pb-3">
-              <label className="grid min-w-0 gap-1 text-sm font-semibold">{t("Translation model")}<select className={control + ' w-full'} value={engine} onChange={event => {
-                  const next = event.target.value as Engine
-                  setIncoming(undefined)
-                  setEngine(next)
-                }}>
-                  {Object.entries(engines).map(([id, name]) => <option key={id} value={id}>{name.split(' · ')[0]}{id==='opus'&&!dedicatedModelFor(translationFrom,translationTo)?' · '+t('Unavailable for this direction'):''}</option>)}
-                </select>
-              </label>
-                <p className="text-sm text-muted">
-                  {engine==='opus'&&!modelFor(engine,translationFrom,translationTo) ? t('No verified browser-ready dedicated model for this direction yet. Choose M2M100 explicitly or another direction.') : t('First use downloads {size} plus the runtime. Your text stays on this device.', { size: engine === 'opus' ? t('{size} MB for this direction', {size:Math.ceil((dedicatedModelFor(translationFrom,translationTo)?.bytes ?? 0)/1000000)}) : t('about 640 MB for all directions') })}
-                </p>
-                {modelFor(engine,translationFrom,translationTo)?.qualityNote&&<p className="text-sm text-warning">{t('This experimental model produced a meaning error in an initial test. Compare results before relying on it.')}</p>}
-              </div>
-            </details>
 
           </>
         )}
-        {path === '/camera' && <Suspense fallback={<p className="rounded-2xl bg-panel p-4">{t('Loading camera…')}</p>}><CameraTranslation engine={engine} onEngineChange={setEngine} onTranslate={(input, from, to, selectedEngine, signal, onStatus) => runPhraseTranslation({ input, from, to, engine: selectedEngine, lookup: buildTranslationLookup(cards, personalCards), log: logTranslation, cards, signal, onStatus, inputMethod: 'camera' })} /></Suspense>}
+        {path === '/camera' && <Suspense fallback={<p className="rounded-2xl bg-panel p-4">{t('Loading camera…')}</p>}><CameraTranslation engine={engine} onTranslate={(input, from, to, selectedEngine, signal, onStatus) => runPhraseTranslation({ input, from, to, engine: selectedEngine, lookup: buildTranslationLookup(cards, personalCards), log: logTranslation, cards, signal, onStatus, inputMethod: 'camera' })} /></Suspense>}
         {path === '/' && <>
           {collection === 'results' ? <><button className={control} onClick={() => setCollection('shared')}>← {t('Cards')}</button><SavedTranslations onUse={(text, from, to) => useRecognizedText(text, from, to, 'text')} /></> : <CardLibrary onLanguageChange={setLanguage} cards={cards} personalCards={personalCards} language={language} engine={engine} saved={saved} onFavorite={toggleFavorite} onResults={() => setCollection('results')} onLog={logTranslation} onUse={(text,from,to) => useRecognizedText(text,from,to,'text')} />}
         </>}
@@ -324,7 +315,10 @@ async function runPhraseTranslation(options: {
   onStatus?: (message: string) => void
   inputMethod?: 'text' | 'speech' | 'camera'
 }): Promise<TranslationResult> {
-  const { input, from, to, engine, lookup, log, cards, signal, onStatus } = options
+  const { input, from, to, lookup, log, cards, signal, onStatus } = options
+  const automatic=automaticEnabled()
+  const installed=automatic?await installedModel(from,to).catch(()=>undefined):undefined
+  const engine=installed??options.engine
   const start = performance.now()
   const at = new Date().toISOString()
   const id = crypto.randomUUID()
@@ -361,6 +355,7 @@ async function runPhraseTranslation(options: {
   }
 
   onStatus?.(t("Preparing translation…"))
+  if (automatic&&!installed) {const message='Download a translation model in Packs, or choose a model in Settings.';record(null,'Automatic',message);throw new Error(message)}
   if (!model) {
     record(null, modelName, t("This model does not support the selected language pair."))
     throw new Error(t("This model does not support the selected language pair."))
@@ -369,7 +364,7 @@ async function runPhraseTranslation(options: {
     const text = await translateWithModel(model, input, from, to, signal ?? new AbortController().signal, message => onStatus?.(message), value => { runtime = value })
     signal?.throwIfAborted()
     record(text, modelName)
-    return { text, source: engine === 'opus' ? 'OPUS-MT' : 'M2M100' }
+    return { text, source: engines[engine] }
   } catch (error) {
     const canceled = signal?.aborted
     record(null, modelName, canceled ? t("Translation canceled.") : String(error))

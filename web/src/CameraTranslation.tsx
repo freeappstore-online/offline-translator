@@ -1,7 +1,7 @@
 import {useWorkspaceSession} from './workspace-session'
 import { languageCatalog, isCardLanguage, type CardLanguage, type Language } from './languages'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { engines, modelFor, type Engine } from './model-options'
+import { type Engine } from './model-options'
 import { LanguagePicker } from './LanguagePicker'
 import { recognizeImage, releaseOcr } from './ocr-engine'
 import { renderTranslatedPhoto } from './camera-export'
@@ -16,7 +16,7 @@ const action = 'min-h-11 rounded-full bg-accent px-5 py-2 text-sm font-semibold 
 function PhotoToolIcon({kind}: {kind: 'copy' | 'download'}) {return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{kind==='copy'?<><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 3H4v14"/></>:<><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></>}</svg>}
 type Result = { text: string; source: string; personal?: boolean; reviewWarning?: boolean }
 type Region = OcrRegion & { translation?: Result; error?: string }
-export function CameraTranslation({ onTranslate, engine, onEngineChange }: { engine: Engine; onEngineChange: (engine: Engine) => void; onTranslate: (text: string, from: Language, to: Language, engine: Engine, signal: AbortSignal, report: (status: string) => void) => Promise<Result> }) {
+export function CameraTranslation({ onTranslate, engine }: { engine: Engine; onTranslate: (text: string, from: Language, to: Language, engine: Engine, signal: AbortSignal, report: (status: string) => void) => Promise<Result> }) {
   const [from,setFrom]=useWorkspaceSession<CardLanguage>('camera:from','en'),[to,setTo]=useWorkspaceSession<Language>('camera:to','vi')
   const model=engine
   const [overlayEngine,setOverlayEngine]=useWorkspaceSession<Engine>('camera:overlay-engine',engine)
@@ -69,7 +69,6 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
     }catch(error){if(run.current===id){setStatus(String(error));setBusy(false)}}finally{URL.revokeObjectURL(url)}
   }
   async function translate(only?: string, snapshot=regions) {
-    if (!modelFor(model,from,to)) { setStatus('Choose a model that supports this language pair.'); return }
     request.current?.abort();const id=++run.current,controller=new AbortController();request.current=controller;setBusy(true);setView('translated');setProgress(undefined)
     const pending=snapshot.filter(region=>only?region.id===only:!region.translation)
     let failures=0
@@ -132,7 +131,7 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
     <input ref={photo} className="hidden" tabIndex={-1} type="file" accept="image/*" capture="environment" aria-label={t('Take photo')} onChange={event=>{void choose(event.target.files?.[0]);event.target.value=''}}/>
     <div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} onClick={()=>photo.current?.click()}>{t('Take photo')}</button><button type="button" disabled={busy} className={control} onClick={()=>input.current?.click()}>{t('Choose photo')}</button></div>
     </div></details>
-    {!modelFor(model,from,to)&&<div className="rounded-xl bg-paper p-3"><p className="text-sm">{t('This model does not support the selected language pair.')}</p><button type="button" className={control+' mt-2'} onClick={()=>{onEngineChange('multilingual');clearTranslations()}}>{t('Use M2M100 for this pair')}</button></div>}
+
     </div>
     {image && <div className="camera-preview min-w-0 space-y-4">
       <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-1 rounded-2xl border border-line bg-paper p-1 sm:p-2" role="toolbar" aria-label={t('Photo translation tools')}>
@@ -167,7 +166,7 @@ export function CameraTranslation({ onTranslate, engine, onEngineChange }: { eng
     {active && !cropping && <section className="space-y-3 rounded-2xl border border-line bg-paper p-3" aria-label={t('Selected text area')}><div className="flex items-center justify-between"><h3 className="text-sm font-semibold">{t('Selected text area')}</h3><button className={control} onClick={()=>setSelected(undefined)}>{t('Close')}</button></div>{active.confidence<70&&<p className="text-sm text-warning">{t('Text recognition is uncertain. Check the original before translating.')}</p>}<label className="block text-xs font-semibold">{t('Recognized text')}<textarea className={control+' mt-1 min-h-20 w-full text-base'} disabled={busy} lang={from} value={active.text} onChange={event=>{const value=event.target.value;setRegions(previous=>previous.map(region=>region.id===active.id?{...region,text:value,translation:undefined,error:undefined}:region));setStatus('Text changed. Translate this area again.')}}/></label>{active.translation && <><p lang={to} dir={languageCatalog[to].direction} className="wrap-anywhere text-lg">{active.translation.text}</p><p className="text-xs text-muted">{active.translation.source}</p><ReadAloud text={active.translation.text} language={to}/>{active.translation.reviewWarning && <p className="text-xs text-warning">{t('High risk · pending human review. Confirm wording with a native speaker before relying on this in an emergency.')}</p>}</>}{active.error && <p role="status" className="text-xs text-danger">{active.error}</p>}<div className="flex flex-wrap gap-2"><button type="button" className={action} disabled={busy||!active.text.trim()} onClick={()=>void translate(active.id)}>{t(active.translation?'Translate again':'Translate area')}</button><button className={control} disabled={busy} onClick={()=>{setRegions(previous=>previous.filter(region=>region.id!==active.id));setPlainText('');setSelected(undefined);setStatus('Area removed. Read text again to restore it.')}}>{t('Remove area')}</button></div></section>}
 
 
-    <details><summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">{t('Translation settings')}</summary><label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={autoTranslate} disabled={busy} onChange={event=>setAutoTranslate(event.target.checked)}/>{t('Translate automatically after recognition')}</label><label className="block text-sm">{t('Translation model')}<select disabled={busy} className={control+' mt-1 w-full'} value={model} onChange={event=>{onEngineChange(event.target.value as Engine);clearTranslations()}}>{Object.entries(engines).map(([id,name])=><option key={id} value={id}>{name.split(' · ')[0]}</option>)}</select></label></details>
+    <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={autoTranslate} disabled={busy} onChange={event=>setAutoTranslate(event.target.checked)}/>{t('Translate automatically after recognition')}</label>
     </div>
   </section>
 }

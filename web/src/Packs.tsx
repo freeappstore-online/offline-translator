@@ -30,7 +30,7 @@ export function Packs({ cards, onReady, initialPair, onContinue, footer }: {foot
   const estimate = estimateSelection(items, selection, saved, runtimes)
   const ready = selection.length > 0 && estimate.additional === 0
   const translationChoice = translationForSelection(selection, pair.from, pair.to)
-  const defaultModel = translationChoice?.engine === 'multilingual' ? 'M2M100' : translationChoice ? 'OPUS-MT' : undefined
+  const defaultModel = translationChoice?.engine === 'multilingual' ? 'Multilingual translator' : translationChoice ? 'Language-pair translator' : undefined
   const itemName = (item: PackageItem) => item.kind === 'camera' ? t('Camera') + ' · ' + languageName(item.from!) : item.from && item.to ? item.title + ' · ' + languageName(item.from) + ' → ' + languageName(item.to) : t(item.title)
   function explain(title: string, text: string) { setInfo({ title, text }); dialog.current?.showModal() }
   function infoButton(title: string, text: string) { return <button type="button" className="flex size-11 shrink-0 items-center justify-center rounded-full text-accent" aria-label={t('About {name}', { name: title })} onClick={() => explain(title, text)}><span aria-hidden="true" className="flex size-5 items-center justify-center rounded-full border border-current text-xs font-bold">i</span></button> }

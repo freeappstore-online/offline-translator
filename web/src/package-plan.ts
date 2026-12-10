@@ -8,14 +8,14 @@ export const recommendationVersion = 'starter-v1-provisional'
 export function packagesForPair(from: Language, to: Language, phraseBytes: number): PackageItem[] {
   const rows: PackageItem[] = [
     { key: 'phrases', kind: 'phrases', title: 'Travel phrases', bytes: phraseBytes, info: 'Saves the shared card library for offline lookup. Pending cards still require review.' },
-    { key: 'multilingual', kind: 'translation', title: 'M2M100', bytes: 639976029, runtime: 'onnx', info: 'One shared translation model covers both directions and all 12 translation languages. This starter choice is provisional, not a proven accuracy winner.' },
+    { key: 'multilingual', kind: 'translation', title: 'Multilingual translator', bytes: 639976029, runtime: 'onnx', info: 'One shared translation model covers both directions and all 12 translation languages. This starter choice is provisional, not a proven accuracy winner.' },
     { key: 'speech', kind: 'speech', title: 'Voice input', bytes: 43622127, runtime: 'onnx', info: 'Whisper Tiny turns speech into text locally. Shared across all 12 translation languages; live text may be revised. Recognition errors are possible.' },
     ...[...new Set([from, to])].filter(isCardLanguage).map(code => ({ key: 'ocr-' + code, kind: 'camera' as const, title: 'Camera', bytes: { en: 5199098, vi: 1667949, zh: 2471033 }[code], from: code, runtime: 'ocr' as const, info: 'Recognizes text in photos on this device. Each language needs its own data; the camera runtime is shared.' })),
   ]
   if (!isCardLanguage(from) || !isCardLanguage(to)) rows.splice(0,1)
   for (const [source,target] of [[from,to],[to,from]] as [Language,Language][]) {
     const model=dedicatedModelFor(source,target)
-    if(model) rows.push({key:model.key,kind:'translation',title:'OPUS-MT',bytes:model.bytes,from:source,to:target,runtime:'onnx',info:`Direct, direction-specific experimental model. ${model.id} · ${model.revision}. No pivot or silent fallback. Artifact files verified; quality and device compatibility require testing. ${model.qualityNote ?? ""}`})
+    if(model) rows.push({key:model.key,kind:'translation',title:'Language-pair translator',bytes:model.bytes,from:source,to:target,runtime:'onnx',info:`Direct, direction-specific experimental model. ${model.id} · ${model.revision}. No pivot or silent fallback. Artifact files verified; quality and device compatibility require testing. ${model.qualityNote ?? ""}`})
   }
   return rows
 }

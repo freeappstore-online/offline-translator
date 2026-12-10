@@ -2,8 +2,8 @@ import type { Language } from './languages'
 import { dedicatedModelFor } from './dedicated-registry'
 export type { Language } from './languages'
 export const engines = {
-  opus: 'OPUS-MT · Dedicated direction',
-  multilingual: 'M2M100 · 12 languages',
+  opus: 'Language-pair translator',
+  multilingual: 'Multilingual translator',
 }
 
 export type Engine = keyof typeof engines
