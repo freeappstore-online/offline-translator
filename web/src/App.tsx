@@ -184,8 +184,20 @@ export default function App() {
       </Shell>
     )
   }
+  function renderNavigation(desktop:boolean){return <nav aria-label={t('Main')} className={desktop?"hidden min-w-0 flex-1 items-center justify-center gap-1 text-ink lg:flex":"app-navigation z-40 grid grid-cols-5 gap-0.5 bg-panel text-ink lg:hidden"}>
+          {[
+            { href: '/translate', label: 'Translate', icon: 'translate' },
+            { href: '/conversation', label: 'Conversation', icon: 'conversation' },
+            { href: '/', label: 'Cards', icon: 'cards' },
+            { href: '/camera', label: 'Camera', icon: 'camera' },
+            { href: '/packs', label: 'Packs', icon: 'packs' },
+          ].map(item => <a key={item.href} href={item.href} aria-label={t(item.label)} aria-current={path === item.href ? 'page' : undefined}
+            className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.65rem] font-semibold lg:min-h-11 lg:flex-row lg:gap-2 lg:px-3 lg:text-sm ${path === item.href ? 'bg-accent-soft text-accent' : 'text-muted'}`}
+            onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(item.href) } }}>
+            <NavigationIcon kind={item.icon} /><span className="max-w-full text-center text-[0.65rem] leading-tight lg:text-sm">{t(item.icon === 'conversation' ? 'Talk' : item.label)}</span></a>)}
+        </nav>}
   return (
-    <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => <button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="ml-auto mr-2 flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button>} onNavigate={navigate}>
+    <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => <>{renderNavigation(true)}<button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="ml-auto mr-2 flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button></>} onNavigate={navigate}>
       <div ref={workspaceFrame} className="app-frame bg-canvas bg-canvas-art mx-auto w-full max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 xl:px-10">
         <UpdateNotice />
         {settingsOpen && <section id="app-preferences" aria-label={t('Settings')} className="mb-4 rounded-2xl bg-panel p-4 text-ink"><div className="flex items-center justify-between"><h2 className="font-semibold">{t('Settings')}</h2><button type="button" className="min-h-11 text-sm font-semibold text-accent" onClick={()=>setSettingsOpen(false)}>{t('Close')}</button></div>
@@ -205,18 +217,7 @@ export default function App() {
         <p className="mt-2 text-xs text-muted">{automatic?(autoModel?'Using '+engines[autoModel]+' for this direction.':'No complete model download found for this direction. Open Packs to download one.'):'Your model choice is saved on this browser.'}</p>
         <div className="mt-2 space-y-2">{(['opus','multilingual'] as const).map(key=><details key={key} className="rounded-xl border border-line px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold"><span aria-hidden="true">ⓘ </span>{engines[key]}</summary><div className="space-y-2 pb-3 text-sm text-muted"><p>{key==='opus'?'A smaller model for one translation direction. Each direction is downloaded separately.':'One model shared across all 12 languages and both directions.'}</p><p>{key==='opus'?'OPUS-MT':'M2M100'} · {key==='opus'?(dedicatedModelFor(translationFrom,translationTo)?Math.ceil(dedicatedModelFor(translationFrom,translationTo)!.bytes/1000000)+' MB':'Unavailable for this direction'):'About 640 MB'} plus shared runtime.</p><p>{modelFor(key,translationFrom,translationTo)?.qualityNote??'No conclusive comparative quality result for this direction yet. Download availability does not mean quality has been verified.'}</p><p>{key==='multilingual'?'English–Vietnamese user comparisons favour this model. This is preliminary, not a validated benchmark.':'Other pairs have no established quality winner. Automatic provisionally prefers an installed pair model unless a recorded issue favours the multilingual alternative.'}</p><a href="/packs" className="inline-block min-h-11 py-3 text-accent underline" onClick={event=>{event.preventDefault();setSettingsOpen(false);navigate('/packs')}}>Manage downloads</a></div></details>)}</div>
         </section>}
-        <nav aria-label={t('Main')} className="app-navigation z-40 grid grid-cols-5 gap-0.5 bg-panel text-ink">
-          {[
-            { href: '/translate', label: 'Translate', icon: 'translate' },
-            { href: '/conversation', label: 'Conversation', icon: 'conversation' },
-            { href: '/', label: 'Cards', icon: 'cards' },
-            { href: '/camera', label: 'Camera', icon: 'camera' },
-            { href: '/packs', label: 'Packs', icon: 'packs' },
-          ].map(item => <a key={item.href} href={item.href} aria-label={t(item.label)} aria-current={path === item.href ? 'page' : undefined}
-            className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.65rem] font-semibold lg:min-h-12 lg:flex-row lg:gap-3 lg:text-sm ${path === item.href ? 'bg-accent-soft text-accent' : 'text-muted'}`}
-            onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(item.href) } }}>
-            <NavigationIcon kind={item.icon} /><span className="max-w-full text-center text-[0.65rem] leading-tight lg:text-sm">{t(item.icon === 'conversation' ? 'Talk' : item.label)}</span></a>)}
-        </nav>
+        {renderNavigation(false)}
         {path === '/translate' && <h1 className="sr-only">{title}</h1>}
         {path !== '/camera' && path !== '/translate' && <div className="workspace-title text-canvas-ink [&_h1]:text-canvas-ink"><PageHeader title={title} /></div>}
         <div className="app-workspace" data-view={path}>

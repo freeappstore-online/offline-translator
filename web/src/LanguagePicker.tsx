@@ -32,11 +32,13 @@ export function LanguagePicker({ label, value, disabled, onChange, codes = langu
   }}>
     <label className="mb-2 block text-sm font-semibold" htmlFor={id}>{t(label)}</label>
     <div className="flex min-h-12 items-center gap-2 rounded-xl border border-line bg-panel px-3 focus-within:outline-2 focus-within:outline-accent">
-      <span aria-hidden="true" className="text-xl">{selected.flag}</span>
+      <span aria-hidden="true" className="shrink-0 text-lg">{selected.flag}</span>
+      <div className="relative min-w-0 flex-1">
+      <span aria-hidden="true" className={`pointer-events-none block wrap-anywhere py-3 text-sm leading-snug sm:text-base ${open?'invisible':''}`}>{display}</span>
       <input id={id} role="combobox" aria-autocomplete="list" aria-expanded={open}
         aria-controls={id + '-list'} aria-activedescendant={open && options[highlight] ? id + '-' + options[highlight] : undefined}
         disabled={disabled} value={open ? query : display} placeholder={t("Search languages")}
-        className="min-h-12 w-full min-w-0 bg-transparent text-base text-ink outline-none disabled:opacity-50"
+        className={`absolute inset-0 h-full w-full min-w-0 bg-transparent text-base outline-none disabled:opacity-50 ${open?'text-ink':'text-transparent'}`}
         onFocus={() => { setOpen(true); setQuery(''); setHighlight(0) }}
         onClick={() => { if (!open) { setOpen(true); setQuery(''); setHighlight(0) } }}
         onChange={event => { setQuery(event.target.value); setOpen(true); setHighlight(0) }}
@@ -52,7 +54,8 @@ export function LanguagePicker({ label, value, disabled, onChange, codes = langu
             setHighlight(index => options.length ? (index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length : 0)
           }
         }} />
-      <span aria-hidden="true">⌄</span>
+      </div>
+      <span aria-hidden="true" className="shrink-0">⌄</span>
     </div>
     {open && <div id={id + '-list'} role="listbox" aria-label={label}
       className="absolute inset-x-0 top-full z-20 mt-1 max-h-64 overflow-y-auto rounded-xl border border-line bg-popover p-1">

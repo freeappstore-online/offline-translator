@@ -13,7 +13,7 @@ import { t,languageName } from './i18n'
 import { logOcr } from './ocr-log'
 const control = 'min-h-11 rounded-xl border border-line bg-paper px-3 py-2 text-sm disabled:opacity-50'
 const action = 'min-h-11 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-on-accent disabled:opacity-50'
-function PhotoToolIcon({kind}: {kind: 'copy' | 'download'}) {return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{kind==='copy'?<><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 3H4v14"/></>:<><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></>}</svg>}
+function PhotoToolIcon({kind}: {kind: 'copy' | 'download' | 'camera' | 'image'}) {return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{kind==='camera'?<><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="3"/></>:kind==='image'?<><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><path d="m3 17 6-6 4 4 3-3 5 5"/></>:kind==='copy'?<><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 3H4v14"/></>:<><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></>}</svg>}
 type Result = { text: string; source: string; personal?: boolean; reviewWarning?: boolean }
 type Region = OcrRegion & { translation?: Result; error?: string }
 export function CameraTranslation({ onTranslate, engine }: { engine: Engine; onTranslate: (text: string, from: Language, to: Language, engine: Engine, signal: AbortSignal, report: (status: string) => void) => Promise<Result> }) {
@@ -124,12 +124,13 @@ export function CameraTranslation({ onTranslate, engine }: { engine: Engine; onT
     {image&&<p className="text-xs text-muted">{languageName(from)} → {languageName(to)}</p>}
     <details open={!image||setupOpen} onToggle={event=>{if(image)setSetupOpen(event.currentTarget.open)}}><summary className={image?'min-h-11 cursor-pointer py-2 text-sm font-semibold text-accent':'hidden'}>{t('Change photo or languages')}</summary><div className="space-y-3">
     <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Translate from" value={from} codes={['en','vi','zh']} disabled={busy} onChange={value=>{setFrom(value as CardLanguage);if(value===to)setTo(from);setRegions([]);setPlainText('');setSelected(undefined)}}/><LanguagePicker label="Translate to" value={to} disabled={busy} onChange={value=>{setTo(value as Language);if(value===from){setFrom(isCardLanguage(to)?to:from==='en'?'vi':'en');setRegions([]);setPlainText('')}else clearTranslations()}}/></div>
-    <p className="text-xs text-muted">{t('Camera reads English, Vietnamese and Chinese. Translation is available in 12 languages.')}</p>
-
-    <p className="text-xs text-muted">{t('Images stay on this device. Download the camera language once while online.')}</p>
     <input ref={input} className="hidden" tabIndex={-1} type="file" accept="image/*" aria-label={t('Choose photo')} onChange={event=>{void choose(event.target.files?.[0]);event.target.value=''}}/>
     <input ref={photo} className="hidden" tabIndex={-1} type="file" accept="image/*" capture="environment" aria-label={t('Take photo')} onChange={event=>{void choose(event.target.files?.[0]);event.target.value=''}}/>
-    <div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={control} onClick={()=>photo.current?.click()}>{t('Take photo')}</button><button type="button" disabled={busy} className={control} onClick={()=>input.current?.click()}>{t('Choose photo')}</button></div>
+    <div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={action+' inline-flex items-center justify-center gap-2'} onClick={()=>photo.current?.click()}><PhotoToolIcon kind="camera"/>{t('Take photo')}</button><button type="button" disabled={busy} className={control+' inline-flex items-center justify-center gap-2'} onClick={()=>input.current?.click()}><PhotoToolIcon kind="image"/>{t('Choose photo')}</button></div>
+    <details className="text-xs text-muted"><summary className="flex min-h-11 cursor-pointer items-center gap-2"><span aria-hidden="true">ⓘ</span>{t('About camera translation')}</summary><div className="space-y-2 pb-2">    <p className="text-xs text-muted">{t('Camera reads English, Vietnamese and Chinese. Translation is available in 12 languages.')}</p>
+
+    <p className="text-xs text-muted">{t('Images stay on this device. Download the camera language once while online.')}</p>
+</div></details>
     </div></details>
 
     </div>
