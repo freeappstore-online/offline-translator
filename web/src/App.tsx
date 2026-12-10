@@ -415,11 +415,12 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log, onPai
       {([leftCode, rightCode] as const).map((code, index) => {
         const output = turns.findLast(turn => turn.to === code)
         return <section key={code} className={`flex min-h-0 flex-1 flex-col justify-between gap-2 p-4 ${index === 0 ? 'rotate-180 bg-panel text-ink' : 'bg-accent-soft text-ink'}`} aria-label={languageName(code)}>
-          <div className="flex items-center justify-between gap-2"><p className="min-w-0 text-sm font-semibold">{languageName(code)}</p>{!full&&microphone(code)}<div className="flex shrink-0 items-center">{output && <><ReadAloud text={output.translation} language={code} /><button type="button" className="min-h-11 px-2 text-xs text-accent" onClick={() => copy(output.translation)}>{t('Copy')}</button></>}</div></div>
+          <div className="flex items-center justify-between gap-2"><p className="min-w-0 wrap-anywhere text-lg font-bold sm:text-xl"><span aria-hidden="true">{languageCatalog[code].flag} </span>{languageName(code)}</p><div className="flex shrink-0 items-center">{output && <><ReadAloud text={output.translation} language={code} /><button type="button" className="min-h-11 px-2 text-xs text-accent" onClick={() => copy(output.translation)}>{t('Copy')}</button></>}</div></div>
           <p className="min-h-0 flex-1 overflow-y-auto wrap-anywhere text-2xl font-semibold leading-snug sm:text-3xl" lang={code} dir={languageCatalog[code].direction}>{output?.translation || t(full?'Translation will appear here':'Tap to speak')}</p>
           {output?.personal && <p className="text-xs text-muted">{t('Personal card · unreviewed')}</p>}
           {output?.reviewWarning && <p className="text-xs text-warning">{t('High risk · pending human review')}</p>}
-          {(full||previews[code]!=null||heard[code])&&<div className="flex items-end justify-between gap-3"><p className={`max-h-16 min-w-0 flex-1 overflow-y-auto wrap-anywhere text-sm ${previews[code] != null ? 'text-interim' : 'text-ink'}`} lang={code} aria-live="polite">{previews[code] ?? heard[code] ?? t('Tap to speak')}</p>{full&&<div className="max-w-36">{microphone(code)}</div>}</div>}
+          {(full||previews[code]!=null||heard[code])&&<div className="flex items-end justify-between gap-3"><p className={`max-h-16 min-w-0 flex-1 overflow-y-auto wrap-anywhere text-sm ${previews[code] != null ? 'text-interim' : 'text-ink'}`} lang={code} aria-live="polite">{previews[code] ?? heard[code] ?? t('Tap to speak')}</p></div>}
+          <div className="flex shrink-0 justify-center pb-1 [&>div]:items-center">{microphone(code)}</div>
         </section>
       })}
     </section>}
@@ -561,12 +562,8 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
       setSuggestOpen(false)
       void findTranslation()
     }}>
-      <div className="translation-input rounded-[1.5rem] bg-panel p-4 sm:p-5 lg:flex lg:min-h-[26rem] lg:min-w-0 lg:flex-col lg:p-6">
-      <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
-        <LanguagePicker label="Translate from" value={from} disabled={busy||speechBusy} onChange={code=>onFromChange?.(code)}/>
-        <div className="flex flex-col items-center gap-1"><button type="button" disabled={!onSwap || busy || speechBusy} onClick={onSwap} aria-label={t('Swap languages')} className="flex size-12 items-center justify-center rounded-full bg-accent text-2xl text-on-accent disabled:opacity-50">→</button><span className="max-w-16 text-center text-[0.65rem] text-muted">{t('Tap to swap')}</span></div>
-        <LanguagePicker label="Translate to" value={to} disabled={busy||speechBusy} onChange={code=>onToChange?.(code)}/>
-      </div>
+      <div className="translation-input relative rounded-[1.5rem] bg-panel p-4 sm:p-5 lg:flex lg:min-h-[26rem] lg:min-w-0 lg:flex-col lg:p-6">
+      <div className="mb-4"><LanguagePicker label="Translate from" value={from} disabled={busy||speechBusy} onChange={code=>onFromChange?.(code)}/></div>
       <h2 id={headingId} className="sr-only">{languageName(from)} → {languageName(to)}</h2>
       {showTitle && <p className="sr-only">{languageName(from)} → {languageName(to)}</p>}
       <label htmlFor={inputId} className="sr-only">{t('Write in {language}', { language: languageName(from) })}</label>
@@ -626,9 +623,10 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
           </div>
         )}
       </div>
+      <button type="button" disabled={!onSwap||busy||speechBusy} onClick={onSwap} aria-label={t('Swap languages')} title={t('Tap to swap')} className="absolute -bottom-6 left-1/2 z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-full border-4 border-paper bg-accent text-2xl text-on-accent disabled:opacity-50 lg:bottom-auto lg:-right-8 lg:left-auto lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-0"><span aria-hidden="true" className="lg:-rotate-90">↓</span></button>
       </div>
       <div className="translation-result relative flex min-h-40 flex-1 flex-col rounded-[1.5rem] bg-panel p-5 text-ink lg:min-w-0 lg:p-6" role="status">
-        <div className="flex items-start justify-between gap-2"><p className="text-sm font-semibold text-accent">{t('{language} translation', { language: languageName(to) })}</p>{result && <ReadAloud text={result.text} language={to} />}</div>
+        <div className="mb-2 flex items-end justify-between gap-2"><div className="min-w-0 flex-1"><LanguagePicker label="Translate to" value={to} disabled={busy||speechBusy} onChange={code=>onToChange?.(code)}/></div>{result && <ReadAloud text={result.text} language={to} />}</div>
         <div className="translation-reading" tabIndex={0} aria-label={t('Translation')}>
         {result ? <>
           <p className="mt-1 wrap-anywhere text-xl font-semibold leading-snug sm:text-2xl" lang={to} dir={languageCatalog[to].direction}>{result.text}</p>
