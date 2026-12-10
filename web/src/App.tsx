@@ -416,10 +416,10 @@ function VoiceConversation({ near, far, cards, personalCards, engine, log, onPai
         const output = turns.findLast(turn => turn.to === code)
         return <section key={code} className={`flex min-h-0 flex-1 flex-col justify-between gap-2 p-4 ${index === 0 ? 'rotate-180 bg-panel text-ink' : 'bg-accent-soft text-ink'}`} aria-label={languageName(code)}>
           <div className="flex items-center justify-between gap-2"><p className="min-w-0 wrap-anywhere text-lg font-bold sm:text-xl"><span aria-hidden="true">{languageCatalog[code].flag} </span>{languageName(code)}</p><div className="flex shrink-0 items-center">{output && <><ReadAloud text={output.translation} language={code} /><button type="button" className="min-h-11 px-2 text-xs text-accent" onClick={() => copy(output.translation)}>{t('Copy')}</button></>}</div></div>
-          <p className="min-h-0 flex-1 overflow-y-auto wrap-anywhere text-2xl font-semibold leading-snug sm:text-3xl" lang={code} dir={languageCatalog[code].direction}>{output?.translation || t(full?'Translation will appear here':'Tap to speak')}</p>
+          <p className={`min-h-0 flex-1 overflow-y-auto wrap-anywhere text-2xl leading-snug sm:text-3xl ${output?'font-semibold text-ink':'font-normal text-muted'}`} lang={code} dir={languageCatalog[code].direction}>{output?.translation || t(full?'Translation will appear here':'Tap to speak')}</p>
           {output?.personal && <p className="text-xs text-muted">{t('Personal card · unreviewed')}</p>}
           {output?.reviewWarning && <p className="text-xs text-warning">{t('High risk · pending human review')}</p>}
-          {(full||previews[code]!=null||heard[code])&&<div className="flex items-end justify-between gap-3"><p className={`max-h-16 min-w-0 flex-1 overflow-y-auto wrap-anywhere text-sm ${previews[code] != null ? 'text-interim' : 'text-ink'}`} lang={code} aria-live="polite">{previews[code] ?? heard[code] ?? t('Tap to speak')}</p></div>}
+          {(full||previews[code]!=null||heard[code])&&<div className="flex items-end justify-between gap-3"><p className={`max-h-16 min-w-0 flex-1 overflow-y-auto wrap-anywhere text-sm ${previews[code] != null ? 'text-interim' : heard[code] ? 'text-ink' : 'text-muted'}`} lang={code} aria-live="polite">{previews[code] ?? heard[code] ?? t('Tap to speak')}</p></div>}
           <div className="flex shrink-0 justify-center pb-1 [&>div]:items-center">{microphone(code)}</div>
         </section>
       })}
