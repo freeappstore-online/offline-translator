@@ -181,11 +181,8 @@ export default function App() {
     )
   }
   return (
-    <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => null} onNavigate={navigate}>
+    <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => <button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="ml-auto mr-2 flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button>} onNavigate={navigate}>
       <div ref={workspaceFrame} className="app-frame bg-canvas bg-canvas-art mx-auto w-full max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 xl:px-10">
-        <header className="mb-4 flex items-center justify-between gap-3 text-canvas-ink">
-          <h1 className="text-center font-sans text-base font-bold sm:text-xl">🌐 Offline <span className="text-secondary">Translator</span></h1><button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="flex size-11 items-center justify-center rounded-full border border-white/30" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button>
-        </header>
         <UpdateNotice />
         {settingsOpen && <section id="app-preferences" aria-label={t('Settings')} className="mb-4 rounded-2xl bg-panel p-4 text-ink"><div className="flex items-center justify-between"><h2 className="font-semibold">{t('Settings')}</h2><button type="button" className="min-h-11 text-sm font-semibold text-accent" onClick={()=>setSettingsOpen(false)}>{t('Close')}</button></div>
         <label className="mb-4 flex flex-wrap items-center justify-end gap-2 text-sm">
@@ -208,7 +205,8 @@ export default function App() {
             onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(item.href) } }}>
             <NavigationIcon kind={item.icon} /><span className="max-w-full text-center text-[0.65rem] leading-tight lg:text-sm">{t(item.icon === 'conversation' ? 'Talk' : item.label)}</span></a>)}
         </nav>
-        {path !== '/camera' && <div className="workspace-title text-canvas-ink [&_h1]:text-canvas-ink"><PageHeader title={title} /></div>}
+        {path === '/translate' && <h1 className="sr-only">{title}</h1>}
+        {path !== '/camera' && path !== '/translate' && <div className="workspace-title text-canvas-ink [&_h1]:text-canvas-ink"><PageHeader title={title} /></div>}
         <div className="app-workspace" data-view={path}>
         {!cards.length && path !== '/translate' && path !== '/packs' && path !== '/camera' && path !== '/conversation' && collection === 'shared' && (
           <div className={panel}>
