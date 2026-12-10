@@ -198,7 +198,7 @@ export default function App() {
         </nav>}
   return (
     <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => <>{renderNavigation(true)}<button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="ml-auto mr-2 flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button></>} onNavigate={navigate}>
-      <div ref={workspaceFrame} className="app-frame bg-canvas bg-canvas-art mx-auto w-full max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 xl:px-10">
+      <div ref={workspaceFrame} className="app-frame bg-canvas bg-canvas-art mx-auto w-full max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-12 xl:px-20 2xl:px-24">
         <UpdateNotice />
         {settingsOpen && <section id="app-preferences" aria-label={t('Settings')} className="mb-4 rounded-2xl bg-panel p-4 text-ink"><div className="flex items-center justify-between"><h2 className="font-semibold">{t('Settings')}</h2><button type="button" className="min-h-11 text-sm font-semibold text-accent" onClick={()=>setSettingsOpen(false)}>{t('Close')}</button></div>
         <label className="mb-4 flex flex-wrap items-center justify-end gap-2 text-sm">
