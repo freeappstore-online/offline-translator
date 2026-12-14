@@ -16,5 +16,7 @@ export function recognitionScore(reference:string,hypothesis:string){
 export function recognitionScriptIssue(language:string,text:string){
  const scripts:Record<string,RegExp>={en:/\p{Script=Latin}/u,vi:/\p{Script=Latin}/u,es:/\p{Script=Latin}/u,fr:/\p{Script=Latin}/u,de:/\p{Script=Latin}/u,it:/\p{Script=Latin}/u,pt:/\p{Script=Latin}/u,zh:/\p{Script=Han}/u,ja:/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,ko:/\p{Script=Hangul}/u,ar:/\p{Script=Arabic}/u,hi:/\p{Script=Devanagari}/u}
  const letters=text.match(/\p{L}/gu)??[]
- return letters.length>=12&&scripts[language]&&!scripts[language].test(text)?'Speech recognition returned a different writing system. Check the selected language and try again.':undefined
+ const words=text.match(/\p{L}+/gu)??[]
+ const sentenceLike=words.length>=3||(!/\p{Script=Latin}/u.test(text)&&letters.length>=12)
+ return sentenceLike&&letters.length>=12&&scripts[language]&&!scripts[language].test(text)?'Speech recognition returned a different writing system. Check the selected language and try again.':undefined
 }

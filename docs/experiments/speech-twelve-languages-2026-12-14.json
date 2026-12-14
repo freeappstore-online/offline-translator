@@ -750,5 +750,95 @@
       },
       "syntheticVoice": "Lekha"
     }
-  ]
+  ],
+  "fixtureProvenance": {
+    "generator": "macOS say + afconvert, system voices, default rate",
+    "macOS": "26.5.1",
+    "fixtures": [
+      {
+        "language": "en",
+        "voice": "Samantha",
+        "reference": "Where is the train station? I do not eat peanuts.",
+        "sha256": "36948fff4831d68ecef71a5724d487273eabdbae3e95eb5d84b8de82cfed0197",
+        "bytes": 98896
+      },
+      {
+        "language": "vi",
+        "voice": "Linh",
+        "reference": "Ga tàu ở đâu? Tôi không ăn đậu phộng.",
+        "sha256": "79d62067bc41647116361f450cd223f2f68ba23f0c5ffc19da938bdcf86719fb",
+        "bytes": 92280
+      },
+      {
+        "language": "zh",
+        "voice": "Tingting",
+        "reference": "火车站在哪里？ 我不吃花生。",
+        "sha256": "0099f834fad2eb6a785d17d8517487206e8cf80c80393290fe9c7a307164651c",
+        "bytes": 93992
+      },
+      {
+        "language": "es",
+        "voice": "Mónica",
+        "reference": "¿Dónde está la estación de tren? No como cacahuetes.",
+        "sha256": "064a3a4d4cdd19451977211f2fc22558adbb4cd1c0ae2442e88a9cd5ff88e022",
+        "bytes": 96134
+      },
+      {
+        "language": "fr",
+        "voice": "Thomas",
+        "reference": "Où est la gare ? Je ne mange pas de cacahuètes.",
+        "sha256": "018af442b53717df3a71e4b9ecf2ef7ae3e624a13373fde20ebb7712df413370",
+        "bytes": 92072
+      },
+      {
+        "language": "de",
+        "voice": "Anna",
+        "reference": "Wo ist der Bahnhof? Ich esse keine Erdnüsse.",
+        "sha256": "7050c3d999c355da4913d4122c537d02f8deda1f904f7d57b95f13e5af57a1f0",
+        "bytes": 98800
+      },
+      {
+        "language": "it",
+        "voice": "Alice",
+        "reference": "Dov'è la stazione ferroviaria? Non mangio arachidi.",
+        "sha256": "e7df4a7dcaaabbf8fac3a293f9be45dfc8d7ee78c8e743a0ae629c49076acca3",
+        "bytes": 98014
+      },
+      {
+        "language": "pt",
+        "voice": "Luciana",
+        "reference": "Onde fica a estação de trem? Não como amendoins.",
+        "sha256": "8a478a95b00446fc59c589dfa32019ce6e6718d03bd7b0e1a0bf77efc9a90940",
+        "bytes": 115562
+      },
+      {
+        "language": "ja",
+        "voice": "Kyoko",
+        "reference": "駅はどこですか？ 私はピーナッツを食べません。",
+        "sha256": "e7d230edf3bc66624b844456016480fffed574262f3c3859709f5f2bb2f367d2",
+        "bytes": 129176
+      },
+      {
+        "language": "ko",
+        "voice": "Yuna",
+        "reference": "기차역은 어디에 있나요? 저는 땅콩을 먹지 않습니다.",
+        "sha256": "7f75fe37a0ad9b1d9186ea918c0339d3730f0e1b2d5f629d8097aedcc61f9221",
+        "bytes": 118020
+      },
+      {
+        "language": "ar",
+        "voice": "Majed",
+        "reference": "أين محطة القطار؟ أنا لا آكل الفول السوداني.",
+        "sha256": "f31552a3f7b4d92dde58da109391659edd946c79a70a13a60a04bd21a645a644",
+        "bytes": 148558
+      },
+      {
+        "language": "hi",
+        "voice": "Lekha",
+        "reference": "रेलवे स्टेशन कहाँ है? मैं मूंगफली नहीं खाता हूँ।",
+        "sha256": "b3d6784cc4831c0bcaaa7a5a673f5de6be760d271e724ae98060a3902ec49636",
+        "bytes": 115460
+      }
+    ]
+  }
 }
