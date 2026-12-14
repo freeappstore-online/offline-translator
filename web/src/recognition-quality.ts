@@ -10,3 +10,11 @@ export function recognitionScore(reference:string,hypothesis:string){
  const words=expected.split(' '),wordErrors=edits(words,actual?actual.split(' '):[])
  return {characterErrors,referenceCharacters:chars.length,characterErrorRate:characterErrors/chars.length,wordErrors,referenceWords:words.length,wordErrorRate:wordErrors/words.length,exact:expected===actual}
 }
+
+/** A conservative final-transcript guard, not language detection. Short foreign
+ * names/identifiers remain allowed; a sentence in the wrong script needs retry. */
+export function recognitionScriptIssue(language:string,text:string){
+ const scripts:Record<string,RegExp>={en:/\p{Script=Latin}/u,vi:/\p{Script=Latin}/u,es:/\p{Script=Latin}/u,fr:/\p{Script=Latin}/u,de:/\p{Script=Latin}/u,it:/\p{Script=Latin}/u,pt:/\p{Script=Latin}/u,zh:/\p{Script=Han}/u,ja:/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,ko:/\p{Script=Hangul}/u,ar:/\p{Script=Arabic}/u,hi:/\p{Script=Devanagari}/u}
+ const letters=text.match(/\p{L}/gu)??[]
+ return letters.length>=12&&scripts[language]&&!scripts[language].test(text)?'Speech recognition returned a different writing system. Check the selected language and try again.':undefined
+}

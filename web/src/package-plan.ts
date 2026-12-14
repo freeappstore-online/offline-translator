@@ -11,8 +11,8 @@ export function packagesForPair(from: Language, to: Language, phraseBytes: numbe
   const rows: PackageItem[] = [
     { key: 'phrases', kind: 'phrases', title: 'Travel phrases', bytes: phraseBytes, info: 'Saves the shared card library for offline lookup. Pending cards still require review.' },
     { key: 'multilingual', kind: 'translation', title: 'Multilingual translator', bytes: 639976029, runtime: 'onnx', info: 'One shared translation model covers both directions and all 12 translation languages. This starter choice is provisional, not a proven accuracy winner.' },
-    { key: 'speech', kind: 'speech', title: 'Voice input · compact', bytes: speechModels.compact.bytes, runtime: 'onnx', info: 'Whisper Tiny turns speech into text locally. Shared across all 12 translation languages; live text may be revised. Recognition errors are possible.' },
-    {key:'speech-enhanced',kind:'speech',title:'Voice input · enhanced',bytes:speechModels.enhanced.bytes,runtime:'onnx',info:'Larger multilingual speech recognizer (Whisper Base). A quality candidate for all 12 languages; uses more memory and may finalize more slowly. Comparative accuracy is pending recorded audio tests.'},
+    { key: 'speech', kind: 'speech', title: 'Voice input · smaller baseline', bytes: speechModels.compact.bytes, runtime: 'onnx', info: 'Whisper Tiny turns speech into text locally. Shared across all 12 translation languages; live text may be revised. Recognition errors are possible.' },
+    {key:'speech-enhanced',kind:'speech',title:'Voice input · larger candidate',bytes:speechModels.enhanced.bytes,runtime:'onnx',info:'Larger multilingual speech recognizer (Whisper Base). A quality candidate for all 12 languages; uses more memory and may finalize more slowly. Across one synthetic sample per language it had fewer character errors in eight languages and more in four. Both models failed Hindi script fidelity. Real-recording accuracy remains unverified.'},
     ...[...new Set([from, to])].map(code => ({ key: 'ocr-' + code, kind: 'camera' as const, title: 'Camera', bytes: ocrLanguageBytes[code], from: code, runtime: 'ocr' as const, info: 'Recognizes text in photos on this device. Each language needs its own data; the camera runtime is shared.' })),
   ]
   if (!isCardLanguage(from) || !isCardLanguage(to)) rows.splice(0,1)
@@ -23,7 +23,7 @@ export function packagesForPair(from: Language, to: Language, phraseBytes: numbe
   return rows
 }
 export function recommendedPackages(from: Language, to: Language) {
-  return [...new Set([...(isCardLanguage(from)&&isCardLanguage(to)?['phrases']:[]), 'multilingual', 'speech-enhanced', ...[from,to].map(code=>'ocr-'+code)])]
+  return [...new Set([...(isCardLanguage(from)&&isCardLanguage(to)?['phrases']:[]), 'multilingual', 'speech', ...[from,to].map(code=>'ocr-'+code)])]
 }
 export function estimateSelection(items: PackageItem[], keys: readonly string[], saved: Record<string, boolean>, runtimes: Partial<Record<'onnx' | 'ocr', boolean>> = {}) {
   const selected = items.filter(item => keys.includes(item.key)), required = new Set(selected.flatMap(item => item.runtime ? [item.runtime] : []))

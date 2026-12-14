@@ -4,6 +4,6 @@ export const speechModels = {
 } as const
 export type SpeechProfile=keyof typeof speechModels
 export const speechProfileKey='translator-speech-profile'
-export function getSpeechProfile():SpeechProfile{try{return JSON.parse(localStorage.getItem(speechProfileKey)??'null')==='compact'?'compact':'enhanced'}catch{return 'enhanced'}}
+export function getSpeechProfile():SpeechProfile{try{return JSON.parse(localStorage.getItem(speechProfileKey)??'null')==='enhanced'?'enhanced':'compact'}catch{return 'compact'}}
 export const speechModel=speechModels.enhanced
 export const speechCache = 'offline-translator-speech-v1'

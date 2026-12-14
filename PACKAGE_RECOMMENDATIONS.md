@@ -7,7 +7,7 @@ Packs preserves both searchable language fields. The initial card offers a one-t
 The current preset (`quality-candidates-v2-provisional`) includes:
 
 - Shared M2M100 translation, covering both directions of the selected pair.
-- Multilingual enhanced voice input (Whisper Base, about 80 MB). Compact Whisper Tiny (about 44 MB) remains an explicit alternative; neither is certified across all accents/languages.
+- Compact multilingual voice input (Whisper Tiny, about 44 MB). Enhanced Whisper Base (about 80 MB) is an explicit alternative. A twelve-language synthetic comparison showed mixed results, so Enhanced is not a universal default; neither is certified across real accents/languages.
 - Camera recognition data for each selected language.
 - The shared travel-card library for EN/VI/ZH pairs only.
 

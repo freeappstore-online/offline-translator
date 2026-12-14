@@ -1,0 +1,754 @@
+{
+  "testSet": "twelve-language-synthetic-speech-smoke-2026-12-14",
+  "limitations": [
+    "One synthetic recording per language; not real accents, noise, or native-reviewed gold.",
+    "Strict NFC character and word errors include punctuation/case/script differences; WER is inappropriate for scripts without word spaces.",
+    "Hindi outputs were in unexpected writing systems in both candidates; neither passes."
+  ],
+  "entries": [
+    {
+      "at": "2026-12-14T14:50:54.792Z",
+      "language": "en",
+      "fileName": "en.wav",
+      "fileBytes": 98896,
+      "reference": "Where is the train station? I do not eat peanuts.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 2962.5,
+      "id": 1,
+      "text": "Where is the train station? I do not eat peanuts.",
+      "preparationMs": 923.1999999284744,
+      "inferenceMs": 1546.1000000238419,
+      "score": {
+        "characterErrors": 0,
+        "referenceCharacters": 49,
+        "characterErrorRate": 0,
+        "wordErrors": 0,
+        "referenceWords": 10,
+        "wordErrorRate": 0,
+        "exact": true
+      },
+      "syntheticVoice": "Samantha"
+    },
+    {
+      "at": "2026-12-14T14:50:54.792Z",
+      "language": "en",
+      "fileName": "en.wav",
+      "fileBytes": 98896,
+      "reference": "Where is the train station? I do not eat peanuts.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 2962.5,
+      "id": 2,
+      "text": "Whereas the train station, I do not eat peanuts.",
+      "preparationMs": 499.09999990463257,
+      "inferenceMs": 3243.2000000476837,
+      "score": {
+        "characterErrors": 3,
+        "referenceCharacters": 49,
+        "characterErrorRate": 0.061224489795918366,
+        "wordErrors": 3,
+        "referenceWords": 10,
+        "wordErrorRate": 0.3,
+        "exact": false
+      },
+      "syntheticVoice": "Samantha"
+    },
+    {
+      "at": "2026-12-14T14:51:06.359Z",
+      "language": "vi",
+      "fileName": "vi.wav",
+      "fileBytes": 92280,
+      "reference": "Ga tàu ở đâu? Tôi không ăn đậu phộng.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 2755.75,
+      "id": 3,
+      "text": "và tạo ở đâu, tôi không ăn nổ phần.",
+      "preparationMs": 980.8000000715256,
+      "inferenceMs": 1630.5,
+      "score": {
+        "characterErrors": 11,
+        "referenceCharacters": 37,
+        "characterErrorRate": 0.2972972972972973,
+        "wordErrors": 6,
+        "referenceWords": 9,
+        "wordErrorRate": 0.6666666666666666,
+        "exact": false
+      },
+      "syntheticVoice": "Linh"
+    },
+    {
+      "at": "2026-12-14T14:51:06.359Z",
+      "language": "vi",
+      "fileName": "vi.wav",
+      "fileBytes": 92280,
+      "reference": "Ga tàu ở đâu? Tôi không ăn đậu phộng.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 2755.75,
+      "id": 4,
+      "text": "gà tàu ở đâu, tôi không ăn đậu phổ.",
+      "preparationMs": 522.5,
+      "inferenceMs": 3399,
+      "score": {
+        "characterErrors": 7,
+        "referenceCharacters": 37,
+        "characterErrorRate": 0.1891891891891892,
+        "wordErrors": 4,
+        "referenceWords": 9,
+        "wordErrorRate": 0.4444444444444444,
+        "exact": false
+      },
+      "syntheticVoice": "Linh"
+    },
+    {
+      "at": "2026-12-14T14:51:36.839Z",
+      "language": "zh",
+      "fileName": "zh.wav",
+      "fileBytes": 93992,
+      "reference": "火车站在哪里？ 我不吃花生。",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 2809.25,
+      "id": 5,
+      "text": "火车站在哪里,我不吃花生",
+      "preparationMs": 1077.7999999523163,
+      "inferenceMs": 1558.2000000476837,
+      "score": {
+        "characterErrors": 3,
+        "referenceCharacters": 14,
+        "characterErrorRate": 0.21428571428571427,
+        "wordErrors": 2,
+        "referenceWords": 2,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Tingting"
+    },
+    {
+      "at": "2026-12-14T14:51:36.839Z",
+      "language": "zh",
+      "fileName": "zh.wav",
+      "fileBytes": 93992,
+      "reference": "火车站在哪里？ 我不吃花生。",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 2809.25,
+      "id": 6,
+      "text": "火車站在哪裡,我不吃花生。",
+      "preparationMs": 491.60000002384186,
+      "inferenceMs": 3456.6999999284744,
+      "score": {
+        "characterErrors": 4,
+        "referenceCharacters": 14,
+        "characterErrorRate": 0.2857142857142857,
+        "wordErrors": 2,
+        "referenceWords": 2,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Tingting"
+    },
+    {
+      "at": "2026-12-14T14:51:46.482Z",
+      "language": "es",
+      "fileName": "es.wav",
+      "fileBytes": 96134,
+      "reference": "¿Dónde está la estación de tren? No como cacahuetes.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 2876.1875,
+      "id": 7,
+      "text": "donde está la instacción de 3, no como caca vueltes.",
+      "preparationMs": 912.1999999284744,
+      "inferenceMs": 1565.5,
+      "score": {
+        "characterErrors": 15,
+        "referenceCharacters": 52,
+        "characterErrorRate": 0.28846153846153844,
+        "wordErrors": 6,
+        "referenceWords": 9,
+        "wordErrorRate": 0.6666666666666666,
+        "exact": false
+      },
+      "syntheticVoice": "Mónica"
+    },
+    {
+      "at": "2026-12-14T14:51:46.482Z",
+      "language": "es",
+      "fileName": "es.wav",
+      "fileBytes": 96134,
+      "reference": "¿Dónde está la estación de tren? No como cacahuetes.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 2876.1875,
+      "id": 8,
+      "text": "donde está la estación de tren, no como cacahuetes.",
+      "preparationMs": 489.5,
+      "inferenceMs": 3098.2000000476837,
+      "score": {
+        "characterErrors": 5,
+        "referenceCharacters": 52,
+        "characterErrorRate": 0.09615384615384616,
+        "wordErrors": 3,
+        "referenceWords": 9,
+        "wordErrorRate": 0.3333333333333333,
+        "exact": false
+      },
+      "syntheticVoice": "Mónica"
+    },
+    {
+      "at": "2026-12-14T14:52:01.008Z",
+      "language": "fr",
+      "fileName": "fr.wav",
+      "fileBytes": 92072,
+      "reference": "Où est la gare ? Je ne mange pas de cacahuètes.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 2749.25,
+      "id": 9,
+      "text": "Ou est la gare? Je ne mange pas de quelque wait.",
+      "preparationMs": 883.0999999046326,
+      "inferenceMs": 1590.8000000715256,
+      "score": {
+        "characterErrors": 13,
+        "referenceCharacters": 47,
+        "characterErrorRate": 0.2765957446808511,
+        "wordErrors": 5,
+        "referenceWords": 11,
+        "wordErrorRate": 0.45454545454545453,
+        "exact": false
+      },
+      "syntheticVoice": "Thomas"
+    },
+    {
+      "at": "2026-12-14T14:52:01.008Z",
+      "language": "fr",
+      "fileName": "fr.wav",
+      "fileBytes": 92072,
+      "reference": "Où est la gare ? Je ne mange pas de cacahuètes.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 2749.25,
+      "id": 10,
+      "text": "ou il a gare, je ne mange pas de cacahuète.",
+      "preparationMs": 513.5999999046326,
+      "inferenceMs": 3386.7000000476837,
+      "score": {
+        "characterErrors": 10,
+        "referenceCharacters": 47,
+        "characterErrorRate": 0.2127659574468085,
+        "wordErrors": 7,
+        "referenceWords": 11,
+        "wordErrorRate": 0.6363636363636364,
+        "exact": false
+      },
+      "syntheticVoice": "Thomas"
+    },
+    {
+      "at": "2026-12-14T14:52:20.520Z",
+      "language": "de",
+      "fileName": "de.wav",
+      "fileBytes": 98800,
+      "reference": "Wo ist der Bahnhof? Ich esse keine Erdnüsse.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 2959.5,
+      "id": 11,
+      "text": "Wo ist der Bahnhof? Ich esse keine Ehrthnisse.",
+      "preparationMs": 916.3999999761581,
+      "inferenceMs": 1557.5,
+      "score": {
+        "characterErrors": 4,
+        "referenceCharacters": 44,
+        "characterErrorRate": 0.09090909090909091,
+        "wordErrors": 1,
+        "referenceWords": 8,
+        "wordErrorRate": 0.125,
+        "exact": false
+      },
+      "syntheticVoice": "Anna"
+    },
+    {
+      "at": "2026-12-14T14:52:20.520Z",
+      "language": "de",
+      "fileName": "de.wav",
+      "fileBytes": 98800,
+      "reference": "Wo ist der Bahnhof? Ich esse keine Erdnüsse.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 2959.5,
+      "id": 12,
+      "text": "Wo ist der Bahnhof? Ich esse keine Erdnüsse.",
+      "preparationMs": 491.7000000476837,
+      "inferenceMs": 3134.100000023842,
+      "score": {
+        "characterErrors": 0,
+        "referenceCharacters": 44,
+        "characterErrorRate": 0,
+        "wordErrors": 0,
+        "referenceWords": 8,
+        "wordErrorRate": 0,
+        "exact": true
+      },
+      "syntheticVoice": "Anna"
+    },
+    {
+      "at": "2026-12-14T14:52:46.304Z",
+      "language": "it",
+      "fileName": "it.wav",
+      "fileBytes": 98014,
+      "reference": "Dov'è la stazione ferroviaria? Non mangio arachidi.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 2934.9375,
+      "id": 13,
+      "text": "dove la stazione feroviaria, non mangiò a chi di",
+      "preparationMs": 898.7000000476837,
+      "inferenceMs": 1575.2999999523163,
+      "score": {
+        "characterErrors": 11,
+        "referenceCharacters": 51,
+        "characterErrorRate": 0.21568627450980393,
+        "wordErrors": 7,
+        "referenceWords": 7,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Alice"
+    },
+    {
+      "at": "2026-12-14T14:52:46.304Z",
+      "language": "it",
+      "fileName": "it.wav",
+      "fileBytes": 98014,
+      "reference": "Dov'è la stazione ferroviaria? Non mangio arachidi.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 2934.9375,
+      "id": 14,
+      "text": "dove è la stazione ferroviaria, non mangiò a rachidi.",
+      "preparationMs": 483.89999997615814,
+      "inferenceMs": 3143,
+      "score": {
+        "characterErrors": 7,
+        "referenceCharacters": 51,
+        "characterErrorRate": 0.13725490196078433,
+        "wordErrors": 7,
+        "referenceWords": 7,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Alice"
+    },
+    {
+      "at": "2026-12-14T14:52:55.291Z",
+      "language": "pt",
+      "fileName": "pt.wav",
+      "fileBytes": 115562,
+      "reference": "Onde fica a estação de trem? Não como amendoins.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 3483.3125,
+      "id": 15,
+      "text": "onde fica a estação de 3, não como amendões.",
+      "preparationMs": 823.7999999523163,
+      "inferenceMs": 1491.2000000476837,
+      "score": {
+        "characterErrors": 10,
+        "referenceCharacters": 48,
+        "characterErrorRate": 0.20833333333333334,
+        "wordErrors": 4,
+        "referenceWords": 9,
+        "wordErrorRate": 0.4444444444444444,
+        "exact": false
+      },
+      "syntheticVoice": "Luciana"
+    },
+    {
+      "at": "2026-12-14T14:52:55.291Z",
+      "language": "pt",
+      "fileName": "pt.wav",
+      "fileBytes": 115562,
+      "reference": "Onde fica a estação de trem? Não como amendoins.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 3483.3125,
+      "id": 16,
+      "text": "onde fica a estação de trein e não como amendões.",
+      "preparationMs": 455.7000000476837,
+      "inferenceMs": 3674.899999976158,
+      "score": {
+        "characterErrors": 9,
+        "referenceCharacters": 48,
+        "characterErrorRate": 0.1875,
+        "wordErrors": 5,
+        "referenceWords": 9,
+        "wordErrorRate": 0.5555555555555556,
+        "exact": false
+      },
+      "syntheticVoice": "Luciana"
+    },
+    {
+      "at": "2026-12-14T14:53:20.795Z",
+      "language": "ja",
+      "fileName": "ja.wav",
+      "fileBytes": 129176,
+      "reference": "駅はどこですか？ 私はピーナッツを食べません。",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 3908.75,
+      "id": 17,
+      "text": "いきは どこですか?私はビーナッツを食べません",
+      "preparationMs": 925.1999999284744,
+      "inferenceMs": 1559.5,
+      "score": {
+        "characterErrors": 7,
+        "referenceCharacters": 23,
+        "characterErrorRate": 0.30434782608695654,
+        "wordErrors": 2,
+        "referenceWords": 2,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Kyoko"
+    },
+    {
+      "at": "2026-12-14T14:53:20.795Z",
+      "language": "ja",
+      "fileName": "ja.wav",
+      "fileBytes": 129176,
+      "reference": "駅はどこですか？ 私はピーナッツを食べません。",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 3908.75,
+      "id": 18,
+      "text": "液はどこですか私はB夏を食べません",
+      "preparationMs": 455.90000009536743,
+      "inferenceMs": 3095.2999999523163,
+      "score": {
+        "characterErrors": 9,
+        "referenceCharacters": 23,
+        "characterErrorRate": 0.391304347826087,
+        "wordErrors": 2,
+        "referenceWords": 2,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Kyoko"
+    },
+    {
+      "at": "2026-12-14T14:53:31.192Z",
+      "language": "ko",
+      "fileName": "ko.wav",
+      "fileBytes": 118020,
+      "reference": "기차역은 어디에 있나요? 저는 땅콩을 먹지 않습니다.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 3560.125,
+      "id": 19,
+      "text": "기차 여긴 어리해 있나요? 저는 땅콩을 먹지 않습니다",
+      "preparationMs": 887.6000000238419,
+      "inferenceMs": 1616,
+      "score": {
+        "characterErrors": 6,
+        "referenceCharacters": 29,
+        "characterErrorRate": 0.20689655172413793,
+        "wordErrors": 4,
+        "referenceWords": 7,
+        "wordErrorRate": 0.5714285714285714,
+        "exact": false
+      },
+      "syntheticVoice": "Yuna"
+    },
+    {
+      "at": "2026-12-14T14:53:31.192Z",
+      "language": "ko",
+      "fileName": "ko.wav",
+      "fileBytes": 118020,
+      "reference": "기차역은 어디에 있나요? 저는 땅콩을 먹지 않습니다.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 3560.125,
+      "id": 20,
+      "text": "기차역은 어디에 있나요? 저는 당콩을 먹지 않습니다.",
+      "preparationMs": 484.7000000476837,
+      "inferenceMs": 3238,
+      "score": {
+        "characterErrors": 1,
+        "referenceCharacters": 29,
+        "characterErrorRate": 0.034482758620689655,
+        "wordErrors": 1,
+        "referenceWords": 7,
+        "wordErrorRate": 0.14285714285714285,
+        "exact": false
+      },
+      "syntheticVoice": "Yuna"
+    },
+    {
+      "at": "2026-12-14T14:54:09.768Z",
+      "language": "ar",
+      "fileName": "ar.wav",
+      "fileBytes": 148558,
+      "reference": "أين محطة القطار؟ أنا لا آكل الفول السوداني.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 4514.4375,
+      "id": 21,
+      "text": "اين محطة القطار انا لا اكال الفول السوداني",
+      "preparationMs": 903.6000000238419,
+      "inferenceMs": 1627.1000000238419,
+      "score": {
+        "characterErrors": 6,
+        "referenceCharacters": 43,
+        "characterErrorRate": 0.13953488372093023,
+        "wordErrors": 5,
+        "referenceWords": 8,
+        "wordErrorRate": 0.625,
+        "exact": false
+      },
+      "syntheticVoice": "Majed"
+    },
+    {
+      "at": "2026-12-14T14:54:09.768Z",
+      "language": "ar",
+      "fileName": "ar.wav",
+      "fileBytes": 148558,
+      "reference": "أين محطة القطار؟ أنا لا آكل الفول السوداني.",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 4514.4375,
+      "id": 22,
+      "text": "أي نمحطة القطار أن لا أكلم الفول السوداني",
+      "preparationMs": 495.10000002384186,
+      "inferenceMs": 3154.399999976158,
+      "score": {
+        "characterErrors": 7,
+        "referenceCharacters": 43,
+        "characterErrorRate": 0.16279069767441862,
+        "wordErrors": 6,
+        "referenceWords": 8,
+        "wordErrorRate": 0.75,
+        "exact": false
+      },
+      "syntheticVoice": "Majed"
+    },
+    {
+      "at": "2026-12-14T14:54:26.897Z",
+      "language": "hi",
+      "fileName": "hi.wav",
+      "fileBytes": 115460,
+      "reference": "रेलवे स्टेशन कहाँ है? मैं मूंगफली नहीं खाता हूँ।",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-tiny",
+        "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        "bytes": 43622127
+      },
+      "durationMs": 3480.125,
+      "id": 23,
+      "text": "Reelvis station is not available in the same way.",
+      "preparationMs": 825.5,
+      "inferenceMs": 1553.2000000476837,
+      "score": {
+        "characterErrors": 45,
+        "referenceCharacters": 48,
+        "characterErrorRate": 0.9375,
+        "wordErrors": 9,
+        "referenceWords": 9,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Lekha"
+    },
+    {
+      "at": "2026-12-14T14:54:26.897Z",
+      "language": "hi",
+      "fileName": "hi.wav",
+      "fileBytes": 115460,
+      "reference": "रेलवे स्टेशन कहाँ है? मैं मूंगफली नहीं खाता हूँ।",
+      "referenceProvenance": "System synthetic voice; exact generation text; one clean sample, not native-reviewed real speech",
+      "build": "6334d4a77a19957b",
+      "qualityStatus": "reference-comparison-only",
+      "stage": "speech",
+      "model": {
+        "id": "Xenova/whisper-base",
+        "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+        "bytes": 79677901
+      },
+      "durationMs": 3480.125,
+      "id": 24,
+      "text": "ریلویزٹیشن کہا ہے میں ممفلی نہیں کھا دہا ہوں",
+      "preparationMs": 488,
+      "inferenceMs": 3335.100000023842,
+      "score": {
+        "characterErrors": 43,
+        "referenceCharacters": 48,
+        "characterErrorRate": 0.8958333333333334,
+        "wordErrors": 9,
+        "referenceWords": 9,
+        "wordErrorRate": 1,
+        "exact": false
+      },
+      "syntheticVoice": "Lekha"
+    }
+  ]
+}

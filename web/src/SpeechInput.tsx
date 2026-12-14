@@ -1,3 +1,4 @@
+import {recognitionScriptIssue} from './recognition-quality'
 import {getSpeechProfile} from './speech-model'
 import { useEffect, useRef, useState } from 'react'
 import type { Language } from './model-options'
@@ -77,6 +78,7 @@ export function SpeechInput({ language, onText, onPreview, onBusyChange, complet
           finalStarted = performance.now()
           const result = await live!.finish(samples)
           if (!current()) return
+          if (result.text) {const issue=recognitionScriptIssue(language,result.text);if(issue)throw new Error(issue)}
           if (!result.text) throw new Error('No speech recognized. Try again in a quiet place.')
           const metrics = { ...live!.metrics, firstPreviewMs, finalizationMs: performance.now() - finalStarted }
           onText(result.text.slice(0, 500)); publish(null); setStatus(completionMessage)
