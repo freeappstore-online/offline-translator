@@ -1,7 +1,7 @@
 import { languageCatalog } from './languages'
 import { prepareInferenceRuntime } from './inference-runtime'
 import { env, pipeline, WhisperTextStreamer, type WhisperTokenizer, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers'
-import { speechCache, speechModel } from './speech-model'
+import { speechCache, speechModels, type SpeechProfile } from './speech-model'
 import { speechSaved } from './model-resources'
 import type { Language } from './model-options'
 
@@ -10,15 +10,18 @@ env.useBrowserCache = true
 env.cacheKey = speechCache
 if (env.backends.onnx.wasm) env.backends.onnx.wasm.numThreads = 1
 let recognizer: AutomaticSpeechRecognitionPipeline | undefined
+let activeProfile:SpeechProfile|undefined
 let queue = Promise.resolve()
-self.onmessage = ({ data }: MessageEvent<{ id: number; samples?: Float32Array; language: Language; stream?: boolean }>) => {
+self.onmessage = ({ data }: MessageEvent<{ id: number; samples?: Float32Array; language: Language; stream?: boolean; profile: SpeechProfile }>) => {
   queue = queue.then(async () => {
   const started = performance.now()
   try {
+    const profile=data.profile??'enhanced',speechModel=speechModels[profile]
+    if (activeProfile!==profile) {await recognizer?.dispose();recognizer=undefined;activeProfile=undefined}
     if (!recognizer) {
       self.postMessage({ id: data.id, status: 'Preparing speech model…' })
       if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmBinary = await prepareInferenceRuntime()
-      const saved = await speechSaved()
+      const saved = await speechSaved(profile)
       env.allowLocalModels = saved
       recognizer = await pipeline('automatic-speech-recognition', speechModel.id, {
         revision: speechModel.revision, device: 'wasm', dtype: 'q8', local_files_only: saved,
@@ -27,6 +30,7 @@ self.onmessage = ({ data }: MessageEvent<{ id: number; samples?: Float32Array; l
         },
       })
     }
+    activeProfile=profile
     const prepared = performance.now()
     if (!data.samples) { self.postMessage({ id: data.id, preparationMs: prepared - started }); return }
     self.postMessage({ id: data.id, status: 'Recognizing speech…' })
@@ -34,7 +38,7 @@ self.onmessage = ({ data }: MessageEvent<{ id: number; samples?: Float32Array; l
     const streamer = data.stream ? new WhisperTextStreamer(recognizer.tokenizer as WhisperTokenizer, { skip_prompt: true, callback_function: text => { partial += text; self.postMessage({ id: data.id, partial: partial.trim() }) } }) : undefined
     const result = await recognizer(data.samples, {
       language: languageCatalog[data.language].speech, task: 'transcribe',
-      return_timestamps: false, max_new_tokens: 128, streamer,
+      return_timestamps: false, max_new_tokens: 400, chunk_length_s: 30, stride_length_s: 5, streamer,
     })
     const output = Array.isArray(result) ? result[0] : result
     const text = output.text.trim()

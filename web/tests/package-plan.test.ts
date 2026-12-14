@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { packagesForPair, recommendedPackages, estimateSelection, sharedRuntimeBytes, installSelection, translationForSelection } from '../src/package-plan.ts'
 test('recommended presets cover both directions once and change OCR languages with the pair', () => {
-  assert.deepEqual(recommendedPackages('en', 'vi'), ['phrases', 'multilingual', 'speech', 'ocr-en', 'ocr-vi'])
+  assert.deepEqual(recommendedPackages('en', 'vi'), ['phrases', 'multilingual', 'speech-enhanced', 'ocr-en', 'ocr-vi'])
   const chinese = packagesForPair('vi', 'zh', 500000)
   assert.ok(chinese.some(row => row.key === 'ocr-zh')); assert.ok(!chinese.some(row => row.key === 'ocr-en' || row.key === 'en-vi'))
   assert.deepEqual(new Set(recommendedPackages('en', 'vi')), new Set(recommendedPackages('vi', 'en')))
@@ -11,8 +11,8 @@ test('checkbox changes recalculate totals; shared runtimes and already-saved fil
   const items = packagesForPair('en', 'vi', 500000), keys = recommendedPackages('en', 'vi')
   const all = estimateSelection(items, keys, {})
   assert.equal(all.total, items.filter(row => keys.includes(row.key)).reduce((sum, row) => sum + row.bytes, 0) + sharedRuntimeBytes.onnx + sharedRuntimeBytes.ocr)
-  const noSpeech = estimateSelection(items, keys.filter(key => key !== 'speech'), {})
-  assert.equal(all.total - noSpeech.total, 43622127)
+  const noSpeech = estimateSelection(items, keys.filter(key => key !== 'speech-enhanced'), {})
+  assert.equal(all.total - noSpeech.total, 79677901)
   const onlySpeech = estimateSelection(items, ['speech', 'speech'], { speech: true }, { onnx: true })
   assert.equal(onlySpeech.additional, 0); assert.equal(onlySpeech.total, 43622127 + sharedRuntimeBytes.onnx)
   assert.deepEqual(estimateSelection(items, [], {}), { total: 0, additional: 0 })

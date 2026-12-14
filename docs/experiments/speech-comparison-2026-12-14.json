@@ -1,0 +1,62 @@
+[
+  {
+    "at": "2026-12-14T14:36:42.155Z",
+    "language": "en",
+    "fileName": "translator-quality-sample.wav",
+    "fileBytes": 121150,
+    "reference": "My booking number is A B one two three. I need two rooms.",
+    "referenceProvenance": "Synthetic English system voice; generation script; runtime smoke only",
+    "build": "6334d4a77a19957b",
+    "qualityStatus": "reference-comparison-only",
+    "stage": "speech",
+    "model": {
+      "id": "Xenova/whisper-tiny",
+      "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+      "bytes": 43622127
+    },
+    "durationMs": 3657.9375,
+    "id": 3,
+    "text": "My booking number is AB1-3. I need to rooms.",
+    "preparationMs": 1339.4000000953674,
+    "inferenceMs": 2055.399999976158,
+    "score": {
+      "characterErrors": 16,
+      "referenceCharacters": 57,
+      "characterErrorRate": 0.2807017543859649,
+      "wordErrors": 6,
+      "referenceWords": 13,
+      "wordErrorRate": 0.46153846153846156,
+      "exact": false
+    }
+  },
+  {
+    "at": "2026-12-14T14:36:42.155Z",
+    "language": "en",
+    "fileName": "translator-quality-sample.wav",
+    "fileBytes": 121150,
+    "reference": "My booking number is A B one two three. I need two rooms.",
+    "referenceProvenance": "Synthetic English system voice; generation script; runtime smoke only",
+    "build": "6334d4a77a19957b",
+    "qualityStatus": "reference-comparison-only",
+    "stage": "speech",
+    "model": {
+      "id": "Xenova/whisper-base",
+      "revision": "64da57285918e20ea79ea5c88eed7197933abaa8",
+      "bytes": 79677901
+    },
+    "durationMs": 3657.9375,
+    "id": 4,
+    "text": "My booking number is AB 1 to 3. I need two rooms.",
+    "preparationMs": 1257.5999999046326,
+    "inferenceMs": 4636.800000071526,
+    "score": {
+      "characterErrors": 10,
+      "referenceCharacters": 57,
+      "characterErrorRate": 0.17543859649122806,
+      "wordErrors": 5,
+      "referenceWords": 13,
+      "wordErrorRate": 0.38461538461538464,
+      "exact": false
+    }
+  }
+]

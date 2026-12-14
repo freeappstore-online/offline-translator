@@ -1,5 +1,5 @@
 import type { Language } from './model-options'
-export type TranslationMetrics = { preparationMs: number; inferenceMs: number }
+export type TranslationMetrics = { preparationMs: number; inferenceMs: number; decodingBeams?: number; decodingPolicy?:'model-default'|'beam-3' }
 let worker: Worker | undefined
 let nextId = 0
 const pending = new Map<number, (error: Error) => void>()
@@ -8,7 +8,7 @@ export function releaseTranslation() {
   for (const reject of [...pending.values()]) reject(new DOMException('Translation canceled.', 'AbortError'))
   pending.clear()
 }
-export function translateWithModel(model: { id: string; revision: string }, input: string, from: Language, to: Language, signal: AbortSignal, report: (status: string) => void, metrics?: (value: TranslationMetrics) => void): Promise<string> {
+export function translateWithModel(model: { id: string; revision: string }, input: string, from: Language, to: Language, signal: AbortSignal, report: (status: string) => void, metrics?: (value: TranslationMetrics) => void, decodingBeams:1|3=1): Promise<string> {
   signal.throwIfAborted()
   const connection = worker ??= new Worker(new URL('./model-worker.ts', import.meta.url), { type: 'module' })
   const id = ++nextId
@@ -32,6 +32,6 @@ export function translateWithModel(model: { id: string; revision: string }, inpu
       if (data.text) resolve(data.text); else reject(new Error(data.error || 'Empty translation'))
     }
     pending.set(id, fail); connection.addEventListener('message', receive); connection.addEventListener('error', failed); signal.addEventListener('abort', abort, { once: true })
-    connection.postMessage({ id, model: model.id, revision: model.revision, input, from, to })
+    connection.postMessage({ id, model: model.id, revision: model.revision, input, from, to, beams:decodingBeams===3?3:undefined })
   })
 }

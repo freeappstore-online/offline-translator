@@ -14,7 +14,7 @@ test('all 12 languages have complete metadata, native names and pinned model rou
  for(const from of languageCodes){assert.ok(isLanguage(from));assert.ok(languageCatalog[from].speech);assert.ok(smoke.phrases[from]);for(const to of languageCodes){const m=modelFor('multilingual',from,to);assert.equal(Boolean(m),from!==to);if(m)assert.match(m.revision,/^[a-f0-9]{40}$/);assert.equal(Boolean(modelFor('opus',from,to)),Boolean(dedicatedModelFor(from,to)))}}
  assert.equal(isLanguage('__proto__'),false)
 })
-test('new language pairs cannot invent shared cards, templates, OPUS packs or OCR storage estimates',()=>{
+test('all pairs receive verified OCR data without inventing shared cards or dedicated packs',()=>{
  assert.equal(buildApprovedIndex([])('Hello','en','fr'),undefined)
  assert.deepEqual(rankSuggestions('hello',[],'fr'),[])
  for(const from of languageCodes)for(const to of languageCodes.filter(c=>c!==from)){

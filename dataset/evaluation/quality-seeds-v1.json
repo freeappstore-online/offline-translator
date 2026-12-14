@@ -1,0 +1,73 @@
+{
+  "id": "travel-quality-seeds-v1",
+  "revision": "2026-12-14.1",
+  "referenceStatus": "assistant-authored-unreviewed",
+  "warning": "Calibration seeds only, not native-reviewed gold. Gender, register and locale variants need review. Arabic number words are intentional; literal number screening can false-positive.",
+  "caseIds": [
+    "negation",
+    "booking-number",
+    "named-landmark"
+  ],
+  "phrases": {
+    "en": [
+      "I do not eat peanuts.",
+      "My booking number is AB123. I need 2 rooms.",
+      "Please take me to the Great Wall."
+    ],
+    "vi": [
+      "Tôi không ăn đậu phộng.",
+      "Mã đặt phòng của tôi là AB123. Tôi cần 2 phòng.",
+      "Vui lòng đưa tôi đến Vạn Lý Trường Thành."
+    ],
+    "zh": [
+      "我不吃花生。",
+      "我的预订号码是AB123。我需要2个房间。",
+      "请带我去长城。"
+    ],
+    "es": [
+      "No como cacahuetes.",
+      "Mi número de reserva es AB123. Necesito 2 habitaciones.",
+      "Por favor, lléveme a la Gran Muralla."
+    ],
+    "fr": [
+      "Je ne mange pas de cacahuètes.",
+      "Mon numéro de réservation est AB123. Il me faut 2 chambres.",
+      "Veuillez me conduire à la Grande Muraille."
+    ],
+    "de": [
+      "Ich esse keine Erdnüsse.",
+      "Meine Buchungsnummer ist AB123. Ich brauche 2 Zimmer.",
+      "Bitte bringen Sie mich zur Chinesischen Mauer."
+    ],
+    "it": [
+      "Non mangio arachidi.",
+      "Il mio numero di prenotazione è AB123. Ho bisogno di 2 camere.",
+      "Per favore, mi porti alla Grande Muraglia."
+    ],
+    "pt": [
+      "Não como amendoins.",
+      "O meu número de reserva é AB123. Preciso de 2 quartos.",
+      "Por favor, leve-me à Grande Muralha."
+    ],
+    "ja": [
+      "私はピーナッツを食べません。",
+      "予約番号はAB123です。部屋が2つ必要です。",
+      "万里の長城へ連れて行ってください。"
+    ],
+    "ko": [
+      "저는 땅콩을 먹지 않습니다.",
+      "제 예약 번호는 AB123입니다. 방 2개가 필요합니다.",
+      "만리장성으로 데려다주세요."
+    ],
+    "ar": [
+      "أنا لا آكل الفول السوداني.",
+      "رقم حجزي هو AB123. أحتاج إلى غرفتين.",
+      "من فضلك خذني إلى سور الصين العظيم."
+    ],
+    "hi": [
+      "मैं मूंगफली नहीं खाता हूँ।",
+      "मेरी बुकिंग संख्या AB123 है। मुझे 2 कमरे चाहिए।",
+      "कृपया मुझे चीन की महान दीवार तक ले चलिए।"
+    ]
+  }
+}

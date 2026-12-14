@@ -1,3 +1,4 @@
+import {speechProfileKey,type SpeechProfile} from './speech-model'
 import {automaticEnabled, automaticKey, installedModel} from './automatic-model'
 import {useWorkspaceHeight} from './use-workspace-height'
 import {resultForDraft,type TranslationResult} from './translation-session'
@@ -81,6 +82,7 @@ export default function App() {
   const [language, setLanguage] = usePreference<TargetLanguage>('translator-target', 'vi', (value): value is TargetLanguage => value === 'vi' || value === 'zh')
   const [engine, setEngine] = usePreference<Engine>('translator-engine', 'opus', (value): value is Engine => value === 'opus' || value === 'multilingual')
   const [autoModel,setAutoModel]=useState<Engine>()
+  const [speechProfile,setSpeechProfile]=usePreference<SpeechProfile>(speechProfileKey,'enhanced',(value):value is SpeechProfile=>value==='compact'||value==='enhanced')
   const [automatic,setAutomatic]=usePreference<boolean>(automaticKey,true,(value):value is boolean=>typeof value==='boolean')
   const [pair] = usePreference<'en' | 'vi'>('translator-pair', 'en', (value): value is 'en' | 'vi' => value === 'en' || value === 'vi')
   const [translationFrom,setTranslationFrom] = usePreference<Language>('translator-from',engine==='opus'?'en':pair,isLanguage)
@@ -216,6 +218,7 @@ export default function App() {
         </label>
         <p className="mt-2 text-xs text-muted">{automatic?(autoModel?'Using '+engines[autoModel]+' for this direction.':'No complete model download found for this direction. Open Packs to download one.'):'Your model choice is saved on this browser.'}</p>
         <div className="mt-2 space-y-2">{(['opus','multilingual'] as const).map(key=><details key={key} className="rounded-xl border border-line px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold"><span aria-hidden="true">ⓘ </span>{engines[key]}</summary><div className="space-y-2 pb-3 text-sm text-muted"><p>{key==='opus'?'A smaller model for one translation direction. Each direction is downloaded separately.':'One model shared across all 12 languages and both directions.'}</p><p>{key==='opus'?'OPUS-MT':'M2M100'} · {key==='opus'?(dedicatedModelFor(translationFrom,translationTo)?Math.ceil(dedicatedModelFor(translationFrom,translationTo)!.bytes/1000000)+' MB':'Unavailable for this direction'):'About 640 MB'} plus shared runtime.</p><p>{modelFor(key,translationFrom,translationTo)?.qualityNote??'No conclusive comparative quality result for this direction yet. Download availability does not mean quality has been verified.'}</p><p>{key==='multilingual'?'English–Vietnamese user comparisons favour this model. This is preliminary, not a validated benchmark.':'Other pairs have no established quality winner. Automatic provisionally prefers an installed pair model unless a recorded issue favours the multilingual alternative.'}</p><a href="/packs" className="inline-block min-h-11 py-3 text-accent underline" onClick={event=>{event.preventDefault();setSettingsOpen(false);navigate('/packs')}}>Manage downloads</a></div></details>)}</div>
+        <label className="mt-3 grid gap-1 text-sm font-semibold">Voice recognition<select className={control} value={speechProfile} onChange={event=>setSpeechProfile(event.target.value as SpeechProfile)}><option value="enhanced">Enhanced · about 80 MB</option><option value="compact">Compact · about 44 MB</option></select></label><p className="mt-2 text-xs text-muted">Enhanced uses a larger multilingual recognizer. Accuracy comparisons are pending; Compact needs less storage and memory.</p>
         </section>}
         {renderNavigation(false)}
         <h1 className="sr-only">{title}</h1>
@@ -242,7 +245,7 @@ export default function App() {
           {collection === 'results' ? <><button className={control} onClick={() => setCollection('shared')}>← {t('Cards')}</button><SavedTranslations onUse={(text, from, to) => useRecognizedText(text, from, to, 'text')} /></> : <CardLibrary onLanguageChange={setLanguage} cards={cards} personalCards={personalCards} language={language} engine={engine} saved={saved} onFavorite={toggleFavorite} onResults={() => setCollection('results')} onLog={logTranslation} onUse={(text,from,to) => useRecognizedText(text,from,to,'text')} />}
         </>}
         {path === '/packs' && <>
-          <Packs footer={<details className="workspace-disclosure mx-auto mt-3 w-full rounded-2xl bg-panel px-4 text-sm"><summary className="min-h-11 cursor-pointer py-3 text-muted">{t('Export test records')}</summary><div className="flex flex-wrap gap-2 pb-4">
+          <Packs onSpeechReady={setSpeechProfile} footer={<details className="workspace-disclosure mx-auto mt-3 w-full rounded-2xl bg-panel px-4 text-sm"><summary className="min-h-11 cursor-pointer py-3 text-muted">{t('Export test records')}</summary><div className="flex flex-wrap gap-2 pb-4">
           <button type="button" className={control} disabled={!history.length}
             onClick={() => exportLog(history)}>{t("Export translation JSON")}</button>
           <button type="button" className={control} onClick={exportSpeechLog}>{t('Export speech JSON')}</button>

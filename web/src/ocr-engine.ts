@@ -1,6 +1,6 @@
 import { extractOcrRegions } from './camera-overlay'
 import { createWorker, OEM, type Worker } from 'tesseract.js'
-import type { CardLanguage as Language } from './languages'
+import type { Language } from './languages'
 import { ocrCache, ocrRuntimeCache, ocrRuntimeFiles, ocrLanguages, ocrUrl as urlFor } from './ocr-resources'
 let worker: Worker | undefined
 let activeLanguage: Language | undefined
@@ -45,6 +45,7 @@ export async function prepareOcr(language: Language, signal: AbortSignal, report
     void creation.then(late => { if (signal.aborted || generation !== run) void late.terminate() }).catch(() => {})
     const created = await Promise.race([creation, canceled])
     if (signal.aborted || generation !== run) { await created.terminate(); throw new DOMException('Canceled', 'AbortError') }
+    await created.setParameters({preserve_interword_spaces: '1', user_defined_dpi: '300'})
     await cache.put(new URL('/ocr-ready/' + ocrLanguages[language], location.origin).href, new Response('ready'))
     worker = created; activeLanguage = language; return created
   } finally { signal.removeEventListener('abort', abort) }

@@ -1,8 +1,9 @@
-import type { CardLanguage as Language } from './languages'
+import type { Language } from './languages'
 export const ocrCache = 'offline-translator-ocr-data-v1'
 export const ocrRuntimeCache = 'offline-translator-ocr-runtime-v1'
 export const ocrRuntimeFiles = ['/ocr-runtime/worker.min.js', '/ocr-runtime/tesseract-core-lstm.wasm.js', '/ocr-runtime/tesseract-core-lstm.wasm']
-export const ocrLanguages = { en: 'eng', vi: 'vie', zh: 'chi_sim' } as const
+import {ocrLanguages} from './ocr-languages'
+export {ocrLanguages} from './ocr-languages'
 export const ocrUrl = (code: string) => `https://cdn.jsdelivr.net/npm/@tesseract.js-data/${code}/4.0.0_best_int/${code}.traineddata.gz`
 export async function ocrSaved(language: Language) {
   const ready = await (await caches.open(ocrCache)).match(new URL('/ocr-ready/' + ocrLanguages[language], location.origin).href)

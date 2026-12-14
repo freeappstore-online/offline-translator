@@ -31,7 +31,7 @@ export function WorkstationBrowserRunner({request,onDone}:{request:(path:string,
      const started=performance.now()
      try{
       const hit=hybrid?.(test.original,payload.from as Language,payload.to as Language)
-      const translation=hit?.text??await translateWithModel(model,test.original,payload.from,payload.to,abort.signal,message=>setStatus(`Job ${i+1}/${limit} · ${payload.from} → ${payload.to} · ${message}`),value=>{runtime=value})
+      const translation=hit?.text??await translateWithModel(model,test.original,payload.from,payload.to,abort.signal,message=>setStatus(`Job ${i+1}/${limit} · ${payload.from} → ${payload.to} · ${message}`),value=>{runtime=value},payload.decodingBeams===3?3:1)
       const entry={original:test.original,translation,from:payload.from,to:payload.to}
       outputs.push({caseId:test.id,translation,elapsedMs:performance.now()-started,runtime,execution:hit?hit.kind:'WASM worker',at:new Date().toISOString(),screen:screenTranslation(entry),reference:test.reference,referenceStatus:test.referenceStatus})
      }catch(error){if(abort.signal.aborted)throw error;outputs.push({caseId:test.id,error:String(error),elapsedMs:performance.now()-started,at:new Date().toISOString()})}

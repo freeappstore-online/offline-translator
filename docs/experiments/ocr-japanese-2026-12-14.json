@@ -1,0 +1,27 @@
+[
+  {
+    "at": "2026-12-14T14:43:40.656Z",
+    "language": "ja",
+    "fileName": "ocr-quality-japanese.png",
+    "fileBytes": 19322,
+    "reference": "駅はどこですか？",
+    "referenceProvenance": "Synthetic Japanese printed fixture; exact source; runtime smoke only",
+    "build": "6334d4a77a19957b",
+    "qualityStatus": "reference-comparison-only",
+    "stage": "camera",
+    "model": "Tesseract.js 6.0.1 / best_int",
+    "text": "駅はどこですか?",
+    "confidence": 92,
+    "preparationMs": 149.89999997615814,
+    "inferenceMs": 155.79999995231628,
+    "score": {
+      "characterErrors": 1,
+      "referenceCharacters": 8,
+      "characterErrorRate": 0.125,
+      "wordErrors": 1,
+      "referenceWords": 1,
+      "wordErrorRate": 1,
+      "exact": false
+    }
+  }
+]

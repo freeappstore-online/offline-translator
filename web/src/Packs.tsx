@@ -1,11 +1,11 @@
-import type { CardLanguage } from './languages'
+import {languageCodes, type Language as OcrLanguage} from './languages'
 import { inferenceRuntimeSaved } from './inference-runtime'
 import { t, languageName } from './i18n'
 import { LanguagePicker } from './LanguagePicker'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { translateWithModel, releaseTranslation } from './downloaded-translation'
 import { modelCache, packSaved, packs, phraseCache, phraseUrl, savePhrases } from './pack-storage'
-import { speechCache, speechModel } from './speech-model'
+import { speechCache, speechModels, type SpeechProfile } from './speech-model'
 import { speechSaved, removeModel } from './model-resources'
 import { ocrSaved, ocrRuntimeCache, ocrRuntimeFiles } from './ocr-resources'
 import { prepareSpeech, releaseSpeech } from './speech-engine'
@@ -13,7 +13,7 @@ import { packagesForPair, recommendedPackages, estimateSelection, formatStorage,
 import type { Engine, Language } from './model-options'
 import type { Phrase } from './phrases'
 const button = 'min-h-11 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent disabled:opacity-50'
-export function Packs({ cards, onReady, initialPair, onContinue, footer }: {footer?:ReactNode; cards: Phrase[]; initialPair: {from:Language;to:Language};onContinue:()=>void; onReady: (engine: Engine, from: Language, to: Language) => void }) {
+export function Packs({ cards, onReady, initialPair, onContinue, footer, onSpeechReady }: {onSpeechReady?:(profile:SpeechProfile)=>void;footer?:ReactNode; cards: Phrase[]; initialPair: {from:Language;to:Language};onContinue:()=>void; onReady: (engine: Engine, from: Language, to: Language) => void }) {
   const [pair, setPair] = useState<{ from: Language; to: Language }>(initialPair)
   const [saved, setSaved] = useState<Record<string, boolean>>({}), [runtimes, setRuntimes] = useState({ onnx: false, ocr: false })
   const [active, setActive] = useState<string>(), [busy, setBusy] = useState(false), [checking, setChecking] = useState(true), [status, setStatus] = useState('')
@@ -36,11 +36,11 @@ export function Packs({ cards, onReady, initialPair, onContinue, footer }: {foot
   function infoButton(title: string, text: string) { return <button type="button" className="flex size-11 shrink-0 items-center justify-center rounded-full text-accent" aria-label={t('About {name}', { name: title })} onClick={() => explain(title, text)}><span aria-hidden="true" className="flex size-5 items-center justify-center rounded-full border border-current text-xs font-bold">i</span></button> }
   async function refresh() {
     const states = await Promise.all(packs.map(async pack => [pack.key, await packSaved(pack.model)] as const))
-    const cameras = await Promise.all((['en', 'vi', 'zh'] as const).map(async code => ['ocr-' + code, await ocrSaved(code)] as const))
-    const phrases = await (await caches.open(phraseCache)).match(phraseUrl), speech = await speechSaved()
+    const cameras = await Promise.all(languageCodes.map(async code => ['ocr-' + code, await ocrSaved(code)] as const))
+    const phrases = await (await caches.open(phraseCache)).match(phraseUrl), speech = await speechSaved('compact'), enhancedSpeech=await speechSaved('enhanced')
     const onnx = await inferenceRuntimeSaved()
     const runtime = await caches.open(ocrRuntimeCache), ocr = (await Promise.all(ocrRuntimeFiles.map(file => runtime.match(new URL(file, location.origin).href)))).every(response => response?.ok)
-    const next = { ...Object.fromEntries([...states, ...cameras]), phrases: Boolean(phrases?.ok), speech }, nextRuntimes = { onnx, ocr }
+    const next = { ...Object.fromEntries([...states, ...cameras]), phrases: Boolean(phrases?.ok), speech, 'speech-enhanced':enhancedSpeech }, nextRuntimes = { onnx, ocr }
     if (alive.current) { setSaved(next); setRuntimes(nextRuntimes); setStorage(await navigator.storage?.estimate() ?? {}); setPersistent(await navigator.storage?.persisted?.() ?? false) }
     return { saved: next as Record<string, boolean>, runtimes: nextRuntimes }
   }
@@ -52,8 +52,8 @@ export function Packs({ cards, onReady, initialPair, onContinue, footer }: {foot
   async function installResource(key: string, controller: AbortController) {
     const report = (message: string, progress?: number) => { if (alive.current && !controller.signal.aborted) setStatus(t(message) + (progress === undefined ? '' : ` ${progress}%`)) }
     if (key === 'phrases') { await savePhrases(cards); report('Phrase library saved for offline use.') }
-    else if (key === 'speech') { await prepareSpeech(controller.signal, report); if (!await speechSaved()) throw new Error('The model ran, but its files were not fully saved. Please retry.') }
-    else if (key.startsWith('ocr-')) await (await import('./ocr-engine')).prepareOcr(key.slice(4) as CardLanguage, controller.signal, report)
+    else if (key === 'speech'||key==='speech-enhanced') { const profile=key==='speech'?'compact':'enhanced'; await prepareSpeech(controller.signal, report,profile); if (!await speechSaved(profile)) throw new Error('The model ran, but its files were not fully saved. Please retry.') }
+    else if (key.startsWith('ocr-')) await (await import('./ocr-engine')).prepareOcr(key.slice(4) as OcrLanguage, controller.signal, report)
     else {
       const pack = packs.find(item => item.key === key)!, from = key === 'multilingual' ? pair.from : pack.from, to = key === 'multilingual' ? pair.to : pack.to
       await translateWithModel(pack.model, ({en:'Hello.',vi:'Xin chào.',zh:'你好。',es:'Hola.',fr:'Bonjour.',de:'Hallo.',it:'Ciao.',pt:'Olá.',ja:'こんにちは。',ko:'안녕하세요.',ar:'مرحبا.',hi:'नमस्ते।'}[from]), from, to, controller.signal, report)
@@ -74,6 +74,7 @@ export function Packs({ cards, onReady, initialPair, onContinue, footer }: {foot
       })
       controller.signal.throwIfAborted()
       if (activate) {
+        if(keys.includes('speech-enhanced'))onSpeechReady?.('enhanced');else if(keys.includes('speech'))onSpeechReady?.('compact')
         const choice = translationForSelection(keys, pair.from, pair.to)
         if (choice) {onReady(choice.engine, choice.from, choice.to);setActivated(true)}
       }
@@ -86,8 +87,8 @@ export function Packs({ cards, onReady, initialPair, onContinue, footer }: {foot
     if (request.current || !window.confirm(t('Remove this downloaded resource? Your cards, saved results and logs will be kept.'))) return
     setActivated(false)
     try {
-      if (key === 'speech') { releaseSpeech(); await removeModel(speechCache, speechModel) }
-      else if (key.startsWith('ocr-')) await (await import('./ocr-engine')).removeOcr(key.slice(4) as CardLanguage)
+      if (key === 'speech') { releaseSpeech(); await removeModel(speechCache, speechModels[key==='speech'?'compact':'enhanced']) }
+      else if (key.startsWith('ocr-')) await (await import('./ocr-engine')).removeOcr(key.slice(4) as OcrLanguage)
       else if (key === 'phrases') await (await caches.open(phraseCache)).delete(phraseUrl)
       else { releaseTranslation(); await removeModel(modelCache, packs.find(item => item.key === key)!.model) }
       await refresh(); setStatus('Removed')

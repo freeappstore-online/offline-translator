@@ -1,5 +1,5 @@
 import {useWorkspaceSession} from './workspace-session'
-import { languageCatalog, isCardLanguage, type CardLanguage, type Language } from './languages'
+import { languageCatalog, type Language } from './languages'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { type Engine } from './model-options'
 import { LanguagePicker } from './LanguagePicker'
@@ -17,7 +17,7 @@ function PhotoToolIcon({kind}: {kind: 'copy' | 'download' | 'camera' | 'image'})
 type Result = { text: string; source: string; personal?: boolean; reviewWarning?: boolean }
 type Region = OcrRegion & { translation?: Result; error?: string }
 export function CameraTranslation({ onTranslate, engine }: { engine: Engine; onTranslate: (text: string, from: Language, to: Language, engine: Engine, signal: AbortSignal, report: (status: string) => void) => Promise<Result> }) {
-  const [from,setFrom]=useWorkspaceSession<CardLanguage>('camera:from','en'),[to,setTo]=useWorkspaceSession<Language>('camera:to','vi')
+  const [from,setFrom]=useWorkspaceSession<Language>('camera:from','en'),[to,setTo]=useWorkspaceSession<Language>('camera:to','vi')
   const model=engine
   const [overlayEngine,setOverlayEngine]=useWorkspaceSession<Engine>('camera:overlay-engine',engine)
   const [image,setImage]=useWorkspaceSession('camera:image',''),[size,setSize]=useWorkspaceSession('camera:size',{width:0,height:0}),[regions,setRegions]=useWorkspaceSession<Region[]>('camera:regions',[]),[plainText,setPlainText]=useWorkspaceSession('camera:text',''),[status,setStatus]=useState('')
@@ -123,11 +123,11 @@ export function CameraTranslation({ onTranslate, engine }: { engine: Engine; onT
     <div className="camera-controls space-y-4 lg:col-span-2"><h2 className="sr-only">{t('Camera translation')}</h2>
     {image&&<p className="text-xs text-muted">{languageName(from)} → {languageName(to)}</p>}
     <details open={!image||setupOpen} onToggle={event=>{if(image)setSetupOpen(event.currentTarget.open)}}><summary className={image?'min-h-11 cursor-pointer py-2 text-sm font-semibold text-accent':'hidden'}>{t('Change photo or languages')}</summary><div className="space-y-3">
-    <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Translate from" value={from} codes={['en','vi','zh']} disabled={busy} onChange={value=>{setFrom(value as CardLanguage);if(value===to)setTo(from);setRegions([]);setPlainText('');setSelected(undefined)}}/><LanguagePicker label="Translate to" value={to} disabled={busy} onChange={value=>{setTo(value as Language);if(value===from){setFrom(isCardLanguage(to)?to:from==='en'?'vi':'en');setRegions([]);setPlainText('')}else clearTranslations()}}/></div>
+    <div className="grid grid-cols-2 items-end gap-3"><LanguagePicker label="Translate from" value={from} disabled={busy} onChange={value=>{setFrom(value as Language);if(value===to)setTo(from);setRegions([]);setPlainText('');setSelected(undefined)}}/><LanguagePicker label="Translate to" value={to} disabled={busy} onChange={value=>{setTo(value as Language);if(value===from){setFrom(to);setRegions([]);setPlainText('')}else clearTranslations()}}/></div>
     <input ref={input} className="hidden" tabIndex={-1} type="file" accept="image/*" aria-label={t('Choose photo')} onChange={event=>{void choose(event.target.files?.[0]);event.target.value=''}}/>
     <input ref={photo} className="hidden" tabIndex={-1} type="file" accept="image/*" capture="environment" aria-label={t('Take photo')} onChange={event=>{void choose(event.target.files?.[0]);event.target.value=''}}/>
     <div className="flex flex-wrap gap-2"><button type="button" disabled={busy} className={action+' inline-flex items-center justify-center gap-2'} onClick={()=>photo.current?.click()}><PhotoToolIcon kind="camera"/>{t('Take photo')}</button><button type="button" disabled={busy} className={control+' inline-flex items-center justify-center gap-2'} onClick={()=>input.current?.click()}><PhotoToolIcon kind="image"/>{t('Choose photo')}</button></div>
-    <details className="text-xs text-muted"><summary className="flex min-h-11 cursor-pointer items-center gap-2"><span aria-hidden="true">ⓘ</span>{t('About camera translation')}</summary><div className="space-y-2 pb-2">    <p className="text-xs text-muted">{t('Camera reads English, Vietnamese and Chinese. Translation is available in 12 languages.')}</p>
+    <details className="text-xs text-muted"><summary className="flex min-h-11 cursor-pointer items-center gap-2"><span aria-hidden="true">ⓘ</span>{t('About camera translation')}</summary><div className="space-y-2 pb-2">    <p className="text-xs text-muted">{t('Camera recognition and translation cover the 12 supported languages. Recognition quality varies by script and image.')}</p>
 
     <p className="text-xs text-muted">{t('Images stay on this device. Download the camera language once while online.')}</p>
 </div></details>

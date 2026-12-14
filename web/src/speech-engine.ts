@@ -1,3 +1,4 @@
+import {getSpeechProfile,type SpeechProfile} from './speech-model'
 import type { Language } from './model-options'
 export type SpeechResult = { text?: string; preparationMs: number; inferenceMs?: number }
 let worker: Worker | undefined
@@ -8,7 +9,7 @@ export function releaseSpeech(error: Error = new DOMException('Speech input canc
   for (const reject of [...pending.values()]) reject(error)
   pending.clear()
 }
-function request(samples: Float32Array | undefined, language: Language, signal: AbortSignal, report: (status: string, progress?: number) => void, onPartial?: (text: string) => void) {
+function request(samples: Float32Array | undefined, language: Language, signal: AbortSignal, report: (status: string, progress?: number) => void, onPartial?: (text: string) => void, profile:SpeechProfile=getSpeechProfile()) {
   signal.throwIfAborted()
   const connection = worker ??= new Worker(new URL('./speech-worker.ts', import.meta.url), { type: 'module' })
   const id = ++sequence
@@ -26,8 +27,8 @@ function request(samples: Float32Array | undefined, language: Language, signal: 
     }
     pending.set(id, fail)
     connection.addEventListener('message', receive); connection.addEventListener('error', failed); signal.addEventListener('abort', abort, { once: true })
-    connection.postMessage({ id, samples, language, stream: Boolean(onPartial) }, samples ? [samples.buffer] : [])
+    connection.postMessage({ id, samples, language, stream: Boolean(onPartial), profile }, samples ? [samples.buffer] : [])
   })
 }
-export const prepareSpeech = (signal: AbortSignal, report: (status: string, progress?: number) => void) => request(undefined, 'en', signal, report)
-export const transcribeSpeech = (samples: Float32Array, language: Language, signal: AbortSignal, report: (status: string, progress?: number) => void, onPartial?: (text: string) => void) => request(samples, language, signal, report, onPartial)
+export const prepareSpeech = (signal: AbortSignal, report: (status: string, progress?: number) => void, profile:SpeechProfile=getSpeechProfile()) => request(undefined, 'en', signal, report,undefined,profile)
+export const transcribeSpeech = (samples: Float32Array, language: Language, signal: AbortSignal, report: (status: string, progress?: number) => void, onPartial?: (text: string) => void, profile:SpeechProfile=getSpeechProfile()) => request(samples, language, signal, report, onPartial,profile)

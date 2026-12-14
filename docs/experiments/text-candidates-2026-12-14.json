@@ -1,0 +1,142 @@
+{
+  "scope": "Two English–Vietnamese runtime smoke cases; not all-language validation",
+  "evidence": [
+    {
+      "kind": "browser-evaluation",
+      "payload": {
+        "from": "en",
+        "to": "vi",
+        "route": "model-only",
+        "decodingBeams": 3,
+        "model": "Xenova/opus-mt-en-vi",
+        "revision": "30bcd461c0d7338ad106b36314d3eedc2d4e998c",
+        "dtype": "q8",
+        "runtime": "Transformers.js 4.3.2 / WASM",
+        "testSet": "quality-runtime-smoke-2026-12-14",
+        "deviceProfile": "Codex in-app browser desktop WASM; runtime smoke only",
+        "cases": [
+          {
+            "id": "case-1",
+            "original": "I do not eat peanuts."
+          },
+          {
+            "id": "case-2",
+            "original": "My booking number is AB123. I need 2 rooms."
+          }
+        ],
+        "qualityPolicyVersion": "2026-12-07.v1",
+        "queuedBy": "developer",
+        "queuedAt": "2026-12-14T14:38:10.560Z"
+      },
+      "result": {
+        "worker": "local-browser",
+        "model": "Xenova/opus-mt-en-vi",
+        "revision": "30bcd461c0d7338ad106b36314d3eedc2d4e998c",
+        "outputs": [
+          {
+            "caseId": "case-1",
+            "translation": "Tôi không ăn thịt.",
+            "elapsedMs": 20491.900000095367,
+            "runtime": {
+              "preparationMs": 20251.800000071526,
+              "inferenceMs": 164.60000002384186,
+              "decodingBeams": 3
+            },
+            "execution": "WASM worker",
+            "at": "2026-12-14T14:38:31.362Z",
+            "screen": {
+              "policyVersion": "2026-12-07.v1",
+              "status": "screened",
+              "flags": [],
+              "meaning": "not-assessed"
+            }
+          },
+          {
+            "caseId": "case-2",
+            "translation": "Tôi cần 2 phòng.",
+            "elapsedMs": 103.5,
+            "runtime": {
+              "preparationMs": 0,
+              "inferenceMs": 103.30000007152557,
+              "decodingBeams": 3
+            },
+            "execution": "WASM worker",
+            "at": "2026-12-14T14:38:31.466Z",
+            "screen": {
+              "policyVersion": "2026-12-07.v1",
+              "status": "needs-review",
+              "flags": [
+                "number-may-have-changed",
+                "identifier-may-have-changed"
+              ],
+              "meaning": "not-assessed"
+            }
+          }
+        ],
+        "appBuild": "6334d4a77a19957b",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "device": {
+          "hardwareConcurrency": 8
+        },
+        "startedAt": "2026-12-14T14:38:10.561Z",
+        "completedAt": "2026-12-14T14:38:31.466Z"
+      }
+    },
+    {
+      "kind": "browser-evaluation",
+      "payload": {
+        "from": "en",
+        "to": "vi",
+        "route": "model-only",
+        "decodingBeams": 3,
+        "model": "Xenova/m2m100_418M",
+        "revision": "9c374f0b7aca709787cea97b047bfbbd1559d177",
+        "dtype": "q8",
+        "runtime": "Transformers.js 4.3.2 / WASM",
+        "testSet": "quality-runtime-smoke-2026-12-14",
+        "deviceProfile": "Codex in-app browser desktop WASM; runtime smoke only",
+        "cases": [
+          {
+            "id": "case-1",
+            "original": "I do not eat peanuts."
+          },
+          {
+            "id": "case-2",
+            "original": "My booking number is AB123. I need 2 rooms."
+          }
+        ],
+        "qualityPolicyVersion": "2026-12-07.v1",
+        "queuedBy": "developer",
+        "queuedAt": "2026-12-14T14:39:19.302Z"
+      },
+      "result": {
+        "worker": "local-browser",
+        "model": "Xenova/m2m100_418M",
+        "revision": "9c374f0b7aca709787cea97b047bfbbd1559d177",
+        "outputs": [
+          {
+            "caseId": "case-1",
+            "error": "Error: TypeError: network error",
+            "elapsedMs": 10667.300000071526,
+            "at": "2026-12-14T14:39:30.247Z"
+          },
+          {
+            "caseId": "case-2",
+            "error": "Error: TypeError: network error",
+            "elapsedMs": 16140.5,
+            "at": "2026-12-14T14:39:46.387Z"
+          }
+        ],
+        "appBuild": "6334d4a77a19957b",
+        "runtime": "Transformers.js 4.3.2 / q8 / single-thread WASM",
+        "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "device": {
+          "hardwareConcurrency": 8
+        },
+        "startedAt": "2026-12-14T14:39:19.302Z",
+        "completedAt": "2026-12-14T14:39:46.387Z"
+      }
+    }
+  ]
+}

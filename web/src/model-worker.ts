@@ -12,10 +12,10 @@ if (env.backends.onnx.wasm) env.backends.onnx.wasm.numThreads = 1
 let active: { model: string; revision: string; translator: TranslationPipeline } | undefined
 let queue = Promise.resolve()
 self.addEventListener('message', ({ data }: MessageEvent<{
-  id: number; model: string; revision: string; input: string; from: Language; to: Language
+  id: number; model: string; revision: string; input: string; from: Language; to: Language; beams?:number
 }>) => {
   queue = queue.then(async () => {
-    const { id, model, revision, input, from, to } = data
+    const { id, model, revision, input, from, to, beams } = data
     const started = performance.now()
     try {
       if (active?.model !== model || active?.revision !== revision) {
@@ -39,10 +39,10 @@ self.addEventListener('message', ({ data }: MessageEvent<{
       const prepared = performance.now()
       self.postMessage({ id, status: 'Translating…' })
       const options = model.includes('m2m100') ? { src_lang: from, tgt_lang: to } : {}
-      const [result] = await active.translator(input, { ...options, max_new_tokens: Math.min(512, Math.max(128, Math.ceil(input.length * 1.5))) })
+      const [result] = await active.translator(input, { ...options, ...(beams===3?{num_beams:3,do_sample:false}:{}), max_new_tokens: Math.min(512, Math.max(128, Math.ceil(input.length * 1.5))) })
       const text = result.translation_text.trim()
       if (!text) throw new Error('Empty translation')
-      self.postMessage({ id, text, metrics: { preparationMs: prepared - started, inferenceMs: performance.now() - prepared } })
+      self.postMessage({ id, text, metrics: { preparationMs: prepared - started, inferenceMs: performance.now() - prepared, decodingBeams:beams===3?3:undefined, decodingPolicy:beams===3?'beam-3':'model-default' } })
     } catch (error) {
       self.postMessage({ id, error: String(error) })
     }

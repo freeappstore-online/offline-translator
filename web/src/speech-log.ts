@@ -1,14 +1,14 @@
 import { buildFingerprint } from './translation-log'
 import { buildChanges } from './build-changes'
-import { speechModel } from './speech-model'
+import { speechModels, getSpeechProfile, type SpeechProfile } from './speech-model'
 import type { Language } from './model-options'
 const key = 'offline-translator-speech-history-v1'
-export type SpeechRun = { language: Language; text?: string; durationMs?: number; preparationMs?: number; inferenceMs?: number; error?: string; live?: { previewPasses: number; updates: number; firstPreviewMs?: number; previewInferenceMs: number; previewErrors: string[]; finalizationMs: number } }
+export type SpeechRun = { profile?:SpeechProfile; language: Language; text?: string; durationMs?: number; preparationMs?: number; inferenceMs?: number; error?: string; live?: { previewPasses: number; updates: number; firstPreviewMs?: number; previewInferenceMs: number; previewErrors: string[]; finalizationMs: number } }
 export function logSpeech(run: SpeechRun) {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
     const entries = Array.isArray(parsed) ? parsed : []
-    localStorage.setItem(key, JSON.stringify([{ id: crypto.randomUUID(), at: new Date().toISOString(), model: speechModel, build: buildFingerprint, changes: buildChanges, ...run }, ...entries]))
+    localStorage.setItem(key, JSON.stringify([{ id: crypto.randomUUID(), at: new Date().toISOString(), model: speechModels[run.profile??getSpeechProfile()], build: buildFingerprint, changes: buildChanges, ...run }, ...entries]))
   } catch { /* Speech input remains usable if browser storage is full. */ }
 }
 export function exportSpeechLog() {

@@ -4,12 +4,12 @@
 
 Packs preserves both searchable language fields. The initial card offers a one-tap **Install recommended package** action with estimated total package storage and additional space needed in this browser. **Customise packages** expands grouped checkboxes and info buttons. Every entry into customisation starts from the displayed recommendation; changing the language pair resets the preset. Checkbox changes update the pinned install estimate immediately; the desktop package summary updates too. An empty selection cannot be installed. Unticking never deletes an existing package.
 
-The current preset (`starter-v1-provisional`) includes:
+The current preset (`quality-candidates-v2-provisional`) includes:
 
 - Shared M2M100 translation, covering both directions of the selected pair.
-- Multilingual Whisper Tiny voice input.
+- Multilingual enhanced voice input (Whisper Base, about 80 MB). Compact Whisper Tiny (about 44 MB) remains an explicit alternative; neither is certified across all accents/languages.
 - Camera recognition data for each selected language.
-- The shared travel-card library.
+- The shared travel-card library for EN/VI/ZH pairs only.
 
 For English–Vietnamese, both directional OPUS-MT models remain unchecked alternatives in Customise. Users may install multiple models for comparison. M2M100 is a provisional starting choice for shared coverage, **not a validated accuracy winner or device-specific recommendation**. Previous failures and pending card reviews remain relevant.
 

@@ -1,3 +1,4 @@
+import {getSpeechProfile} from './speech-model'
 import { useEffect, useRef, useState } from 'react'
 import type { Language } from './model-options'
 import { t } from './i18n'
@@ -25,6 +26,7 @@ export function SpeechInput({ language, onText, onPreview, onBusyChange, complet
   }
   async function start() {
     if (!navigator.mediaDevices?.getUserMedia || typeof AudioWorkletNode === 'undefined') { setStatus('Live microphone input is not supported in this browser. You can still type.'); return }
+    const profile=getSpeechProfile()
     const state = session.current, id = ++state.id, controller = new AbortController(); state.controller = controller; state.preparing = true
     const current = () => state.mounted && state.id === id && !controller.signal.aborted
     let context: AudioContext | undefined, stream: MediaStream | undefined, source: MediaStreamAudioSourceNode | undefined, node: AudioWorkletNode | undefined
@@ -38,7 +40,7 @@ export function SpeechInput({ language, onText, onPreview, onBusyChange, complet
       context = new AudioContext(); await context.resume()
       if (!context.audioWorklet) throw new Error('Live microphone input is not supported in this browser. You can still type.')
       await context.audioWorklet.addModule('/speech-capture-worklet.js')
-      const prepared = await prepareSpeech(controller.signal, (message, value) => { if (current()) { setStatus(message); setProgress(value) } })
+      const prepared = await prepareSpeech(controller.signal, (message, value) => { if (current()) { setStatus(message); setProgress(value) } },profile)
       if (!current()) return
       if (document.hidden) { cancel(); return }
       setStatus('Allow microphone access to start.'); setProgress(undefined)
@@ -48,7 +50,7 @@ export function SpeechInput({ language, onText, onPreview, onBusyChange, complet
       state.preparing = false
       audio = new SpeechAudio(context.sampleRate)
       const report = (message: string, value?: number) => { if (current() && !recording) { setStatus(message); setProgress(value) } }
-      live = new ProgressiveSpeech((samples, partial) => transcribeSpeech(samples, language, controller.signal, report, partial), text => {
+      live = new ProgressiveSpeech((samples, partial) => transcribeSpeech(samples, language, controller.signal, report, partial,profile), text => {
         if (!current()) return
         firstPreviewMs ??= performance.now() - started
         publish(text)
@@ -78,8 +80,8 @@ export function SpeechInput({ language, onText, onPreview, onBusyChange, complet
           if (!result.text) throw new Error('No speech recognized. Try again in a quiet place.')
           const metrics = { ...live!.metrics, firstPreviewMs, finalizationMs: performance.now() - finalStarted }
           onText(result.text.slice(0, 500)); publish(null); setStatus(completionMessage)
-          logSpeech({ language, text: result.text, durationMs, preparationMs: prepared.preparationMs, inferenceMs: result.inferenceMs, live: metrics })
-        } catch (error) { if (current()) { publish(null); setStatus(error instanceof Error ? error.message : String(error)); logSpeech({ language, durationMs, error: String(error), live: { ...live!.metrics, firstPreviewMs, finalizationMs: finalStarted === undefined ? 0 : performance.now() - finalStarted } }) } }
+          logSpeech({ profile, language, text: result.text, durationMs, preparationMs: prepared.preparationMs, inferenceMs: result.inferenceMs, live: metrics })
+        } catch (error) { if (current()) { publish(null); setStatus(error instanceof Error ? error.message : String(error)); logSpeech({ profile, language, durationMs, error: String(error), live: { ...live!.metrics, firstPreviewMs, finalizationMs: finalStarted === undefined ? 0 : performance.now() - finalStarted } }) } }
         finally { cleanup(); if (current()) { state.cleanup = undefined; state.controller = undefined; setPhase('idle'); setProgress(undefined) } }
       }
       state.stop = stop
