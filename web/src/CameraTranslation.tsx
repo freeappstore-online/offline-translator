@@ -5,7 +5,7 @@ import { type Engine } from './model-options'
 import { LanguagePicker } from './LanguagePicker'
 import { recognizeImage, releaseOcr } from './ocr-engine'
 import { renderTranslatedPhoto } from './camera-export'
-import { fitOverlayText, type OcrRegion } from './camera-overlay'
+import { fitOverlayText, photoOverlayColors, type OverlayColors, type OcrRegion } from './camera-overlay'
 import { cropBox, transformPhoto } from './camera-image'
 import type { ImageBox } from './camera-overlay'
 import { ReadAloud } from './ReadAloud'
@@ -22,6 +22,8 @@ export function CameraTranslation({ onTranslate, engine }: { engine: Engine; onT
   const [overlayEngine,setOverlayEngine]=useWorkspaceSession<Engine>('camera:overlay-engine',engine)
   const [image,setImage]=useWorkspaceSession('camera:image',''),[size,setSize]=useWorkspaceSession('camera:size',{width:0,height:0}),[regions,setRegions]=useWorkspaceSession<Region[]>('camera:regions',[]),[plainText,setPlainText]=useWorkspaceSession('camera:text',''),[status,setStatus]=useState('')
   const [exporting,setExporting]=useState(false)
+  const [overlayColors,setOverlayColors]=useState<Record<string,OverlayColors>>({})
+  useEffect(()=>{let canceled=false;setOverlayColors({});if(image&&regions.length)void photoOverlayColors(image,regions).then(colors=>{if(!canceled)setOverlayColors(colors)}).catch(()=>{});return ()=>{canceled=true}},[image,regions.map(region=>region.id).join(',')])
   const [setupOpen,setSetupOpen]=useState(false)
   const [busy,setBusy]=useState(false),[progress,setProgress]=useState<number>(),[view,setView]=useWorkspaceSession<'original'|'recognized'|'translated'>('camera:view','recognized'),[zoom,setZoom]=useState(false),[selected,setSelected]=useState<string>()
   const [cropping,setCropping]=useState(false),[crop,setCrop]=useState<ImageBox>(),[autoTranslate,setAutoTranslate]=useWorkspaceSession('camera:auto',true)
@@ -149,9 +151,10 @@ export function CameraTranslation({ onTranslate, engine }: { engine: Engine; onT
           onPointerUp={()=>{cropStart.current=undefined}} onPointerCancel={()=>{cropStart.current=undefined}}
           className={zoom?'block w-[200%] max-w-none':'block w-full'} role="group" aria-label={t(view==='translated'?'Photo with translation overlays':view==='recognized'?'Photo with recognized text highlights':'Selected image')}>
           <image href={image} width={size.width} height={size.height}/>
-          {!cropping&&view!=='original'&&regions.map(region=>{const box=region.box,result=view==='translated'?region.translation:undefined,fit=result?fitOverlayText(result.text,box,measure):undefined;return <g key={region.id} role="button" tabIndex={0} aria-label={t('Inspect area: {text}',{text:region.text})} onClick={()=>setSelected(region.id)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setSelected(region.id)}}} className="cursor-pointer">
+          {!cropping&&view!=='original'&&regions.map(region=>{const box=region.box,result=view==='translated'?region.translation:undefined,fit=result?fitOverlayText(result.text,box,measure,region.lines):undefined,colors=overlayColors[region.id]??{background:'#ffffff',foreground:'#171717'};return <g key={region.id} role="button" tabIndex={0} aria-label={t('Inspect area: {text}',{text:region.text})} onClick={()=>setSelected(region.id)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setSelected(region.id)}}} className="cursor-pointer">
             <title>{result?result.text:region.text}</title>
-            {result?<><rect x={box.x0} y={box.y0} width={box.x1-box.x0} height={box.y1-box.y0} className="fill-panel stroke-accent" strokeWidth={2}/><text direction={languageCatalog[to].direction} x={languageCatalog[to].direction==='rtl'?box.x1-4:box.x0+4} y={box.y0+3+fit!.size} fontSize={fit!.size} className="fill-ink font-sans" lang={to}>{fit!.lines.map((line,index)=><tspan key={index} x={languageCatalog[to].direction==='rtl'?box.x1-4:box.x0+4} dy={index?fit!.lineHeight:0}>{line}</tspan>)}</text></>: (region.lines.length?region.lines:[box]).map((line,index)=><rect key={index} x={line.x0} y={line.y0} width={line.x1-line.x0} height={line.y1-line.y0} className={region.error||region.confidence<70?'fill-warning/20 stroke-warning':'fill-secondary/20 stroke-secondary'} strokeWidth={2}/>)}
+            <clipPath id={`camera-clip-${region.id}`}><rect x={box.x0} y={box.y0} width={box.x1-box.x0} height={box.y1-box.y0}/></clipPath>
+            {result?<g clipPath={`url(#camera-clip-${region.id})`}><rect x={box.x0} y={box.y0} width={box.x1-box.x0} height={box.y1-box.y0} fill={colors.background}/><text direction={languageCatalog[to].direction} textAnchor="start" x={languageCatalog[to].direction==='rtl'?box.x1-4:box.x0+4} y={box.y0+fit!.paddingY+fit!.size} fontSize={fit!.size} fill={colors.foreground} style={{fontFamily:fontStack.current||'sans-serif'}} lang={to}>{fit!.lines.map((line,index)=><tspan key={index} x={languageCatalog[to].direction==='rtl'?box.x1-4:box.x0+4} dy={index?fit!.lineHeight:0}>{line}</tspan>)}</text></g>: (region.lines.length?region.lines:[box]).map((line,index)=><rect key={index} x={line.x0} y={line.y0} width={line.x1-line.x0} height={line.y1-line.y0} className={region.error||region.confidence<70?'fill-warning/20 stroke-warning':'fill-secondary/20 stroke-secondary'} strokeWidth={2}/>)}
             {selected===region.id && <rect x={box.x0} y={box.y0} width={box.x1-box.x0} height={box.y1-box.y0} fill="none" className="stroke-accent" strokeWidth={4}/>}
           </g>})}
           {cropping&&crop&&<><path d={`M0 0H${size.width}V${size.height}H0Z M${crop.x0} ${crop.y0}V${crop.y1}H${crop.x1}V${crop.y0}Z`} fill="black" fillOpacity={0.5} fillRule="evenodd" pointerEvents="none"/><rect x={crop.x0} y={crop.y0} width={crop.x1-crop.x0} height={crop.y1-crop.y0} fill="none" className="stroke-secondary" strokeWidth={4} pointerEvents="none"/></>}
