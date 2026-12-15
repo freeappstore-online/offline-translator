@@ -19,6 +19,12 @@ export function useLocale() {
   return useSyncExternalStore(callback => { listeners.add(callback); return () => { listeners.delete(callback) } }, () => locale)
 }
 const messages: Record<string, Partial<Record<Locale, string>>> = {
+  "Tap an area to edit.": {"vi":"Chạm vào vùng chữ để chỉnh sửa.","zh":"点按文字区域进行编辑。"},
+  "Check names, numbers and dates before saving.": {"vi":"Kiểm tra tên, số và ngày tháng trước khi lưu.","zh":"保存前请核对姓名、数字和日期。"},
+  "Enter a translation or generate a draft.": {"vi":"Nhập bản dịch hoặc tạo bản nháp.","zh":"输入译文或生成草稿。"},
+  "About voice recognition": {"vi":"Về nhận dạng giọng nói","zh":"关于语音识别"},
+  "A larger model is not always more accurate. Hindi recognition needs improvement.": {"vi":"Mô hình lớn hơn không phải lúc nào cũng chính xác hơn. Nhận dạng tiếng Hindi cần cải thiện.","zh":"更大的模型不一定更准确。印地语识别仍需改进。"},
+  "Suggested cards": {"vi":"Thẻ gợi ý","zh":"推荐卡片"},
   "Will use {model}": {"vi":"Sẽ dùng {model}","zh":"将使用 {model}"},
   "total": {"vi":"tổng cộng","zh":"总计"},
   "needed": {"vi":"cần thêm","zh":"需新增"},

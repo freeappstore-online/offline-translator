@@ -216,9 +216,9 @@ export default function App() {
             {Object.entries(engines).map(([key,name])=><option key={key} value={key}>{name}</option>)}
           </select>
         </label>
-        <p className="mt-2 text-xs text-muted">{automatic?(autoModel?'Using '+engines[autoModel]+' for this direction.':'No complete model download found for this direction. Open Packs to download one.'):'Your model choice is saved on this browser.'}</p>
+        {automatic&&<p className="mt-2 text-xs text-muted">{autoModel?'Using '+engines[autoModel]+' for this direction.':'No complete model download found for this direction. Open Packs to download one.'}</p>}
         <div className="mt-2 space-y-2">{(['opus','multilingual'] as const).map(key=><details key={key} className="rounded-xl border border-line px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold"><span aria-hidden="true">ⓘ </span>{engines[key]}</summary><div className="space-y-2 pb-3 text-sm text-muted"><p>{key==='opus'?'A smaller model for one translation direction. Each direction is downloaded separately.':'One model shared across all 12 languages and both directions.'}</p><p>{key==='opus'?'OPUS-MT':'M2M100'} · {key==='opus'?(dedicatedModelFor(translationFrom,translationTo)?Math.ceil(dedicatedModelFor(translationFrom,translationTo)!.bytes/1000000)+' MB':'Unavailable for this direction'):'About 640 MB'} plus shared runtime.</p><p>{modelFor(key,translationFrom,translationTo)?.qualityNote??'No conclusive comparative quality result for this direction yet. Download availability does not mean quality has been verified.'}</p><p>{key==='multilingual'?'English–Vietnamese user comparisons favour this model. This is preliminary, not a validated benchmark.':'Other pairs have no established quality winner. Automatic provisionally prefers an installed pair model unless a recorded issue favours the multilingual alternative.'}</p><a href="/packs" className="inline-block min-h-11 py-3 text-accent underline" onClick={event=>{event.preventDefault();setSettingsOpen(false);navigate('/packs')}}>Manage downloads</a></div></details>)}</div>
-        <label className="mt-3 grid gap-1 text-sm font-semibold">Voice recognition<select className={control} value={speechProfile} onChange={event=>setSpeechProfile(event.target.value as SpeechProfile)}><option value="enhanced">Larger candidate · about 80 MB</option><option value="compact">Smaller baseline · about 44 MB</option></select></label><p className="mt-2 text-xs text-muted">The larger recognizer showed mixed results across 12 synthetic samples and took longer. Neither model passed Hindi script fidelity. Real-recording comparisons are pending.</p>
+        <label className="mt-3 grid gap-1 text-sm font-semibold">Voice recognition<select className={control} value={speechProfile} onChange={event=>setSpeechProfile(event.target.value as SpeechProfile)}><option value="enhanced">Larger candidate · about 80 MB</option><option value="compact">Smaller baseline · about 44 MB</option></select></label><details className="mt-1 text-xs text-muted"><summary className="min-h-11 cursor-pointer py-3">ⓘ {t('About voice recognition')}</summary><p className="pb-3">{t('A larger model is not always more accurate. Hindi recognition needs improvement.')}</p></details>
         </section>}
         {renderNavigation(false)}
         <h1 className="sr-only">{title}</h1>
@@ -601,7 +601,7 @@ function TranslationPanel({ cards, engine, from, to, log, lookup, showTitle = tr
           </div>
         {showSuggestions && (
           <div className="translation-suggestions rounded-xl border-t border-line bg-panel text-ink">
-            <p className="px-3 pt-2 text-[0.7rem] font-semibold tracking-wide text-muted uppercase">{t("Suggested cards · tap to use")}</p>
+            <p className="px-3 pt-2 text-[0.7rem] font-semibold tracking-wide text-muted uppercase">{t("Suggested cards")}</p>
             <ul id={suggestionsId} role="listbox" aria-label={t("Suggested phrases")} className="max-h-40 overflow-auto py-1">
               {suggestions.map(({ card }, index) => {
                 const optionId = `${suggestionsId}-option-${card.id}`
