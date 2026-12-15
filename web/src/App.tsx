@@ -1,3 +1,4 @@
+import {LanguagePairSetup} from './LanguagePairSetup'
 import {speechProfileKey,type SpeechProfile} from './speech-model'
 import {automaticEnabled, automaticKey, installedModel} from './automatic-model'
 import {useWorkspaceHeight} from './use-workspace-height'
@@ -28,7 +29,7 @@ import { engines, modelFor, type Engine } from './model-options'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { initApp } from '@freeappstore/sdk'
 import { Shell, type NavItem } from '@freeappstore/sdk/ui'
-import { datasetId, loadPhrases, needsHumanReviewWarning, type Phrase, type TargetLanguage } from './phrases'
+import { datasetId, loadPhrases, needsHumanReviewWarning, type Phrase } from './phrases'
 import { rankSuggestions } from './suggest-phrases'
 import ReviewWorkstation from './ReviewWorkstation'
 
@@ -78,8 +79,10 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = uiLocale === 'zh' ? 'zh-Hans' : uiLocale }, [uiLocale])
   const [path, setPath] = useState(currentPath)
   const [settingsOpen,setSettingsOpen]=useState(false)
+  const [pairSetupDone,setPairSetupDone]=usePreference<boolean>('translator-pair-setup-v1',false,(value):value is boolean=>typeof value==='boolean')
+  const [pairSetupOpen,setPairSetupOpen]=useState(false)
   const workspaceFrame=useWorkspaceHeight()
-  const [language, setLanguage] = usePreference<TargetLanguage>('translator-target', 'vi', (value): value is TargetLanguage => value === 'vi' || value === 'zh')
+  const [language, setLanguage] = usePreference<Language>('translator-target', 'vi', isLanguage)
   const [engine, setEngine] = usePreference<Engine>('translator-engine', 'opus', (value): value is Engine => value === 'opus' || value === 'multilingual')
   const [autoModel,setAutoModel]=useState<Engine>()
   const [speechProfile,setSpeechProfile]=usePreference<SpeechProfile>(speechProfileKey,'compact',(value):value is SpeechProfile=>value==='compact'||value==='enhanced')
@@ -91,7 +94,7 @@ export default function App() {
   useEffect(()=>{if(!automatic)return;let active=true;void installedModel(translationFrom,translationTo).then(next=>{if(active){setAutoModel(next);if(next)setEngine(next)}}).catch(()=>{});return()=>{active=false}},[automatic,translationFrom,translationTo,path,settingsOpen,setEngine])
   function changeTranslationPair(from: Language,to: Language) {
     if(from===to)return
-    setTranslationFrom(from);setTranslationTo(to);setIncoming(undefined)
+    setTranslationFrom(from);setTranslationTo(to);setLanguage(to);setIncoming(undefined)
   }
   const [cards, setCards] = useState<Phrase[]>([])
   const [personalCards, setPersonalCards] = useState(readPersonalCards)
@@ -108,7 +111,7 @@ export default function App() {
     if (from === to) return
     seedWorkspaceSession('translate-draft:'+from+':'+to,text.slice(0,500));seedWorkspaceSession('translate-method:'+from+':'+to,method);clearWorkspaceSession('translate-result:')
     setIncoming({ id: Date.now(), text: text.slice(0, 500), from, to, method })
-    setTranslationFrom(from);setTranslationTo(to)
+    setTranslationFrom(from);setTranslationTo(to);setLanguage(to)
     navigate('/translate')
   }
 
@@ -202,7 +205,9 @@ export default function App() {
     <Shell app={fas} appName="Offline Translator" nav={nav} renderNav={() => <>{renderNavigation(true)}<button type="button" aria-label={t('Settings')} aria-expanded={settingsOpen} aria-controls="app-preferences" className="ml-auto mr-2 flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink" onClick={()=>setSettingsOpen(value=>!value)}><NavigationIcon kind="settings"/></button></>} onNavigate={navigate}>
       <div ref={workspaceFrame} className="app-frame bg-canvas bg-canvas-art mx-auto w-full max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-12 xl:px-20 2xl:px-24">
         <UpdateNotice />
+        {(!pairSetupDone||pairSetupOpen)&&<LanguagePairSetup from={translationFrom} to={translationTo} onDismiss={()=>{setPairSetupDone(true);setPairSetupOpen(false)}} onChoose={(from,to,download)=>{changeTranslationPair(from,to);setPairSetupDone(true);setPairSetupOpen(false);setSettingsOpen(false);navigate(download?'/packs':'/translate')}}/>}
         {settingsOpen && <section id="app-preferences" aria-label={t('Settings')} className="mb-4 rounded-2xl bg-panel p-4 text-ink"><div className="flex items-center justify-between"><h2 className="font-semibold">{t('Settings')}</h2><button type="button" className="min-h-11 text-sm font-semibold text-accent" onClick={()=>setSettingsOpen(false)}>{t('Close')}</button></div>
+        <button type="button" className="my-2 min-h-11 text-sm font-semibold text-accent" onClick={()=>setPairSetupOpen(true)}>{t('Change language pair')}</button>
         <label className="mb-4 flex flex-wrap items-center justify-end gap-2 text-sm">
           {t('App language')}
           <select aria-label={t('App language')} value={uiLocale} className={control + ' max-w-full'}
@@ -240,12 +245,12 @@ export default function App() {
 
           </>
         )}
-        {path === '/camera' && <Suspense fallback={<p className="rounded-2xl bg-panel p-4">{t('Loading camera…')}</p>}><CameraTranslation engine={engine} onTranslate={(input, from, to, selectedEngine, signal, onStatus) => runPhraseTranslation({ input, from, to, engine: selectedEngine, lookup: buildTranslationLookup(cards, personalCards), log: logTranslation, cards, signal, onStatus, inputMethod: 'camera' })} /></Suspense>}
+        {path === '/camera' && <Suspense fallback={<p className="rounded-2xl bg-panel p-4">{t('Loading camera…')}</p>}><CameraTranslation initialPair={{from:translationFrom,to:translationTo}} onPairChange={changeTranslationPair} engine={engine} onTranslate={(input, from, to, selectedEngine, signal, onStatus) => runPhraseTranslation({ input, from, to, engine: selectedEngine, lookup: buildTranslationLookup(cards, personalCards), log: logTranslation, cards, signal, onStatus, inputMethod: 'camera' })} /></Suspense>}
         {path === '/' && <>
-          {collection === 'results' ? <><button className={control} onClick={() => setCollection('shared')}>← {t('Cards')}</button><SavedTranslations onUse={(text, from, to) => useRecognizedText(text, from, to, 'text')} /></> : <CardLibrary onLanguageChange={setLanguage} cards={cards} personalCards={personalCards} language={language} engine={engine} saved={saved} onFavorite={toggleFavorite} onResults={() => setCollection('results')} onLog={logTranslation} onUse={(text,from,to) => useRecognizedText(text,from,to,'text')} />}
+          {collection === 'results' ? <><button className={control} onClick={() => setCollection('shared')}>← {t('Cards')}</button><SavedTranslations onUse={(text, from, to) => useRecognizedText(text, from, to, 'text')} /></> : <CardLibrary onSourceChange={from=>changeTranslationPair(from,from===translationTo?translationFrom:translationTo)} sourceLanguage={translationFrom} onLanguageChange={to=>changeTranslationPair(to===translationFrom?translationTo:translationFrom,to)} cards={cards} personalCards={personalCards} language={translationTo} engine={engine} saved={saved} onFavorite={toggleFavorite} onResults={() => setCollection('results')} onLog={logTranslation} onUse={(text,from,to) => useRecognizedText(text,from,to,'text')} />}
         </>}
         {path === '/packs' && <>
-          <Packs onSpeechReady={setSpeechProfile} footer={<details className="workspace-disclosure mx-auto mt-3 w-full rounded-2xl bg-panel px-4 text-sm"><summary className="min-h-11 cursor-pointer py-3 text-muted">{t('Export test records')}</summary><div className="flex flex-wrap gap-2 pb-4">
+          <Packs onPairChange={changeTranslationPair} onSpeechReady={setSpeechProfile} footer={<details className="workspace-disclosure mx-auto mt-3 w-full rounded-2xl bg-panel px-4 text-sm"><summary className="min-h-11 cursor-pointer py-3 text-muted">{t('Export test records')}</summary><div className="flex flex-wrap gap-2 pb-4">
           <button type="button" className={control} disabled={!history.length}
             onClick={() => exportLog(history)}>{t("Export translation JSON")}</button>
           <button type="button" className={control} onClick={exportSpeechLog}>{t('Export speech JSON')}</button>

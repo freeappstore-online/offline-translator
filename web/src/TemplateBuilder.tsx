@@ -5,10 +5,10 @@ import { LanguagePicker } from './LanguagePicker'
 import { recommendTemplates, templateFields, renderTemplate, type CardTemplate, type TemplateReference } from './card-templates'
 import type { Language } from './model-options'
 import { t } from './i18n'
-export function TemplateBuilder({ onApply, onCancel, initialText = '', initialTarget = 'vi' }: { initialTarget?: Language; initialText?: string; onApply: (text: string, source: Language, reference?: TemplateReference, target?: Language) => void; onCancel: () => void }) {
-  const [target, setTarget] = useWorkspaceSession<Language>('template-builder:target',initialTarget === 'en' ? 'vi' : initialTarget)
+export function TemplateBuilder({ onApply, onCancel, initialText = '', initialSource = 'en', initialTarget = 'vi' }: { initialSource?:Language;initialTarget?: Language; initialText?: string; onApply: (text: string, source: Language, reference?: TemplateReference, target?: Language) => void; onCancel: () => void }) {
+  const [target, setTarget] = useWorkspaceSession<Language>('template-builder:target',initialTarget)
   const [query, setQuery] = useWorkspaceSession('template-builder:query',initialText)
-  const [source, setSource] = useWorkspaceSession<Language>('template-builder:source','en'), [selected, setSelected] = useWorkspaceSession<CardTemplate|undefined>('template-builder:selected',undefined), [values, setValues] = useWorkspaceSession<Record<string, string>>('template-builder:values',{})
+  const [source, setSource] = useWorkspaceSession<Language>('template-builder:source',initialSource), [selected, setSelected] = useWorkspaceSession<CardTemplate|undefined>('template-builder:selected',undefined), [values, setValues] = useWorkspaceSession<Record<string, string>>('template-builder:values',{})
   const panelId = useId()
   const recommended = isCardLanguage(source)?recommendTemplates(query, source):[]
   const visible = selected ? [selected] : recommended

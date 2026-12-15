@@ -19,6 +19,12 @@ export function useLocale() {
   return useSyncExternalStore(callback => { listeners.add(callback); return () => { listeners.delete(callback) } }, () => locale)
 }
 const messages: Record<string, Partial<Record<Locale, string>>> = {
+ "No cards for this pair yet. Add your own.":{"vi":"Chưa có thẻ cho cặp ngôn ngữ này. Hãy thêm thẻ của bạn.","zh":"此语言对暂无卡片，可以自行添加。"},
+ "What languages do you need today?":{"vi":"Hôm nay bạn cần dịch ngôn ngữ nào?","zh":"今天需要翻译哪些语言？"},
+ "Use this pair across the app. You can change it anytime.":{"vi":"Dùng cặp ngôn ngữ này trong ứng dụng. Bạn có thể đổi bất cứ lúc nào.","zh":"在整个应用中使用此语言对，随时可以更改。"},
+ "Set up offline translation":{"vi":"Thiết lập dịch ngoại tuyến","zh":"设置离线翻译"},
+ "Start translating":{"vi":"Bắt đầu dịch","zh":"开始翻译"},
+ "Change language pair":{"vi":"Đổi cặp ngôn ngữ","zh":"更改语言对"},
   "Tap an area to edit.": {"vi":"Chạm vào vùng chữ để chỉnh sửa.","zh":"点按文字区域进行编辑。"},
   "Check names, numbers and dates before saving.": {"vi":"Kiểm tra tên, số và ngày tháng trước khi lưu.","zh":"保存前请核对姓名、数字和日期。"},
   "Enter a translation or generate a draft.": {"vi":"Nhập bản dịch hoặc tạo bản nháp.","zh":"输入译文或生成草稿。"},

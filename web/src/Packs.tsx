@@ -13,8 +13,9 @@ import { packagesForPair, recommendedPackages, estimateSelection, formatStorage,
 import type { Engine, Language } from './model-options'
 import type { Phrase } from './phrases'
 const button = 'min-h-11 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent disabled:opacity-50'
-export function Packs({ cards, onReady, initialPair, onContinue, footer, onSpeechReady }: {onSpeechReady?:(profile:SpeechProfile)=>void;footer?:ReactNode; cards: Phrase[]; initialPair: {from:Language;to:Language};onContinue:()=>void; onReady: (engine: Engine, from: Language, to: Language) => void }) {
+export function Packs({ cards, onReady, initialPair, onContinue, footer, onSpeechReady, onPairChange }: {onPairChange:(from:Language,to:Language)=>void;onSpeechReady?:(profile:SpeechProfile)=>void;footer?:ReactNode; cards: Phrase[]; initialPair: {from:Language;to:Language};onContinue:()=>void; onReady: (engine: Engine, from: Language, to: Language) => void }) {
   const [pair, setPair] = useState<{ from: Language; to: Language }>(initialPair)
+  useEffect(()=>{if(pair.from!==initialPair.from||pair.to!==initialPair.to){request.current?.abort();setPair(initialPair);setCustom(false);setSelected(recommendedPackages(initialPair.from,initialPair.to));setActivated(false);setStatus('')}},[initialPair.from,initialPair.to])
   const [saved, setSaved] = useState<Record<string, boolean>>({}), [runtimes, setRuntimes] = useState({ onnx: false, ocr: false })
   const [active, setActive] = useState<string>(), [busy, setBusy] = useState(false), [checking, setChecking] = useState(true), [status, setStatus] = useState('')
   const [step, setStep] = useState({ current: 0, total: 0 })
@@ -47,7 +48,7 @@ export function Packs({ cards, onReady, initialPair, onContinue, footer, onSpeec
   useEffect(() => { alive.current = true; void refresh().catch(() => setStatus('Browser storage is unavailable.')).finally(() => { if (alive.current) setChecking(false) }); return () => { alive.current = false; request.current?.abort() } }, [])
   function choose(side: 'from' | 'to', value: Language) {
     const other = side === 'from' ? 'to' : 'from', next = { ...pair, [side]: value, [other]: pair[other] === value ? pair[side] : pair[other] }
-    setPair(next);setActivated(false); setCustom(false); setSelected(recommendedPackages(next.from, next.to)); setStatus('')
+    onPairChange(next.from,next.to);setPair(next);setActivated(false); setCustom(false); setSelected(recommendedPackages(next.from, next.to)); setStatus('')
   }
   async function installResource(key: string, controller: AbortController) {
     const report = (message: string, progress?: number) => { if (alive.current && !controller.signal.aborted) setStatus(t(message) + (progress === undefined ? '' : ` ${progress}%`)) }
